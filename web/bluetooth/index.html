@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Capítulo 59: Web Bluetooth con el periférico 45b. Sírvela
+     desde repo/web con «python -m http.server» y abre
+     http://localhost:8000/bluetooth/ en Chrome o Edge. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placa por Web Bluetooth</title>
+<link rel="stylesheet" href="../comun/estilo.css">
+<script type="module" src="ble.js"></script>
+</head>
+<body>
+<h1>Periférico 45b</h1>
+<p><button id="conectar">Conectar</button>
+   <button id="soltar">Soltar</button>
+   <span id="estado" role="status">Sin conectar.</span></p>
+<p class="grande" id="temp">— °C</p>
+<svg viewBox="0 0 400 100" aria-label="Temperatura">
+  <polyline id="traza"></polyline></svg>
+<p><button data-car="led" data-v="1">LED sí</button>
+   <button data-car="led" data-v="0">LED no</button>
+   <button data-car="rele" data-v="1">Relé sí</button>
+   <button data-car="rele" data-v="0">Relé no</button></p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+titulo: Módulo RFM95W (SX1276) en el bus VSPI (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: RFM95, nombre: RFM95W, pines: [3.3V, GND, SCK, MISO, MOSI, NSS, RESET, DIO0, DIO1, DIO2, ANT]}
+  - {id: ANT, nombre: Antena 868 MHz, pines: [SMA]}
+componentes:
+  - {tipo: condensador, id: C1, valor: 10 µF, entre: [3V3, GND]}
+redes:
+  3V3: [ESP32.3V3, RFM95.3.3V]
+  SCK: [ESP32.GPIO18 (SCK), RFM95.SCK]
+  MISO: [ESP32.GPIO19 (MISO), RFM95.MISO]
+  MOSI: [ESP32.GPIO23 (MOSI), RFM95.MOSI]
+  CS: [ESP32.GPIO5 (SS), RFM95.NSS]
+  RST: [ESP32.GPIO14, RFM95.RESET]
+  DIO0: [ESP32.GPIO26, RFM95.DIO0]
+  DIO1: [ESP32.GPIO27, RFM95.DIO1]
+  GND: [ESP32.GND, RFM95.GND]
+  RF: [RFM95.ANT, ANT.SMA]

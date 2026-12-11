@@ -1,0 +1,8 @@
+titulo: Potenciómetro de 10 kΩ en el GPIO34, canal del ADC1 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: POT, nombre: Potenciómetro, pines: [extremo 1, cursor, extremo 2]}
+redes:
+  3V3: [ESP32.3V3, POT.extremo 1]
+  CURSOR: [ESP32.GPIO34, POT.cursor]
+  GND: [ESP32.GND, POT.extremo 2]

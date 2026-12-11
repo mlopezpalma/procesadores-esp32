@@ -1,0 +1,20 @@
+titulo: Relé con transistor y tira LED con MOSFET (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: RELE, nombre: Relé de 5 V (bobina), pines: [BOB+, BOB-]}
+  - {id: TIRA, nombre: Tira LED de 12 V, pines: [+12V, "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 680 Ω, entre: [GPIO19_R, BASE]}
+  - {tipo: npn, id: Q1, valor: 2N2222A, pines: {C: COLECTOR, B: BASE, E: GND}}
+  - {tipo: diodo, id: D1, valor: 1N4007, entre: [COLECTOR, 5V]}
+  - {tipo: resistencia, id: R2, valor: 100 Ω, entre: [GPIO18_R, PUERTA]}
+  - {tipo: resistencia, id: R3, valor: 100 kΩ, entre: [PUERTA, GND]}
+  - {tipo: nmos, id: Q2, valor: AO3400A, pines: {D: DRENADOR, G: PUERTA, S: GND}}
+redes:
+  GPIO19_R: [ESP32.GPIO19]
+  GPIO18_R: [ESP32.GPIO18]
+  5V: [RELE.BOB+]
+  COLECTOR: [RELE.BOB-]
+  12V: [TIRA.+12V]
+  DRENADOR: [TIRA.-]
+  GND: [ESP32.GND]

@@ -1,0 +1,10 @@
+titulo: Relé gobernado por MQTT con espMqttClient
+nodos:
+  - {id: p, texto: "PC\nmosquitto_pub\norden.py", col: 0}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 1}
+  - {id: e, texto: "ESP32\nespMqttClient", col: 2, destacado: true}
+  - {id: r, texto: "Relé\n(etapa con\ntransistor)", col: 3}
+enlaces:
+  - [p, b, "↔ MQTT"]
+  - [b, e, "↔ WiFi/MQTT\nQoS 1"]
+  - [e, r, "GPIO26"]

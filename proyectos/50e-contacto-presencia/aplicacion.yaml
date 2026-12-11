@@ -1,0 +1,10 @@
+titulo: "Sensor Matter 50e: contacto de puerta y ocupación por PIR"
+nodos:
+  - {id: h, texto: "Reed\nPIR HC-SR501", col: 0}
+  - {id: e, texto: "ESP32 50e\nContact + Occupancy", col: 1, destacado: true}
+  - {id: r, texto: "Router WiFi o\nborder router Thread", col: 2}
+  - {id: c, texto: "Controlador\nHome Assistant, Google,\nApple, Alexa, chip-tool", col: 3}
+enlaces:
+  - [h, e, "GPIO"]
+  - [e, r, "WiFi o Thread\nIPv6"]
+  - [r, c, "Matter (CASE)\nUDP 5540"]

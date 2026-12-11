@@ -1,0 +1,54 @@
+# Capítulo 73 — Paquete de Home Assistant para la estación 73a.
+# Copia este archivo en homeassistant/paquetes/ (capítulo 62): los
+# sensores ya existen por descubrimiento MQTT; aquí van el punto de
+# rocío y dos avisos. Los entity_id son los que Home Assistant deriva
+# del nombre del dispositivo y del de cada sensor.
+template:
+  - sensor:
+      - name: Estación punto de rocío
+        unique_id: meteo_punto_rocio
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        # Magnus con los coeficientes de python/ha/psicrometria.py
+        state: >-
+          {% set t = states('sensor.estacion_meteorologica_temperatura')
+                     | float(none) %}
+          {% set hr = states('sensor.estacion_meteorologica_humedad')
+                      | float(none) %}
+          {% if t is none or hr is none or hr <= 0 %}{{ none }}
+          {% else %}
+          {% set a = (hr / 100) | log + 17.625 * t / (243.04 + t) %}
+          {{ (243.04 * a / (17.625 - a)) | round(1) }}
+          {% endif %}
+        availability: >-
+          {{ has_value('sensor.estacion_meteorologica_temperatura') }}
+
+automation:
+  - id: meteo_ventilar
+    alias: Estación — ventilar por CO2
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.estacion_meteorologica_co2
+        above: 1000               # ppm
+        for: {minutes: 10}        # dos medidas seguidas
+    actions:
+      - action: persistent_notification.create
+        data:
+          title: Ventila
+          message: >-
+            CO₂ en {{ states('sensor.estacion_meteorologica_co2') }} ppm.
+
+  - id: meteo_bateria_baja
+    alias: Estación — batería baja
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.estacion_meteorologica_bateria
+        below: 3.5                # V: queda poco en una celda de litio
+        for: {hours: 1}
+    actions:
+      - action: persistent_notification.create
+        data:
+          title: Estación meteorológica
+          message: >-
+            Batería en {{ states('sensor.estacion_meteorologica_bateria') }} V.

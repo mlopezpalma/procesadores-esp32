@@ -1,0 +1,10 @@
+titulo: Nodo de relés del panel domótico
+nodos:
+  - {id: n, texto: "ESP32\nnodo de relés", col: 0, destacado: true}
+  - {id: b, texto: "Broker\nMosquitto", col: 1}
+  - {id: p, texto: "Panel\n(79a)", col: 2, fila: 0}
+  - {id: ha, texto: "Home\nAssistant", col: 2, fila: 1}
+enlaces:
+  - [n, b, WiFi · MQTT]
+  - [p, b, …/set]
+  - [ha, b, descubrimiento]

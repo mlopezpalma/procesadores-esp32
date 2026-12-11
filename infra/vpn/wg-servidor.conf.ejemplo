@@ -1,0 +1,15 @@
+# WireGuard en la Raspberry Pi (servidor). Cópialo a
+# /etc/wireguard/wg0.conf, cambia las claves y arráncalo con
+#   sudo wg-quick up wg0
+# Necesita UN puerto UDP abierto en el router hacia la Pi: es lo
+# que Tailscale evita. 51820 es el puerto de los ejemplos de
+# WireGuard; si no se fija ListenPort, se elige uno al azar.
+[Interface]
+Address = 10.8.0.1/24
+ListenPort = 51820
+PrivateKey = <clave privada de la Pi: wg genkey>
+
+# El móvil. Solo puede usar la dirección 10.8.0.2 dentro del túnel.
+[Peer]
+PublicKey = <clave pública del móvil>
+AllowedIPs = 10.8.0.2/32

@@ -1,0 +1,3 @@
+# Capítulo 62 — no se suben las claves ni lo que compila ESPHome
+secrets.yaml
+.esphome/

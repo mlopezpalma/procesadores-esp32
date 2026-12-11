@@ -1,0 +1,312 @@
+{
+ "uid": "estacion-libro",
+ "title": "Estación meteorológica",
+ "tags": [
+  "esp32",
+  "libro",
+  "estacion"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 41,
+ "version": 1,
+ "editable": false,
+ "refresh": "1m",
+ "time": {
+  "from": "now-24h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "placa",
+    "label": "Placa",
+    "type": "query",
+    "datasource": {
+     "type": "influxdb",
+     "uid": "influx-libro"
+    },
+    "query": "import \"influxdata/influxdb/schema\"\nschema.tagValues(bucket: \"libro\", tag: \"placa\", predicate: (r) => r._measurement == \"meteo\")",
+    "refresh": 2,
+    "multi": true,
+    "includeAll": true,
+    "current": {},
+    "sort": 1
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "timeseries",
+   "title": "Temperatura (BME280)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-libro"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-libro"
+     },
+     "query": "from(bucket: \"libro\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"meteo\" and r._field == \"t\")\n  |> filter(fn: (r) => contains(value: r.placa, set: ${placa:json}))\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"placa\"])\n"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 2,
+   "type": "timeseries",
+   "title": "Humedad relativa",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-libro"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-libro"
+     },
+     "query": "from(bucket: \"libro\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"meteo\" and r._field == \"hr\")\n  |> filter(fn: (r) => contains(value: r.placa, set: ${placa:json}))\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"placa\"])\n"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "humidity"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "Presión",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-libro"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-libro"
+     },
+     "query": "from(bucket: \"libro\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"meteo\" and r._field == \"p\")\n  |> filter(fn: (r) => contains(value: r.placa, set: ${placa:json}))\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"placa\"])\n"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "pressurehpa"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 4,
+   "type": "timeseries",
+   "title": "CO₂ (SCD41)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-libro"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-libro"
+     },
+     "query": "from(bucket: \"libro\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"meteo\" and r._field == \"co2\")\n  |> filter(fn: (r) => contains(value: r.placa, set: ${placa:json}))\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"placa\"])\n"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ppm",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 1000
+       },
+       {
+        "color": "red",
+        "value": 1500
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Luz (BH1750)",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-libro"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-libro"
+     },
+     "query": "from(bucket: \"libro\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"meteo\" and r._field == \"lux\")\n  |> filter(fn: (r) => contains(value: r.placa, set: ${placa:json}))\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"placa\"])\n"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "lux"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Batería",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-libro"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 16,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-libro"
+     },
+     "query": "from(bucket: \"libro\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"meteo\" and r._field == \"vbat\")\n  |> filter(fn: (r) => contains(value: r.placa, set: ${placa:json}))\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"placa\"])\n"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "volt"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 7,
+   "type": "stat",
+   "title": "Despierto por ciclo",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-libro"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 16,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-libro"
+     },
+     "query": "from(bucket: \"libro\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"meteo\" and r._field == \"ms\")\n  |> filter(fn: (r) => contains(value: r.placa, set: ${placa:json}))\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\", \"placa\"])\n"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 8,
+   "type": "stat",
+   "title": "Señal WiFi",
+   "datasource": {
+    "type": "influxdb",
+    "uid": "influx-libro"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 20,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "influx-libro"
+     },
+     "query": "from(bucket: \"libro\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"meteo\" and r._field == \"rssi\")\n  |> filter(fn: (r) => contains(value: r.placa, set: ${placa:json}))\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\", \"placa\"])\n"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dBm"
+    },
+    "overrides": []
+   },
+   "options": {}
+  }
+ ]
+}

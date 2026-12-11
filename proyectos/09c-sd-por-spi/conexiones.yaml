@@ -1,0 +1,12 @@
+titulo: Módulo microSD en los pines SPI por defecto (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+pines_fijos: {GPIO5: "SS por defecto (pins_arduino.h)", GPIO18: "SCK por defecto (pins_arduino.h)", GPIO19: "MISO por defecto (pins_arduino.h)", GPIO23: "MOSI por defecto (pins_arduino.h)"}
+modulos:
+  - {id: SD, nombre: Módulo microSD, pines: [CS, SCK, MISO, MOSI, VCC, GND]}
+redes:
+  3V3: [ESP32.3V3, SD.VCC]
+  CS: [ESP32.GPIO5, SD.CS]
+  SCK: [ESP32.GPIO18, SD.SCK]
+  MISO: [ESP32.GPIO19, SD.MISO]
+  MOSI: [ESP32.GPIO23, SD.MOSI]
+  GND: [ESP32.GND, SD.GND]

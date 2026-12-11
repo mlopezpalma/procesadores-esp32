@@ -1,0 +1,10 @@
+titulo: La placa es el servidor web
+nodos:
+  - {id: f, texto: "LittleFS\n*.gz", col: 0}
+  - {id: e, texto: "ESP32 59c\nservidor\nasíncrono", col: 1, destacado: true}
+  - {id: n, texto: "Navegador\n(móvil o PC)", col: 2, fila: -1.6}
+  - {id: d, texto: "PC de desarrollo\n?placa=IP", col: 2, fila: 1.6}
+enlaces:
+  - [f, e, "lee"]
+  - [e, n, "gzip + ETag\n/ws"]
+  - [e, d, "CORS\n/ws"]

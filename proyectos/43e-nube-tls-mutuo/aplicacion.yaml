@@ -1,0 +1,8 @@
+titulo: Placa conectada a AWS IoT Core con TLS mutuo
+nodos:
+  - {id: t, texto: "Servidor\nNTP", col: 0}
+  - {id: e, texto: "ESP32\nPubSubClient\nsensor interno", col: 1, destacado: true}
+  - {id: a, texto: "AWS IoT Core\n8883\nTLS mutuo", col: 2}
+enlaces:
+  - [t, e, "NTP\nhora"]
+  - [e, a, "MQTT/TLS\nQoS 0"]

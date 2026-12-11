@@ -1,0 +1,12 @@
+titulo: "Órdenes en español: la placa escucha, el PC entiende"
+nodos:
+  - {id: m, texto: "INMP441\nmicrófono", col: 0, fila: 0}
+  - {id: l, texto: "Lámpara\nLED o MOSFET", col: 0, fila: 1}
+  - {id: e, texto: "ESP32\nVadSuelo\nfrase ≤ 3 s", destacado: true, col: 1}
+  - {id: p, texto: "Pasarela Python\nVAD · Wiener\nWhisper local", col: 2}
+  - {id: o, texto: "voz.ordenes\ntexto → orden", col: 3}
+enlaces:
+  - [m, e, I2S · 16 kHz]
+  - [e, l, PWM]
+  - [e, p, "WiFi/HTTP · WAV"]
+  - [p, o, texto]

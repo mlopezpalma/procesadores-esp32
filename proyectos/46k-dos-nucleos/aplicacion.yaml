@@ -1,0 +1,8 @@
+titulo: "Adquisición a 1 kHz en el núcleo 1 y pila BLE en el núcleo 0"
+nodos:
+  - {id: p, texto: "Potenciómetro", col: 0}
+  - {id: e, texto: "ESP32\n2 núcleos", col: 1, destacado: true}
+  - {id: m, texto: "Móvil o PC", col: 2}
+enlaces:
+  - [p, e, "ADC1"]
+  - [e, m, "GATT"]

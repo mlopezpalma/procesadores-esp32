@@ -1,0 +1,16 @@
+titulo: Estación de tinta electrónica con BME280 en un ESP32 DevKitC
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: EPD, nombre: "E-paper GDEY029T94", pines: [VCC, GND, DIN, CLK, CS, DC, RST, BUSY]}
+  - {id: BME, nombre: Módulo BME280, pines: [VCC, GND, SCL, SDA]}
+redes:
+  3V3: [ESP32.3V3, EPD.VCC, BME.VCC]
+  GND: [ESP32.GND, EPD.GND, BME.GND]
+  MOSI: [ESP32.GPIO23, EPD.DIN]
+  SCK: [ESP32.GPIO18, EPD.CLK]
+  CS: [ESP32.GPIO5, EPD.CS]
+  DC: [ESP32.GPIO17, EPD.DC]
+  RST: [ESP32.GPIO16, EPD.RST]
+  BUSY: [ESP32.GPIO4, EPD.BUSY]
+  SDA: [ESP32.GPIO21, BME.SDA]
+  SCL: [ESP32.GPIO22, BME.SCL]

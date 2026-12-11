@@ -1,0 +1,10 @@
+titulo: "Nodo dormido 49f: sondea a su padre y envía un dato por minuto"
+nodos:
+  - {id: s, texto: "Sensor interno", col: 0}
+  - {id: e, texto: "ESP32-H2 / C6\n49f (SED)", col: 1, destacado: true}
+  - {id: p, texto: "Padre\n(router)", col: 2}
+  - {id: l, texto: "49b líder", col: 3}
+enlaces:
+  - [s, e, "interno"]
+  - [e, p, "sondeo: 5 s\ndatos: 60 s"]
+  - [p, l, "malla\nThread"]

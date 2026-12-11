@@ -1,0 +1,18 @@
+titulo: Maestro RS-485 con su polarización y el medidor SDM120 al final del bus (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TRX, nombre: Transceptor MAX3485, pines: [VCC, GND, RO, /RE, DE, DI, A, B]}
+  - {id: SDM, nombre: SDM120, pines: [A, B]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "120 Ω", entre: [A, B]}
+  - {tipo: resistencia, id: R2, valor: "390 Ω", entre: [3V3, A]}
+  - {tipo: resistencia, id: R3, valor: "390 Ω", entre: [B, GND]}
+  - {tipo: condensador, id: C1, valor: "100 nF", entre: [3V3, GND]}
+redes:
+  3V3: [ESP32.3V3, TRX.VCC]
+  GND: [ESP32.GND, TRX.GND]
+  RO: [ESP32.GPIO26, TRX.RO]
+  DI: [ESP32.GPIO27, TRX.DI]
+  DE: [ESP32.GPIO25, TRX.DE, TRX./RE]
+  A: [TRX.A, SDM.A]
+  B: [TRX.B, SDM.B]

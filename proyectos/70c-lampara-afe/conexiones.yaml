@@ -1,0 +1,15 @@
+titulo: Dos INMP441 y la lámpara LED (ESP32-S3 DevKitC N16R8)
+placa: {id: ESP32, nombre: ESP32-S3 DevKitC, variante: esp32s3}
+modulos:
+  - {id: M1, nombre: INMP441 1 (izquierdo), pines: [VDD, SCK, WS, SD, L/R, GND]}
+  - {id: M2, nombre: INMP441 2 (derecho), pines: [VDD, SCK, WS, SD, L/R, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [LUZ, ANODO]}
+  - {tipo: led, id: D1, entre: [ANODO, GND]}
+redes:
+  BCLK: [ESP32.GPIO5, M1.SCK, M2.SCK]
+  WS: [ESP32.GPIO6, M1.WS, M2.WS]
+  SD: [ESP32.GPIO15, M1.SD, M2.SD]
+  LUZ: [ESP32.GPIO4]
+  3V3: [ESP32.3V3, M1.VDD, M2.VDD, M2.L/R]
+  GND: [ESP32.GND, M1.GND, M1.L/R, M2.GND]

@@ -1,0 +1,28 @@
+titulo: Cuatro pulsadores, un potenciómetro, cuatro LED y la salida de diagnóstico (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: PUL, nombre: 4 pulsadores, pines: [MARCHA, PARO, E3, E4, COM]}
+  - {id: POT, nombre: Potenciómetro 10 kΩ, pines: [A, CURSOR, B]}
+  - {id: OSC, nombre: Osciloscopio, pines: [CH1, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [S1, A1]}
+  - {tipo: led, id: D1, entre: [A1, GND]}
+  - {tipo: resistencia, id: R2, valor: 330 Ω, entre: [S2, A2]}
+  - {tipo: led, id: D2, entre: [A2, GND]}
+  - {tipo: resistencia, id: R3, valor: 330 Ω, entre: [S3, A3]}
+  - {tipo: led, id: D3, entre: [A3, GND]}
+  - {tipo: resistencia, id: R4, valor: 330 Ω, entre: [S4, A4]}
+  - {tipo: led, id: D4, entre: [A4, GND]}
+redes:
+  E1: [ESP32.GPIO23, PUL.MARCHA]
+  E2: [ESP32.GPIO22, PUL.PARO]
+  E3: [ESP32.GPIO21, PUL.E3]
+  E4: [ESP32.GPIO19, PUL.E4]
+  ADC: [ESP32.GPIO34, POT.CURSOR]
+  S1: [ESP32.GPIO18]
+  S2: [ESP32.GPIO25]
+  S3: [ESP32.GPIO26]
+  S4: [ESP32.GPIO27]
+  DIAG: [ESP32.GPIO33, OSC.CH1]
+  3V3: [ESP32.3V3, POT.A]
+  GND: [ESP32.GND, PUL.COM, POT.B, OSC.GND]

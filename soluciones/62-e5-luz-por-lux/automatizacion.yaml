@@ -1,0 +1,25 @@
+# Capítulo 62, ejercicio 5 — Luz con presencia solo si hay poca luz.
+- id: libro_luz_por_presencia_y_lux
+  alias: Luz del salón con presencia y poca luz
+  mode: restart
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.presencia_salon_presencia
+      to: "on"
+  conditions:
+    - condition: numeric_state
+      entity_id: sensor.estacion_salon_iluminancia
+      below: 50                   # lx
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.reles_salon_luz
+    - wait_for_trigger:
+        - trigger: state
+          entity_id: binary_sensor.presencia_salon_presencia
+          to: "off"
+          for:
+            minutes: 5
+    - action: switch.turn_off
+      target:
+        entity_id: switch.reles_salon_luz

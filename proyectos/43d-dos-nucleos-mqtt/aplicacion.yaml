@@ -1,0 +1,10 @@
+titulo: Adquisición a 1 kHz en un núcleo y MQTT en el otro
+nodos:
+  - {id: x, texto: "Potenciómetro\n10 kΩ", col: 0}
+  - {id: e, texto: "ESP32\nnúcleo 1: ADC\nnúcleo 0: red", col: 1, destacado: true}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 2}
+  - {id: p, texto: "PC\nmosquitto_sub", col: 3}
+enlaces:
+  - [x, e, "ADC1\n1 kHz"]
+  - [e, b, "WiFi/MQTT\nQoS 0"]
+  - [b, p, "MQTT"]

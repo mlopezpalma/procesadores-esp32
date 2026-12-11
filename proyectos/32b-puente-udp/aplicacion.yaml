@@ -1,0 +1,12 @@
+titulo: Puente propio por UDP hacia un nodo ROS 2 en Python
+nodos:
+  - {id: e, texto: "ESP32\ntexto UDP", col: 0, destacado: true}
+  - {id: pu, texto: "PC\npuente_esp32\n(rclpy)", col: 1}
+  - {id: ros, texto: "ROS 2\n/odom /imu\n/cmd_vel", col: 2, fila: 0}
+  - {id: rv, texto: "RViz", col: 3, fila: 0}
+  - {id: tk, texto: "Teclado\n(teleop)", col: 2, fila: 1}
+enlaces:
+  - [e, pu, ↔ WiFi/UDP]
+  - [pu, ros, ↔ DDS]
+  - [ros, rv, /odom]
+  - [tk, ros, /cmd_vel]

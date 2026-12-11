@@ -1,0 +1,7 @@
+titulo: El DAC barre el ADC por un cable (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+componentes:
+  - {tipo: condensador, id: C1, valor: 100 nF, entre: [ADC, GND]}
+redes:
+  ADC: [ESP32.GPIO25, ESP32.GPIO34]
+  GND: [ESP32.GND]

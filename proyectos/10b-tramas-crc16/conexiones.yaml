@@ -1,0 +1,4 @@
+titulo: Un puente de TX1 a RX1 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+redes:
+  BUCLE: [ESP32.GPIO27, ESP32.GPIO26]

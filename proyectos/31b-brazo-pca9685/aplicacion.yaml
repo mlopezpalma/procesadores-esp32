@@ -1,0 +1,10 @@
+titulo: Brazo mandado desde el PC con los servos en un PCA9685
+nodos:
+  - {id: pc, texto: "PC\nPython", col: 0}
+  - {id: e, texto: "ESP32\ninversa y\ntrayectorias", col: 1, destacado: true}
+  - {id: p, texto: "PCA9685\n12 bits", col: 2}
+  - {id: s, texto: "Tres\nservos", col: 3}
+enlaces:
+  - [pc, e, ↔ USB]
+  - [e, p, I2C]
+  - [p, s, PWM]

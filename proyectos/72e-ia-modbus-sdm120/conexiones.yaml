@@ -1,0 +1,13 @@
+titulo: Maestro Modbus RTU con MAX3485 del proyecto p25 corregido (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: TRX, nombre: "Módulo MAX3485 (3,3 V)", pines: [VCC, RO, RE, DE, DI, GND, A, B]}
+  - {id: SDM, nombre: Contador Eastron SDM120, pines: [A, B]}
+redes:
+  RX: [C6.GPIO6, TRX.RO]
+  TX: [C6.GPIO7, TRX.DI]
+  DE_RE: [C6.GPIO3, TRX.RE, TRX.DE]
+  BUS_A: [TRX.A, SDM.A]
+  BUS_B: [TRX.B, SDM.B]
+  3V3: [C6.3V3, TRX.VCC]
+  GND: [C6.GND, TRX.GND]

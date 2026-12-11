@@ -1,0 +1,8 @@
+titulo: Ampliador con relé (ejercicio 48.8) (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: RELE, nombre: Módulo de relé 5 V, pines: [IN, VCC, GND, COM, "NO", "NC"]}
+redes:
+  RELE_IN: [C6.GPIO22, RELE.IN]
+  5V: [C6.5V, RELE.VCC]
+  GND: [C6.GND, RELE.GND]

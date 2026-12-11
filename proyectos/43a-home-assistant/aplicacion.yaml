@@ -1,0 +1,10 @@
+titulo: Placa descubierta por Home Assistant
+nodos:
+  - {id: x, texto: "LED (PWM)\nRelé", col: 0}
+  - {id: e, texto: "ESP32\nespMqttClient", col: 1, destacado: true}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 2}
+  - {id: h, texto: "Home\nAssistant", col: 3}
+enlaces:
+  - [e, x, "GPIO26\nGPIO27"]
+  - [e, b, "↔ WiFi/MQTT\nQoS 1"]
+  - [b, h, "↔ MQTT\nQoS 1"]

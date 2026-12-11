@@ -1,0 +1,16 @@
+# Capítulo 62, ejercicio 12 — Aviso de DPV alto, sintaxis actual.
+- id: libro_invernadero_dpv
+  alias: DPV alto en el invernadero
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.invernadero_dpv
+      above: 1.6
+      for:
+        minutes: 30
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: Invernadero seco
+        message: >-
+          DPV de {{ states('sensor.invernadero_dpv') }} kPa desde hace
+          30 minutos.

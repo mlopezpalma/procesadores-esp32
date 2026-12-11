@@ -1,0 +1,11 @@
+titulo: Táctil capacitivo FT6236/CST816/GT911 por I2C en un ESP32
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: CTP, nombre: Táctil I2C, pines: [VCC, GND, SDA, SCL, INT, RST]}
+redes:
+  3V3: [ESP32.3V3, CTP.VCC]
+  GND: [ESP32.GND, CTP.GND]
+  SDA: [ESP32.GPIO21, CTP.SDA]
+  SCL: [ESP32.GPIO22, CTP.SCL]
+  INT: [ESP32.GPIO4, CTP.INT]
+  RST: [ESP32.GPIO5, CTP.RST]

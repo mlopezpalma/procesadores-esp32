@@ -1,0 +1,12 @@
+titulo: Temperatura en un LCD de caracteres
+nodos:
+  - {id: e, texto: "ESP32", col: 0, destacado: true}
+  - {id: t, texto: "Traductor\n3,3 ↔ 5 V", col: 1}
+  - {id: p, texto: "PCF8574\n0x27", col: 2}
+  - {id: l, texto: "HD44780\nLCD 1602", col: 3}
+  - {id: pc, texto: "PC\nmonitor serie", col: 1, fila: 1}
+enlaces:
+  - [e, t, I2C]
+  - [t, p, I2C 5 V]
+  - [p, l, 4 bits]
+  - [e, pc, USB]

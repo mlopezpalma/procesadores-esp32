@@ -1,0 +1,10 @@
+titulo: Una placa con API propia, leída por Home Assistant y Python
+nodos:
+  - {id: x, texto: "Relé\nPulsador", col: 0}
+  - {id: e, texto: "ESP32\nAPI propia", col: 1, destacado: true}
+  - {id: h, texto: "Home\nAssistant", col: 2}
+  - {id: p, texto: "Python\n(PC)", col: 2}
+enlaces:
+  - [e, x, "GPIO27\nGPIO4"]
+  - [h, e, "REST\no WS"]
+  - [p, e, "WS /ws"]

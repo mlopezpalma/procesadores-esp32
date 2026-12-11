@@ -1,0 +1,20 @@
+titulo: Módulo ILI9341 + XPT2046 de 2,8" en un ESP32 (mismos pines que el CYD)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: LCD, nombre: "TFT y XPT2046", pines: [VCC, GND, CS, RESET, DC, SDI_MOSI, SCK, LED, SDO_MISO, T_CLK, T_CS, T_DIN, T_DO, T_IRQ]}
+componentes:
+  - {tipo: condensador, id: C1, valor: 100 nF, entre: [3V3, GND]}
+redes:
+  3V3: [ESP32.3V3, LCD.VCC, LCD.RESET]
+  GND: [ESP32.GND, LCD.GND]
+  LCD_SCK: [ESP32.GPIO14, LCD.SCK]
+  LCD_MOSI: [ESP32.GPIO13, LCD.SDI_MOSI]
+  LCD_MISO: [ESP32.GPIO12, LCD.SDO_MISO]
+  LCD_DC: [ESP32.GPIO2, LCD.DC]
+  LCD_CS: [ESP32.GPIO15, LCD.CS]
+  LCD_LUZ: [ESP32.GPIO21, LCD.LED]
+  T_CLK: [ESP32.GPIO25, LCD.T_CLK]
+  T_DIN: [ESP32.GPIO32, LCD.T_DIN]
+  T_DO: [ESP32.GPIO39, LCD.T_DO]
+  T_CS: [ESP32.GPIO33, LCD.T_CS]
+  T_IRQ: [ESP32.GPIO36, LCD.T_IRQ]

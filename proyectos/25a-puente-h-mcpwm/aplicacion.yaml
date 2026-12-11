@@ -1,0 +1,12 @@
+titulo: Motor de continua con puente H y MCPWM
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nMCPWM 20 kHz\ny rampa", col: 1, destacado: true}
+  - {id: tb, texto: "TB6612FNG\npuente H", col: 2}
+  - {id: f, texto: "Fuente\n12 V, 3 A", col: 2, fila: 1.1}
+  - {id: m, texto: "Motor\ncon reductora", col: 3}
+enlaces:
+  - [pc, e, órdenes]
+  - [e, tb, AIN1/2]
+  - [f, tb, VM]
+  - [tb, m, AO1/2]

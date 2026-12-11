@@ -1,0 +1,13 @@
+titulo: Dos servos con velocidad limitada
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nESP32Servo\n50 Hz", col: 1, destacado: true}
+  - {id: s0, texto: "Servo 0", col: 2}
+  - {id: s1, texto: "Servo 1", col: 2}
+  - {id: f, texto: "Fuente\n5 V, 2 A", col: 3}
+enlaces:
+  - [pc, e, ángulos]
+  - [e, s0, pulso]
+  - [e, s1, pulso]
+  - [f, s0, 5 V]
+  - [f, s1, 5 V]

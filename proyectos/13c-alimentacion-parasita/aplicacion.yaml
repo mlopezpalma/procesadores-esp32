@@ -1,0 +1,8 @@
+titulo: Sensores parásitos alimentados por la línea DQ
+nodos:
+  - {id: s, texto: "DS18B20\nparásitos\n(VDD a GND)", col: 0}
+  - {id: e, texto: "ESP32\npull-up fuerte\n(GPIO4)", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [s, e, "1-Wire\ny energía"]
+  - [e, pc, USB]

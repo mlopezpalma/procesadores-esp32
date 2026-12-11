@@ -1,0 +1,8 @@
+titulo: "Configurar la red con un portal cautivo (AP placa-config)"
+nodos:
+  - {id: m, texto: "Móvil\nnavegador", col: 0}
+  - {id: e, texto: "ESP32\nportal", col: 1, destacado: true}
+  - {id: r, texto: "Router\nde casa", col: 2}
+enlaces:
+  - [m, e, portal]
+  - [e, r, WiFi]

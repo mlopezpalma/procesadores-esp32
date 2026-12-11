@@ -1,0 +1,8 @@
+# Capítulo 80: NVS normal, partición de claves y NVS cifrado.
+# En producción nvs_keys lleva la marca «encrypted» y el cifrado de
+# flash activado; aquí NO, para no tocar los eFuse (ver el capítulo).
+# Nombre,  Tipo, Subtipo,  Desplaz., Tamaño
+nvs,       data, nvs,      0x9000,   0x5000,
+nvs_keys,  data, nvs_keys, 0xe000,   0x1000,
+nvs_cif,   data, nvs,      0xf000,   0x6000,
+factory,   app,  factory,  0x20000,  0x180000,

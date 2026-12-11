@@ -1,0 +1,11 @@
+titulo: Dos DS18B20 con alimentación propia en un bus 1-Wire (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: S1, nombre: DS18B20 n.º 1, pines: [VDD, DQ, GND]}
+  - {id: S2, nombre: DS18B20 n.º 2, pines: [VDD, DQ, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "4,7 kΩ", entre: [3V3, DQ]}
+redes:
+  DQ: [ESP32.GPIO4, S1.DQ, S2.DQ]
+  3V3: [ESP32.3V3, S1.VDD, S2.VDD]
+  GND: [ESP32.GND, S1.GND, S2.GND]

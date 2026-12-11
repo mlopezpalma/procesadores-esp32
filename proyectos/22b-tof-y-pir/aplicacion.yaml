@@ -1,0 +1,10 @@
+titulo: El PIR despierta al láser, que mide la distancia
+nodos:
+  - {id: pir, texto: "PIR HC-SR501\ninfrarrojo", col: 0}
+  - {id: tof, texto: "VL53L0X\nláser 940 nm", col: 0}
+  - {id: e, texto: "ESP32", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [pir, e, OUT]
+  - [tof, e, "I2C ↔"]
+  - [e, pc, USB]

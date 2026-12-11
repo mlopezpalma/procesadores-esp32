@@ -1,0 +1,16 @@
+titulo: Luz regulable 74b con tira LED de 12 V (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: FUENTE, nombre: Fuente de 12 V, pines: [12V, GND]}
+  - {id: DCDC, nombre: Convertidor 12 V a 5 V, pines: [VIN, GND, 5V]}
+  - {id: TIRA, nombre: Tira LED de 12 V, pines: [12V, NEG]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "100 Ω", entre: [PWM, PUERTA]}
+  - {tipo: resistencia, id: R2, valor: "100 kΩ", entre: [PUERTA, GND]}
+  - {tipo: nmos, id: Q1, pines: {G: PUERTA, D: TIRA_NEG, S: GND}}
+redes:
+  12V: [FUENTE.12V, DCDC.VIN, TIRA.12V]
+  5V: [DCDC.5V, C6.5V]
+  GND: [FUENTE.GND, DCDC.GND, C6.GND]
+  PWM: [C6.GPIO18]
+  TIRA_NEG: [TIRA.NEG]

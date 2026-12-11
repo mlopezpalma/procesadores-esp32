@@ -1,0 +1,13 @@
+titulo: Corriente de arranque del motor medida con el INA219
+nodos:
+  - {id: f, texto: "Fuente\n12 V", col: 0, fila: 0}
+  - {id: i, texto: "INA219\nshunt 0,1 Ω", col: 1, fila: 0}
+  - {id: tb, texto: "TB6612FNG\ny motor", col: 2, fila: 0}
+  - {id: e, texto: "ESP32\n500 muestras/s", col: 2, fila: -1, destacado: true}
+  - {id: pc, texto: "PC\nCSV y gráfica", col: 3, fila: -1}
+enlaces:
+  - [f, i, "+12 V"]
+  - [i, tb, VM]
+  - [i, e, I2C]
+  - [e, tb, AIN1/2]
+  - [e, pc, USB]

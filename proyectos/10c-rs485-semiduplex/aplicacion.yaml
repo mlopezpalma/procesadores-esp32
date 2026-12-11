@@ -1,0 +1,10 @@
+titulo: Maestra y esclava por un par trenzado RS-485
+nodos:
+  - {id: pa, texto: "PC\nmonitor serie", col: 0}
+  - {id: m, texto: "Placa A\nmaestra", col: 1, destacado: true}
+  - {id: s, texto: "Placa B\nesclava", col: 2, destacado: true}
+  - {id: pb, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [m, pa, USB]
+  - [m, s, ↔ RS-485]
+  - [s, pb, USB]

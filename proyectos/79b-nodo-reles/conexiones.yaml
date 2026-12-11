@@ -1,0 +1,10 @@
+titulo: Nodo de dos relés (dibujado con el ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: REL, nombre: Módulo de 2 relés (opto), pines: [JD-VCC, VCC, IN1, IN2, GND]}
+redes:
+  IN1: [ESP32.GPIO26, REL.IN1]
+  IN2: [ESP32.GPIO27, REL.IN2]
+  3V3: [ESP32.3V3, REL.VCC]
+  5V: [ESP32.5V, REL.JD-VCC]
+  GND: [ESP32.GND, REL.GND]

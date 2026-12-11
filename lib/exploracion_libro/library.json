@@ -1,0 +1,8 @@
+{
+  "name": "exploracion_libro",
+  "version": "1.0.0",
+  "description": "Ciclo de exploración de entradas y salidas al estilo de un autómata (capítulos 7 y 8 del libro Procesadores digitales con ESP32): filtros de entradas digitales y analógicas, flancos, temporizador a la conexión, umbral con histéresis y estadística del ciclo",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {"includeDir": "src", "srcDir": "src"}
+}

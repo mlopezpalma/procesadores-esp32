@@ -1,0 +1,8 @@
+titulo: Texto y animación en una OLED con U8g2
+nodos:
+  - {id: e, texto: "ESP32\nbúfer 1 KB", col: 0, destacado: true}
+  - {id: o, texto: "OLED\nGDDRAM", col: 1}
+  - {id: pc, texto: "PC\nmonitor serie", col: 1, fila: 1}
+enlaces:
+  - [e, o, I2C 400 kHz]
+  - [e, pc, USB]

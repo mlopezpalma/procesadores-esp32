@@ -1,0 +1,13 @@
+titulo: Relé con su etapa de transistor en el GPIO26 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: RELE, nombre: Relé de 5 V (bobina), pines: [BOB+, BOB-]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 680 Ω, entre: [GPIO26_R, BASE]}
+  - {tipo: npn, id: Q1, valor: 2N2222A, pines: {C: COLECTOR, B: BASE, E: GND}}
+  - {tipo: diodo, id: D1, valor: 1N4007, entre: [COLECTOR, 5V]}
+redes:
+  GPIO26_R: [ESP32.GPIO26]
+  5V: [RELE.BOB+]
+  COLECTOR: [RELE.BOB-]
+  GND: [ESP32.GND]

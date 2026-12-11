@@ -1,0 +1,10 @@
+titulo: Relés y persiana manejados desde Home Assistant
+nodos:
+  - {id: r, texto: "4 relés\nmotor", col: 0}
+  - {id: e, texto: "ESP32\nESPHome", col: 1, destacado: true}
+  - {id: h, texto: "Home\nAssistant", col: 2}
+  - {id: m, texto: "Móvil\nescenas", col: 3}
+enlaces:
+  - [e, r, "4 GPIO"]
+  - [h, e, "API 6053"]
+  - [m, h, "HTTPS"]

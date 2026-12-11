@@ -1,0 +1,13 @@
+titulo: DHT22 y DS18B20, cada uno con su pull-up (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: DHT, nombre: DHT22 (AM2302), pines: [VDD, DATA, GND]}
+  - {id: DS, nombre: DS18B20, pines: [VDD, DQ, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 10 kΩ, entre: [3V3, DATA]}
+  - {tipo: resistencia, id: R2, valor: "4,7 kΩ", entre: [3V3, DQ]}
+redes:
+  DATA: [ESP32.GPIO4, DHT.DATA]
+  DQ: [ESP32.GPIO25, DS.DQ]
+  3V3: [ESP32.3V3, DHT.VDD, DS.VDD]
+  GND: [ESP32.GND, DHT.GND, DS.GND]

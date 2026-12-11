@@ -1,0 +1,10 @@
+titulo: Posición de hasta tres personas con el LD2450
+nodos:
+  - {id: p, texto: "Hasta tres\npersonas", col: 0}
+  - {id: r, texto: "LD2450\n24 GHz\nx, y, velocidad", col: 1}
+  - {id: e, texto: "ESP32\ndistancia\ny ángulo", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [r, p, "24 GHz ↔"]
+  - [r, e, UART]
+  - [e, pc, USB]

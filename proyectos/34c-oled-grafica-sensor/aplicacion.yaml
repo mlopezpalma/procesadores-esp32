@@ -1,0 +1,10 @@
+titulo: Gráfica en tiempo real de un sensor analógico
+nodos:
+  - {id: s, texto: "Sensor\nanalógico", col: 0}
+  - {id: e, texto: "ESP32", col: 1, destacado: true}
+  - {id: o, texto: "OLED", col: 2}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2, fila: 1}
+enlaces:
+  - [s, e, ADC 50 Hz]
+  - [e, o, I2C 10 Hz]
+  - [e, pc, USB]

@@ -1,0 +1,5 @@
+titulo: Dos puentes entre la UART1 y la UART2 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+redes:
+  P1: [ESP32.GPIO27, ESP32.GPIO32]
+  P2: [ESP32.GPIO33, ESP32.GPIO26]

@@ -1,0 +1,8 @@
+titulo: Inclinación y calibración en seis posiciones
+nodos:
+  - {id: m, texto: "MPU6050\nacelerómetro", col: 0}
+  - {id: e, texto: "ESP32\nángulos", col: 1, destacado: true}
+  - {id: pc, texto: "PC\norden «c»", col: 2}
+enlaces:
+  - [m, e, I2C]
+  - [e, pc, ↔ USB]

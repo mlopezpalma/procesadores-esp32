@@ -1,0 +1,10 @@
+titulo: Mando táctil de un robot (enlace simulado; el real va por BLE)
+nodos:
+  - {id: d, texto: "Palanca\nvirtual", col: 0}
+  - {id: e, texto: "ESP32\nLVGL", col: 1, destacado: true}
+  - {id: r, texto: "Robot\nsimulado", col: 2}
+  - {id: m, texto: "Mapa\ny pose", col: 1, fila: 1}
+enlaces:
+  - [d, e, táctil]
+  - [e, r, órdenes]
+  - [r, m, pose]

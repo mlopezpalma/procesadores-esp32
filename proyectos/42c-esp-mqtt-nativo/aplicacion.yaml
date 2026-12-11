@@ -1,0 +1,8 @@
+titulo: Cliente nativo esp-mqtt con TLS mutuo
+nodos:
+  - {id: e, texto: "ESP32\nesp-mqtt\nsensor interno", col: 0, destacado: true}
+  - {id: b, texto: "Mosquitto\n8883\nTLS mutuo", col: 1}
+  - {id: p, texto: "PC\nmosquitto_sub\nmosquitto_pub", col: 2}
+enlaces:
+  - [e, b, "↔ mqtts\nQoS 1"]
+  - [b, p, "↔ MQTT"]

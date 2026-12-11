@@ -1,0 +1,10 @@
+titulo: Radar FMCW LD2410 leído por UART
+nodos:
+  - {id: p, texto: "Persona\nquieta o en\nmovimiento", col: 0}
+  - {id: r, texto: "LD2410\nFMCW 24 GHz\npuertas 0,75 m", col: 1}
+  - {id: e, texto: "ESP32\nlector de tramas", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie\nPython", col: 3}
+enlaces:
+  - [r, p, "24 GHz ↔"]
+  - [e, r, "UART ↔"]
+  - [e, pc, "USB ↔"]

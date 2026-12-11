@@ -1,0 +1,10 @@
+titulo: Módulo GPS por UART con PPS (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: GPS, nombre: Módulo GPS (NEO-6M o NEO-M8N), pines: [VCC, TX, RX, PPS, GND]}
+redes:
+  3V3: [ESP32.3V3, GPS.VCC]
+  PPS: [ESP32.GPIO25, GPS.PPS]
+  U1RX: [ESP32.GPIO26, GPS.TX]
+  U1TX: [ESP32.GPIO27, GPS.RX]
+  GND: [ESP32.GND, GPS.GND]

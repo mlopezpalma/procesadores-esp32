@@ -1,0 +1,10 @@
+titulo: La placa pregunta y Node-RED contesta
+nodos:
+  - {id: e, texto: "ESP32 63a\ntemperatura\nLED-relé", col: 0, destacado: true}
+  - {id: n, texto: "Node-RED\n/api/medida\n/api/orden", col: 1}
+  - {id: b, texto: "Mosquitto", col: 2, fila: -1.5}
+  - {id: p, texto: "Panel\nDashboard 2.0", col: 2, fila: 1.5}
+enlaces:
+  - [e, n, "WiFi · HTTP POST y GET"]
+  - [n, b, "MQTT libro/<id>/…"]
+  - [p, n, "órdenes"]

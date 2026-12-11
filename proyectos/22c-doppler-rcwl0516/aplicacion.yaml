@@ -1,0 +1,10 @@
+titulo: Radar Doppler de 3,2 GHz con salida digital
+nodos:
+  - {id: p, texto: "Persona\nen movimiento", col: 0}
+  - {id: r, texto: "RCWL-0516\nDoppler 3,2 GHz", col: 1}
+  - {id: e, texto: "ESP32\ninterrupción\nen los flancos", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [r, p, "3,2 GHz ↔"]
+  - [r, e, OUT]
+  - [e, pc, USB]

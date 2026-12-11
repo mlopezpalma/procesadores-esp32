@@ -1,0 +1,12 @@
+titulo: Módulo de cuatro relés para luz, enchufe y persiana (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+codigo: [../../esphome/reles-salon.yaml]
+modulos:
+  - {id: REL, nombre: Módulo de 4 relés con optoacoplador, pines: [VCC, IN1, IN2, IN3, IN4, GND]}
+redes:
+  5V: [ESP32.5V, REL.VCC]
+  GND: [ESP32.GND, REL.GND]
+  LUZ: [ESP32.GPIO25, REL.IN1]
+  ENCHUFE: [ESP32.GPIO26, REL.IN2]
+  SUBIR: [ESP32.GPIO27, REL.IN3]
+  BAJAR: [ESP32.GPIO33, REL.IN4]

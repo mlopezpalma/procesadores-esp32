@@ -1,0 +1,12 @@
+titulo: Periférico BLE con LED y relé (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: RELE, nombre: Módulo de relé, pines: [IN, VCC, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [GPIO18_R, LED_A]}
+  - {tipo: led, id: D1, entre: [LED_A, GND]}
+redes:
+  GPIO18_R: [ESP32.GPIO18]
+  RELE_IN: [ESP32.GPIO19, RELE.IN]
+  5V: [ESP32.5V, RELE.VCC]
+  GND: [ESP32.GND, RELE.GND]

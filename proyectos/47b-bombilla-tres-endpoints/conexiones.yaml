@@ -1,0 +1,22 @@
+titulo: Bombilla 47b con un LED, un LED regulable y un LED RGB (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: RGB, nombre: LED RGB de cátodo común, pines: [R, G, B, K]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [P22, A1]}
+  - {tipo: led, id: D1, entre: [A1, GND]}
+  - {tipo: resistencia, id: R2, valor: 330 Ω, entre: [P0, A2]}
+  - {tipo: led, id: D2, entre: [A2, GND]}
+  - {tipo: resistencia, id: R3, valor: 330 Ω, entre: [P1, RR]}
+  - {tipo: resistencia, id: R4, valor: 330 Ω, entre: [P2, RG]}
+  - {tipo: resistencia, id: R5, valor: 330 Ω, entre: [P3, RB]}
+redes:
+  P22: [C6.GPIO22]
+  P0: [C6.GPIO0]
+  P1: [C6.GPIO1]
+  P2: [C6.GPIO2]
+  P3: [C6.GPIO3]
+  RR: [RGB.R]
+  RG: [RGB.G]
+  RB: [RGB.B]
+  GND: [C6.GND, RGB.K]

@@ -1,0 +1,10 @@
+titulo: Foto publicada por MQTT y guardada en el PC con Python
+nodos:
+  - {id: s, texto: "Sensor\nOV2640", col: 0}
+  - {id: e, texto: "ESP32\nespMqttClient", col: 1, destacado: true}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 2}
+  - {id: p, texto: "PC\nrecibir_fotos.py", col: 3}
+enlaces:
+  - [s, e, "DVP\n(JPEG VGA)"]
+  - [e, b, "WiFi/MQTT · QoS 1\n…/camara/foto"]
+  - [b, p, "↔ MQTT\n(…/disparar)"]

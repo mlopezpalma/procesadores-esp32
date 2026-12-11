@@ -1,0 +1,8 @@
+titulo: Potenciómetro muestreado a 1 kHz (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: POT, nombre: Potenciómetro 10 kΩ, pines: [A, CURSOR, B]}
+redes:
+  ADC: [ESP32.GPIO34, POT.CURSOR]
+  3V3: [ESP32.3V3, POT.A]
+  GND: [ESP32.GND, POT.B]

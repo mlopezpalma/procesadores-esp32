@@ -1,0 +1,5 @@
+titulo: Un cable del generador al RMT (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos: []
+redes:
+  CABLE: [ESP32.GPIO4, ESP32.GPIO18]

@@ -1,0 +1,14 @@
+# Capítulo 62 — Guiones (scripts): secuencias que se lanzan a mano,
+# desde un panel o desde una automatización.
+buenas_noches:
+  alias: Buenas noches
+  icon: mdi:weather-night
+  sequence:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.reles_salon_persiana
+    - action: switch.turn_off
+      target:
+        entity_id:
+          - switch.reles_salon_luz
+          - switch.reles_salon_enchufe

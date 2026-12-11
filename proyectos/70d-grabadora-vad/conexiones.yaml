@@ -1,0 +1,15 @@
+titulo: INMP441 y microSD (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: MIC, nombre: Módulo INMP441, pines: [VDD, SCK, WS, SD, L/R, GND]}
+  - {id: TAR, nombre: Módulo microSD, pines: [CS, SCK, MISO, MOSI, VCC, GND]}
+redes:
+  MIC_BCLK: [ESP32.GPIO26, MIC.SCK]
+  MIC_WS: [ESP32.GPIO25, MIC.WS]
+  MIC_SD: [ESP32.GPIO33, MIC.SD]
+  SD_CS: [ESP32.GPIO4, TAR.CS]
+  SD_SCK: [ESP32.GPIO18, TAR.SCK]
+  SD_MISO: [ESP32.GPIO19, TAR.MISO]
+  SD_MOSI: [ESP32.GPIO23, TAR.MOSI]
+  3V3: [ESP32.3V3, MIC.VDD, TAR.VCC]
+  GND: [ESP32.GND, MIC.GND, MIC.L/R, TAR.GND]

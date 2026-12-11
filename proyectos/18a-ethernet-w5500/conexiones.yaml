@@ -1,0 +1,13 @@
+titulo: Módulo Ethernet W5500 por SPI (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: W, nombre: Módulo W5500, pines: [3V3, SCS, SCLK, MISO, INT, RST, MOSI, GND]}
+redes:
+  SCLK: [ESP32.GPIO18, W.SCLK]
+  MISO: [ESP32.GPIO19, W.MISO]
+  MOSI: [ESP32.GPIO23, W.MOSI]
+  CS: [ESP32.GPIO4, W.SCS]
+  INT: [ESP32.GPIO21, W.INT]
+  RST: [ESP32.GPIO22, W.RST]
+  3V3: [ESP32.3V3, W.3V3]
+  GND: [ESP32.GND, W.GND]

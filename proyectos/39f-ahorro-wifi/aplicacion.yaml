@@ -1,0 +1,8 @@
+titulo: "Ahorro de energía conectado: modem sleep con DTIM y TWT en el C6"
+nodos:
+  - {id: pc, texto: "PC\nmonitor", col: 0}
+  - {id: e, texto: "ESP32\nahorro", col: 1, destacado: true}
+  - {id: r, texto: "Router\nDTIM o TWT", col: 2}
+enlaces:
+  - [pc, e, USB]
+  - [e, r, WiFi]

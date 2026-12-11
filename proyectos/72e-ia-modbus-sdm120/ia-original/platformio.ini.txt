@@ -1,0 +1,11 @@
+; Proyecto p25: maestro Modbus RTU con eModbus en ESP32-C6
+[env:esp32-c6-devkitc-1]
+platform = https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip
+board = esp32-c6-devkitc-1
+framework = arduino
+monitor_speed = 115200
+build_flags =
+    -DARDUINO_USB_CDC_ON_BOOT=1
+    -DARDUINO_USB_MODE=1
+lib_deps =
+    miq19/eModbus@1.7.4

@@ -1,0 +1,26 @@
+# Capítulo 62 — Home Assistant Container junto a la base (Mosquitto).
+# Solo en Linux (también Raspberry Pi OS de 64 bits): en Windows y
+# macOS, Home Assistant OS en una máquina virtual. Desde esta carpeta:
+#   cp ../../homeassistant/secrets.ejemplo.yaml \
+#      ../../homeassistant/secrets.yaml        (y cambia las claves)
+#   docker compose up -d
+# La configuración es la carpeta homeassistant/ del repositorio; lo
+# que escribe Home Assistant (.storage, base de datos, registro) está
+# en su .gitignore.
+name: libro
+include:
+  - ../base/compose.yaml          # el servicio mosquitto
+
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.0
+    restart: unless-stopped
+    network_mode: host            # mDNS: descubre las placas ESPHome
+    privileged: true              # adaptadores USB (Zigbee, Thread)
+    stop_grace_period: 60s        # tiempo para cerrar la base de datos
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - ../../homeassistant:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro    # Bluetooth del anfitrión (BlueZ)

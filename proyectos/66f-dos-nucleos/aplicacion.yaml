@@ -1,0 +1,10 @@
+titulo: Captura en el núcleo 1; compresión JPEG y envío en el núcleo 0
+nodos:
+  - {id: s, texto: "Sensor\n(grises)", col: 0}
+  - {id: n1, texto: "Núcleo 1:\ncaptura\ny copia", col: 1, destacado: true, grupo: "ESP32"}
+  - {id: n0, texto: "Núcleo 0:\nfmt2jpg\ny HTTP", col: 2, destacado: true, grupo: "ESP32"}
+  - {id: p, texto: "PC\nver_stream.py", col: 3}
+enlaces:
+  - [s, n1, "DVP"]
+  - [n1, n0, "2 búferes\nPSRAM"]
+  - [n0, p, "WiFi\nMJPEG"]

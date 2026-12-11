@@ -1,0 +1,40 @@
+# Capítulo 62 — Lo que comparten todas las placas ESPHome del libro.
+# Cada placa lo incluye en «packages» y pone sus «substitutions»:
+#   nombre          nombre en la red (minúsculas y guiones)
+#   nombre_visible  nombre en Home Assistant
+esphome:
+  name: ${nombre}
+  friendly_name: ${nombre_visible}
+  min_version: 2026.11.0          # la versión con la que se probó
+
+esp32:
+  board: esp32dev                 # ESP32 DevKitC
+  framework:
+    type: esp-idf                 # el de ESPHome por defecto
+
+logger:                           # registro por USB y por la API
+
+api:                              # API nativa; la clave, en la placa
+
+ota:
+  - platform: esphome             # actualizar por la red (TCP 3232)
+    encryption: {}                # con la misma clave que la API
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_clave
+  ap:                             # sin WiFi: punto de acceso propio
+    password: !secret punto_acceso_clave
+
+captive_portal:                   # para elegir otra red desde el móvil
+
+sensor:
+  - platform: wifi_signal         # RSSI, cada minuto
+    name: Señal WiFi
+    update_interval: 60s
+    entity_category: diagnostic
+
+button:
+  - platform: restart
+    name: Reiniciar
+    entity_category: config

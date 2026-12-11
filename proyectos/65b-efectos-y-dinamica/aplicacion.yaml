@@ -1,0 +1,12 @@
+titulo: Efectos y dinámica en tiempo real
+nodos:
+  - {id: mic, texto: "INMP441\n48 kHz", col: 0}
+  - {id: n1, texto: "Núcleo 1\npuerta, compresor,\neco, reverberación", col: 1, grupo: ESP32}
+  - {id: ps, texto: "PSRAM\nlíneas de retardo", col: 1, fila: 1, grupo: ESP32}
+  - {id: amp, texto: "MAX98357\naltavoz", col: 2}
+  - {id: pc, texto: "PC · núcleo 0\nórdenes", col: 2, fila: 1}
+enlaces:
+  - [mic, n1, I2S]
+  - [n1, amp, I2S]
+  - [ps, n1, bus de memoria]
+  - [pc, n1, USB]

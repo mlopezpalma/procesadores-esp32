@@ -1,0 +1,10 @@
+titulo: Analizador de espectro en una pantalla TFT
+nodos:
+  - {id: mic, texto: "INMP441\n48 kHz", col: 0}
+  - {id: n1, texto: "Núcleo 1\nHann + FFT 1024\n32 bandas", col: 1, grupo: ESP32}
+  - {id: n0, texto: "Núcleo 0\nsprite y DMA", col: 2, grupo: ESP32}
+  - {id: tft, texto: "TFT ST7789\n320 x 240", col: 3}
+enlaces:
+  - [mic, n1, I2S]
+  - [n1, n0, "mutex\n32 valores"]
+  - [n0, tft, SPI a 40 MHz]

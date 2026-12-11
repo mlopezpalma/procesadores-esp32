@@ -1,0 +1,12 @@
+titulo: Programar la ESP32-CAM con un adaptador USB-serie de 3,3 V (ESP32-CAM AI-Thinker)
+placa: {id: CAM, nombre: ESP32-CAM, variante: esp32}
+pines_fijos: {GPIO0: "arranque: a GND para cargar el programa (y XCLK de la cámara)", GPIO1: "U0TXD, salida del monitor serie", GPIO3: "U0RXD, entrada del monitor serie"}
+modulos:
+  - {id: USB, nombre: USB-serie (3,3 V), pines: [5V, GND, RXD, TXD]}
+  - {id: J1, nombre: Puente de carga, pines: ["1", "2"]}
+redes:
+  5V: [CAM.5V, USB.5V]
+  U0TXD: [CAM.GPIO1, USB.RXD]
+  U0RXD: [CAM.GPIO3, USB.TXD]
+  BOOT: [CAM.GPIO0, J1.1]
+  GND: [CAM.GND, USB.GND, J1.2]

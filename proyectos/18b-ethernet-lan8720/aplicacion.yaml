@@ -1,0 +1,10 @@
+titulo: La MAC del ESP32 y el PHY LAN8720 por RMII
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nMAC + lwIP", col: 1, destacado: true}
+  - {id: p, texto: "LAN8720\nPHY", col: 2}
+  - {id: r, texto: "Enrutador\nDHCP", col: 3}
+enlaces:
+  - [e, pc, USB]
+  - [e, p, ↔ RMII]
+  - [p, r, ↔ Ethernet]

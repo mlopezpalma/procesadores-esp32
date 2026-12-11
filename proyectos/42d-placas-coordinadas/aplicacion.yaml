@@ -1,0 +1,12 @@
+titulo: Varias placas coordinadas a través del broker
+nodos:
+  - {id: p, texto: "PC\nmosquitto_sub", col: 1, fila: -1}
+  - {id: a, texto: "ESP32 A\nlíder\n(id menor)", col: 0, fila: 0, destacado: true}
+  - {id: m, texto: "Mosquitto\nlibro/grupo/#", col: 1, fila: 0}
+  - {id: b, texto: "ESP32 B\nLED · BOOT", col: 2, fila: 0}
+  - {id: c, texto: "ESP32 C\nLED · BOOT", col: 1, fila: 1}
+enlaces:
+  - [a, m, "↔ WiFi/MQTT\nQoS 0 y 1"]
+  - [m, b, "↔ WiFi/MQTT\nQoS 0 y 1"]
+  - [m, c, "↔ WiFi/MQTT · QoS 0 y 1"]
+  - [m, p, "MQTT"]

@@ -1,0 +1,10 @@
+titulo: Báscula sin interferencia de la red
+nodos:
+  - {id: c, texto: "Célula de carga\npuente de galgas", col: 0}
+  - {id: hx, texto: "HX711\n24 bits, 80/s", col: 1}
+  - {id: e, texto: "ESP32\nnotch 30 Hz,\npaso bajo, diezmado", col: 2, destacado: true}
+  - {id: pc, texto: "PC\ntrazador serie", col: 3}
+enlaces:
+  - [c, hx, mV]
+  - [hx, e, "serie 2 hilos"]
+  - [e, pc, "USB · 10 Hz"]

@@ -1,0 +1,14 @@
+titulo: FOC con el lazo en el núcleo 1 y las órdenes en el núcleo 0
+nodos:
+  - {id: as, texto: "AS5600", col: 0, fila: 0}
+  - {id: pc, texto: "PC\nmonitor serie", col: 0, fila: 1}
+  - {id: n1, texto: "Núcleo 1:\nlazo FOC", col: 1, fila: 0, destacado: true, grupo: "ESP32"}
+  - {id: n0, texto: "Núcleo 0:\nórdenes", col: 1, fila: 1, destacado: true, grupo: "ESP32"}
+  - {id: p, texto: "Puente\ntrifásico", col: 2, fila: 0}
+  - {id: m, texto: "Motor\nde cardán", col: 3, fila: 0}
+enlaces:
+  - [as, n1, I2C 400 kHz]
+  - [n0, n1, std::atomic]
+  - [pc, n0, ↔ USB serie]
+  - [n1, p, 3 PWM]
+  - [p, m, 3 fases]

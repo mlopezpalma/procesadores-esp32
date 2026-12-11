@@ -1,0 +1,10 @@
+titulo: Una pantalla que enseña estados de Home Assistant
+nodos:
+  - {id: o, texto: "OLED\npulsador", col: 0}
+  - {id: e, texto: "ESP32\nESPHome", col: 1, destacado: true}
+  - {id: h, texto: "Home\nAssistant", col: 2}
+  - {id: r, texto: "Relés y\nestación", col: 3}
+enlaces:
+  - [e, o, "I2C\nGPIO4"]
+  - [h, e, "estados\nacciones"]
+  - [h, r, "API 6053"]

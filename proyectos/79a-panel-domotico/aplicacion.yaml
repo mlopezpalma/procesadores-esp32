@@ -1,0 +1,14 @@
+titulo: Panel domótico táctil
+nodos:
+  - {id: z, texto: "Luces y sensores\nZigbee", col: 0}
+  - {id: z2m, texto: "Coordinador\n+ Zigbee2MQTT", col: 1, fila: 0}
+  - {id: r, texto: "Nodo de relés\n(79b)", col: 1, fila: 1}
+  - {id: b, texto: "Broker\nMosquitto", col: 2, fila: 0}
+  - {id: ha, texto: "Home\nAssistant", col: 2, fila: 1}
+  - {id: p, texto: "ESP32-S3\npanel LVGL", col: 3, destacado: true}
+enlaces:
+  - [z, z2m, Zigbee]
+  - [z2m, b, JSON]
+  - [r, b, ON/OFF]
+  - [ha, b, MQTT]
+  - [p, b, WiFi · MQTT]

@@ -1,0 +1,14 @@
+titulo: El bus I2C interno del Waveshare ESP32-S3-Touch-LCD-4.3 (ya cableado en la placa)
+placa: {id: S3, nombre: ESP32-S3, variante: esp32s3}
+modulos:
+  - {id: TP, nombre: Táctil GT911, pines: [SDA, SCL, INT, RESET]}
+  - {id: EXP, nombre: Expansor CH422G, pines: [SDA, SCL, EXIO1, EXIO2, EXIO3, EXIO4]}
+  - {id: LCD, nombre: Panel RGB (ST7262), pines: [RESET, LED]}
+redes:
+  SDA: [S3.GPIO8, TP.SDA, EXP.SDA]
+  SCL: [S3.GPIO9, TP.SCL, EXP.SCL]
+  TP_INT: [S3.GPIO4, TP.INT]
+  TP_RST: [EXP.EXIO1, TP.RESET]
+  LUZ: [EXP.EXIO2, LCD.LED]
+  LCD_RST: [EXP.EXIO3, LCD.RESET]
+  SD_CS: [EXP.EXIO4]

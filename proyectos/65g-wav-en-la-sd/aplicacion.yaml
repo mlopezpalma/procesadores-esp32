@@ -1,0 +1,12 @@
+titulo: Grabar y reproducir audio en la microSD
+nodos:
+  - {id: mic, texto: "INMP441\n16 kHz", col: 0}
+  - {id: e, texto: "ESP32\nWAV y MP3", col: 1, destacado: true}
+  - {id: sd, texto: "microSD\nFAT", col: 2, fila: 0}
+  - {id: amp, texto: "MAX98357\naltavoz", col: 2, fila: 1}
+  - {id: pc, texto: "PC\nlee la tarjeta", col: 3}
+enlaces:
+  - [mic, e, I2S]
+  - [e, sd, SPI]
+  - [e, amp, I2S]
+  - [sd, pc, lector USB]

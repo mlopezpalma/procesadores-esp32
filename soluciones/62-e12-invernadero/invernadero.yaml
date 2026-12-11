@@ -1,0 +1,58 @@
+# Capítulo 62, ejercicio 12 — La respuesta correcta al prompt del
+# capítulo, validada con «esphome config» (ESPHome 2026.11.2).
+substitutions:
+  nombre: invernadero
+  nombre_visible: Invernadero
+
+packages:
+  base: !include ../../esphome/comun/base.yaml
+
+api:
+  encryption:
+    key: !secret api_invernadero
+
+external_components:
+  - source:
+      type: local
+      path: ../../esphome/componentes
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: sht4x
+    update_interval: 30s
+    temperature:
+      name: Temperatura
+      id: temperatura
+    humidity:
+      name: Humedad
+      id: humedad
+  - platform: deficit_vapor
+    name: DPV
+    temperatura: temperatura
+    humedad: humedad
+
+switch:
+  - platform: gpio
+    id: ventilador
+    name: Ventilador
+    pin: GPIO25
+    restore_mode: ALWAYS_OFF
+
+climate:
+  - platform: thermostat
+    name: Termostato
+    sensor: temperatura
+    min_cooling_off_time: 60s     # protege el motor del ventilador
+    min_cooling_run_time: 60s
+    min_idle_time: 30s
+    cool_action:
+      - switch.turn_on: ventilador
+    idle_action:
+      - switch.turn_off: ventilador
+    default_preset: Casa
+    preset:
+      - name: Casa
+        default_target_temperature_high: 26 °C

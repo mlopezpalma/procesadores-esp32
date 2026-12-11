@@ -1,0 +1,78 @@
+# Reglas de alerta del capítulo 61. Cada una: una consulta Flux (A),
+# una reducción a un número por placa (B) y una condición (C).
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: placas
+    folder: Libro ESP32
+    interval: 1m                   # se evalúan cada minuto
+    rules:
+      - uid: temperatura-alta
+        title: Temperatura alta
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: influx-libro
+            model:
+              refId: A
+              query: |-
+                from(bucket: "libro")
+                  |> range(start: -10m)
+                  |> filter(fn: (r) => r._measurement == "ambiente"
+                       and r._field == "temp")
+                  |> group(columns: ["placa"])
+                  |> mean()
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A,
+                    reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [30]}
+        for: 5m                    # 5 min seguidos por encima
+        noDataState: OK
+        execErrState: Error
+        labels: {gravedad: aviso}
+        annotations:
+          summary: "Una placa pasa de 30 °C (ver la etiqueta placa)"
+
+      - uid: placa-callada
+        title: Placa sin datos
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: influx-libro
+            model:
+              refId: A
+              query: |-
+                from(bucket: "libro")
+                  |> range(start: -5m)
+                  |> filter(fn: (r) => r._measurement == "ambiente"
+                       and r._field == "temp")
+                  |> group(columns: ["placa"])
+                  |> count()
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A,
+                    reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: lt, params: [1]}
+        for: 0s
+        noDataState: Alerting      # sin filas = nadie habla: avisa
+        execErrState: Error
+        labels: {gravedad: grave}
+        annotations:
+          summary: "Ninguna medida en 5 minutos"

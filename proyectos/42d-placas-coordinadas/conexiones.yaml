@@ -1,0 +1,9 @@
+titulo: LED del grupo en el GPIO26; el botón es el BOOT de la placa (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos: []
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [GPIO26_R, LED_A]}
+  - {tipo: led, id: D1, entre: [LED_A, GND]}
+redes:
+  GPIO26_R: [ESP32.GPIO26]
+  GND: [ESP32.GND]

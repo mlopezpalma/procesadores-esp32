@@ -1,0 +1,8 @@
+titulo: LED del proyecto 50a (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [GPIO18_R, LED_A]}
+  - {tipo: led, id: D1, entre: [LED_A, GND]}
+redes:
+  GPIO18_R: [C6.GPIO18]
+  GND: [C6.GND]

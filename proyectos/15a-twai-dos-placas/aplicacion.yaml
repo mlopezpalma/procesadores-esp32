@@ -1,0 +1,10 @@
+titulo: Dos nodos que se envían tramas por CAN
+nodos:
+  - {id: pa, texto: "PC\nmonitor A", col: 0}
+  - {id: a, texto: "ESP32\nnodo A", col: 1, destacado: true}
+  - {id: b, texto: "ESP32\nnodo B", col: 2, destacado: true}
+  - {id: pb, texto: "PC\nmonitor B", col: 3}
+enlaces:
+  - [a, pa, USB]
+  - [a, b, ↔ CAN]
+  - [b, pb, USB]

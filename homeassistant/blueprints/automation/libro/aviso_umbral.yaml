@@ -1,0 +1,47 @@
+# Capítulo 62 — Plano (blueprint): avisar cuando un sensor pasa de
+# un umbral durante un tiempo. Se reutiliza con distintos sensores.
+blueprint:
+  name: Aviso por umbral (libro)
+  description: Notificación cuando un sensor supera un valor.
+  domain: automation
+  input:
+    sensor:
+      name: Sensor
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    umbral:
+      name: Umbral
+      selector:
+        number:
+          min: -1000
+          max: 100000
+          step: 0.1
+          mode: box
+    minutos:
+      name: Minutos por encima
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 240
+          unit_of_measurement: min
+
+variables:
+  minutos: !input minutos
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input sensor
+    above: !input umbral
+    for:
+      minutes: !input minutos
+
+actions:
+  - action: persistent_notification.create
+    data:
+      title: >-
+        Aviso: {{ state_attr(trigger.entity_id, 'friendly_name') }}
+      message: >-
+        Vale {{ trigger.to_state.state }} desde hace {{ minutos }} min.

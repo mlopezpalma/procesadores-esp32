@@ -1,0 +1,10 @@
+titulo: Coordinador que dibuja el mapa de su red
+nodos:
+  - {id: f, texto: "Dispositivos\nfinales 47a, 47d", col: 0}
+  - {id: r, texto: "Routers\n47f, 47g, 48d", col: 1}
+  - {id: c, texto: "C6 o H2 48a\ncoordinador", col: 2, destacado: true}
+  - {id: p, texto: "PC\nmapa.py", col: 3}
+enlaces:
+  - [f, r, "Zigbee"]
+  - [r, c, "Zigbee\nMgmt_Lqi_rsp"]
+  - [c, p, "USB · líneas ENLACE;…"]

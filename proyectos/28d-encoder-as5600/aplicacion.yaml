@@ -1,0 +1,10 @@
+titulo: Comprobar el AS5600 antes de cerrar el lazo
+nodos:
+  - {id: i, texto: "Imán\ndiametral", col: 0}
+  - {id: as, texto: "AS5600\n12 bits", col: 1}
+  - {id: e, texto: "ESP32", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [i, as, campo]
+  - [as, e, I2C]
+  - [e, pc, USB]

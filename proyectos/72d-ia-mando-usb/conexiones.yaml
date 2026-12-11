@@ -1,0 +1,17 @@
+titulo: Mando USB con dos ejes y cuatro botones (ESP32-S3 DevKitC-1)
+placa: {id: S3, nombre: ESP32-S3 DevKitC-1, variante: esp32s3}
+modulos:
+  - {id: JOY, nombre: Palanca analógica (dos potenciómetros), pines: [VCC, VRX, VRY, GND]}
+  - {id: B1, nombre: Botón 1, pines: ["1", "2"]}
+  - {id: B2, nombre: Botón 2, pines: ["1", "2"]}
+  - {id: B3, nombre: Botón 3, pines: ["1", "2"]}
+  - {id: B4, nombre: Botón 4, pines: ["1", "2"]}
+redes:
+  EJE_X: [S3.GPIO1, JOY.VRX]
+  EJE_Y: [S3.GPIO2, JOY.VRY]
+  BOTON1: [S3.GPIO4, B1.1]
+  BOTON2: [S3.GPIO5, B2.1]
+  BOTON3: [S3.GPIO6, B3.1]
+  BOTON4: [S3.GPIO7, B4.1]
+  3V3: [S3.3V3, JOY.VCC]
+  GND: [S3.GND, JOY.GND, B1.2, B2.2, B3.2, B4.2]

@@ -1,0 +1,17 @@
+titulo: Robot diferencial, parte de lógica, con las entradas del TB6612FNG y los encoders (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TB, nombre: TB6612FNG (lógica), pines: [VCC, GND, STBY, PWMA, AIN1, AIN2, PWMB, BIN1, BIN2]}
+  - {id: EI, nombre: Encoder izquierdo, pines: [VCC, GND, A, B]}
+  - {id: ED, nombre: Encoder derecho, pines: [VCC, GND, A, B]}
+redes:
+  3V3: [ESP32.3V3, TB.VCC, TB.STBY, TB.PWMA, TB.PWMB, EI.VCC, ED.VCC]
+  ENC_DA: [ESP32.GPIO4, ED.A]
+  AIN1: [ESP32.GPIO18, TB.AIN1]
+  AIN2: [ESP32.GPIO19, TB.AIN2]
+  ENC_DB: [ESP32.GPIO23, ED.B]
+  BIN1: [ESP32.GPIO25, TB.BIN1]
+  BIN2: [ESP32.GPIO26, TB.BIN2]
+  ENC_IA: [ESP32.GPIO32, EI.A]
+  ENC_IB: [ESP32.GPIO33, EI.B]
+  GND: [ESP32.GND, TB.GND, EI.GND, ED.GND]

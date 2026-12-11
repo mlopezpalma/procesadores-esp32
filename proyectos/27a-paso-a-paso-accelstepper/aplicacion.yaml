@@ -1,0 +1,10 @@
+titulo: Paso a paso con rampa trapezoidal
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nAccelStepper", col: 1, destacado: true}
+  - {id: d, texto: "A4988\n1/16 de paso", col: 2}
+  - {id: m, texto: "Motor\nNEMA 17", col: 3}
+enlaces:
+  - [pc, e, órdenes]
+  - [e, d, STEP/DIR]
+  - [d, m, bobinas]

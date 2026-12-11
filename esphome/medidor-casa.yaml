@@ -1,0 +1,87 @@
+# Capítulo 62 — Medidor de energía Eastron SDM120 por Modbus RTU
+# (RS-485, MAX3485), con los mismos registros y el mismo montaje
+# que el proyecto 54a. Lo lee modbus_controller de ESPHome.
+substitutions:
+  nombre: medidor-casa
+  nombre_visible: Medidor casa
+
+packages:
+  base: !include comun/base.yaml
+
+api:
+  encryption:
+    key: !secret api_medidor
+
+uart:
+  id: uart_rs485
+  rx_pin: GPIO26                  # RO del MAX3485
+  tx_pin: GPIO27                  # DI del MAX3485
+  baud_rate: 2400                 # SDM120 de fábrica: 2400 8N1
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+modbus:
+  uart_id: uart_rs485
+  flow_control_pin: GPIO25        # DE y /RE juntos
+
+modbus_controller:
+  - id: sdm120
+    address: 1                    # dirección de fábrica
+    update_interval: 10s
+
+sensor:                           # registros de entrada (función 04)
+  - platform: modbus_controller
+    modbus_controller_id: sdm120
+    name: Tensión
+    register_type: read
+    address: 0x0000
+    value_type: FP32              # dos registros, palabra alta primero
+    unit_of_measurement: V
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm120
+    name: Corriente
+    register_type: read
+    address: 0x0006
+    value_type: FP32
+    unit_of_measurement: A
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm120
+    name: Potencia
+    register_type: read
+    address: 0x000C
+    value_type: FP32
+    unit_of_measurement: W
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 0
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm120
+    name: Frecuencia
+    register_type: read
+    address: 0x0046
+    value_type: FP32
+    unit_of_measurement: Hz
+    device_class: frequency
+    state_class: measurement
+    accuracy_decimals: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm120
+    name: Energía
+    register_type: read
+    address: 0x0048
+    value_type: FP32
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing  # vale para el panel de energía
+    accuracy_decimals: 3

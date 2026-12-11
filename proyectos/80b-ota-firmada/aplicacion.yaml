@@ -1,0 +1,10 @@
+titulo: OTA firmada con vuelta atrás
+nodos:
+  - {id: pc, texto: "PC\nfirmar_ota.py", col: 0}
+  - {id: s, texto: "Servidor\nHTTPS", col: 1}
+  - {id: e, texto: "ESP32\nverifica la firma", col: 2, destacado: true}
+  - {id: r, texto: "Ranura OTA\na prueba", col: 3}
+enlaces:
+  - [pc, s, binario + firma]
+  - [s, e, HTTPS · CA fijada]
+  - [e, r, solo si la firma vale]

@@ -1,0 +1,8 @@
+titulo: "Consola 49a: la CLI de OpenThread por el puerto serie"
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32-C6 / H2\nOpenThread CLI", col: 1, destacado: true}
+  - {id: o, texto: "Otros nodos\nThread", col: 2}
+enlaces:
+  - [pc, e, "USB · comandos\ndataset, state…"]
+  - [e, o, "802.15.4\n6LoWPAN/IPv6"]

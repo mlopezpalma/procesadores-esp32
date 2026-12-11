@@ -1,0 +1,14 @@
+titulo: ESC mandado por PWM de 50 Hz desde el GPIO25 (ESP32 DevKitC; para DShot, la señal va al GPIO26)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: BAT, nombre: Batería con fusible, pines: ["+", "-"]}
+  - {id: ESC, nombre: ESC (sin hélice), pines: [+BAT, "-BAT", SEÑAL, GND, +5V BEC, A, B, C]}
+  - {id: MOT, nombre: Motor sin escobillas, pines: [A, B, C]}
+redes:
+  PWM: [ESP32.GPIO25, ESC.SEÑAL]
+  DSHOT: [ESP32.GPIO26]
+  VBAT: [BAT.+, ESC.+BAT]
+  FASE_A: [ESC.A, MOT.A]
+  FASE_B: [ESC.B, MOT.B]
+  FASE_C: [ESC.C, MOT.C]
+  GND: [ESP32.GND, ESC.GND, ESC.-BAT, BAT.-]

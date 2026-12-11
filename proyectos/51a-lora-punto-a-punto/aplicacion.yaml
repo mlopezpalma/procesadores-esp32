@@ -1,0 +1,8 @@
+titulo: Dos nodos LoRa que se envían tramas y miden RSSI y SNR
+nodos:
+  - {id: a, texto: "Nodo A\nESP32 + SX1276", col: 0, destacado: true}
+  - {id: b, texto: "Nodo B\nESP32-S3 + SX1262", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [a, b, "LoRa 869,525 MHz\nSF9 · BW 125 kHz"]
+  - [b, pc, "USB · RSSI, SNR, Δf"]

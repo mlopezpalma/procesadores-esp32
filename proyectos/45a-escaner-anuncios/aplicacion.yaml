@@ -1,0 +1,8 @@
+titulo: "Escáner de anuncios BLE: canales 37-39 y salida al PC por USB"
+nodos:
+  - {id: a, texto: "Aparatos BLE\ncercanos", col: 0}
+  - {id: e, texto: "ESP32\nescáner 45a", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nble serie", col: 2}
+enlaces:
+  - [a, e, "anuncios"]
+  - [e, pc, "USB"]

@@ -1,0 +1,17 @@
+titulo: Seguidor de línea, parte de lógica, con la regleta IR y las entradas del TB6612FNG (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: IR, nombre: Regleta IR, pines: [VCC, GND, S1, S2, S3, S4, S5]}
+  - {id: TB, nombre: TB6612FNG (lógica), pines: [VCC, GND, STBY, PWMA, AIN1, AIN2, PWMB, BIN1, BIN2]}
+redes:
+  3V3: [ESP32.3V3, IR.VCC, TB.VCC, TB.STBY, TB.PWMA, TB.PWMB]
+  AIN1: [ESP32.GPIO18, TB.AIN1]
+  AIN2: [ESP32.GPIO19, TB.AIN2]
+  BIN1: [ESP32.GPIO25, TB.BIN1]
+  BIN2: [ESP32.GPIO26, TB.BIN2]
+  S5: [ESP32.GPIO32, IR.S5]
+  S3: [ESP32.GPIO34, IR.S3]
+  S4: [ESP32.GPIO35, IR.S4]
+  S1: [ESP32.GPIO36, IR.S1]
+  S2: [ESP32.GPIO39, IR.S2]
+  GND: [ESP32.GND, IR.GND, TB.GND]

@@ -1,0 +1,9 @@
+titulo: Muestreo en un núcleo y carga de red en el otro
+nodos:
+  - {id: n1, texto: "Núcleo 1\nmuestreo\n10 kHz", col: 0, fila: 0, destacado: true}
+  - {id: n0, texto: "Núcleo 0\nWiFi y lwIP", col: 0, fila: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 1, fila: 0}
+  - {id: ap, texto: "Punto de\nacceso WiFi", col: 1, fila: 1}
+enlaces:
+  - [n1, pc, USB]
+  - [n0, ap, UDP 1 KB]

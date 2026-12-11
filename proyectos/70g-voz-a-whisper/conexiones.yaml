@@ -1,0 +1,14 @@
+titulo: INMP441 y lámpara LED (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: MIC, nombre: Módulo INMP441, pines: [VDD, SCK, WS, SD, L/R, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [LUZ, ANODO]}
+  - {tipo: led, id: D1, entre: [ANODO, GND]}
+redes:
+  BCLK: [ESP32.GPIO26, MIC.SCK]
+  WS: [ESP32.GPIO25, MIC.WS]
+  SD: [ESP32.GPIO33, MIC.SD]
+  LUZ: [ESP32.GPIO23]
+  3V3: [ESP32.3V3, MIC.VDD]
+  GND: [ESP32.GND, MIC.GND, MIC.L/R]

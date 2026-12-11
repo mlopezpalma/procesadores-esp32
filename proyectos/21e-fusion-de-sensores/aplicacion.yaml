@@ -1,0 +1,8 @@
+titulo: Tres filtros de fusión con los datos del MPU6050
+nodos:
+  - {id: m, texto: "MPU6050\nacel. + giro", col: 0}
+  - {id: e, texto: "ESP32\ntres filtros", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [m, e, I2C]
+  - [e, pc, USB]

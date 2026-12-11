@@ -1,0 +1,19 @@
+titulo: Estación 73a, sensores y batería (ESP32-C3 DevKitM-1)
+placa: {id: C3, nombre: ESP32-C3 DevKitM-1, variante: esp32c3}
+modulos:
+  - {id: BAT, nombre: Celda 18650, pines: [VBAT, GND]}
+  - {id: LDO, nombre: "Regulador 3,3 V", pines: [VIN, GND, VOUT]}
+  - {id: BME, nombre: Módulo BME280, pines: [VCC, GND, SCL, SDA]}
+  - {id: SCD, nombre: Módulo SCD41, pines: [VDD, GND, SCL, SDA]}
+  - {id: BH, nombre: Módulo BH1750, pines: [VCC, GND, SCL, SDA, ADDR]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "1 MΩ", entre: [VBAT, ADC_BAT]}
+  - {tipo: resistencia, id: R2, valor: "1 MΩ", entre: [ADC_BAT, GND]}
+  - {tipo: condensador, id: C1, valor: "100 nF", entre: [ADC_BAT, GND]}
+redes:
+  VBAT: [BAT.VBAT, LDO.VIN]
+  3V3: [LDO.VOUT, C3.3V3, BME.VCC, SCD.VDD, BH.VCC]
+  GND: [BAT.GND, LDO.GND, C3.GND, BME.GND, SCD.GND, BH.GND, BH.ADDR]
+  SDA: [C3.GPIO0, BME.SDA, SCD.SDA, BH.SDA]
+  SCL: [C3.GPIO1, BME.SCL, SCD.SCL, BH.SCL]
+  ADC_BAT: [C3.GPIO3]

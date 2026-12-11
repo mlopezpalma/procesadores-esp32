@@ -1,0 +1,8 @@
+titulo: Seguimiento de un color con un servo de giro
+nodos:
+  - {id: s, texto: "Sensor\n(RGB565 QQVGA)", col: 0}
+  - {id: e, texto: "ESP32\nmáscara de color\n· manchas · P", col: 1, destacado: true}
+  - {id: v, texto: "Servo de giro\n(mueve la cámara)", col: 2}
+enlaces:
+  - [s, e, DVP · DMA]
+  - [e, v, "GPIO14 · PWM\n50 Hz, 14 bits"]

@@ -1,0 +1,9 @@
+titulo: BME280 del sensor Matter 50d (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: BME280, nombre: BME280 (0x76), pines: [VCC, SDA, SCL, SDO, GND]}
+redes:
+  SDA: [C6.GPIO6, BME280.SDA]
+  SCL: [C6.GPIO7, BME280.SCL]
+  3V3: [C6.3V3, BME280.VCC]
+  GND: [C6.GND, BME280.GND, BME280.SDO]

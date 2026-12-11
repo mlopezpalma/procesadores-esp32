@@ -1,0 +1,9 @@
+titulo: Cuatro dígitos con TM1637 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TM, nombre: Módulo TM1637, pines: [VCC, GND, CLK, DIO]}
+redes:
+  CLK: [ESP32.GPIO25, TM.CLK]
+  DIO: [ESP32.GPIO26, TM.DIO]
+  3V3: [ESP32.3V3, TM.VCC]
+  GND: [ESP32.GND, TM.GND]

@@ -1,0 +1,30 @@
+# Capítulo 60 — La base de servicios: Mosquitto con MQTT (1883) y
+# MQTT por WebSocket (9001) para las páginas web. Igual en Linux,
+# Windows (Docker Desktop con WSL2), macOS y Raspberry Pi OS de
+# 64 bits. Desde esta carpeta:
+#   ./crear_usuario.sh placa1        (una vez por usuario)
+#   docker compose up -d
+name: libro
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine   # versión fija, nunca latest
+    restart: unless-stopped                 # vuelve tras un reinicio
+    ports:
+      - "1883:1883"                         # MQTT
+      - "9001:9001"                         # MQTT por WebSocket
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto-datos:/mosquitto/data     # retenidos y sesiones
+      - mosquitto-registro:/mosquitto/log
+    healthcheck:                            # ¿acepta conexiones?
+      test: ["CMD", "nc", "-z", "127.0.0.1", "1883"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:                                # que el registro no
+      driver: json-file                     # llene la tarjeta SD
+      options: {max-size: "10m", max-file: "3"}
+
+volumes:
+  mosquitto-datos:
+  mosquitto-registro:

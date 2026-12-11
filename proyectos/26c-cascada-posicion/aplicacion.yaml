@@ -1,0 +1,15 @@
+titulo: Control en cascada de posición, velocidad y corriente
+nodos:
+  - {id: py, texto: "PC\nórdenes y\nregistro", col: 0, fila: 0}
+  - {id: e, texto: "ESP32\nposición 200 Hz\nvelocidad 1 kHz", col: 1, fila: 0, destacado: true}
+  - {id: ina, texto: "INA219\ncorriente", col: 3, fila: -1.1}
+  - {id: tb, texto: "Puente H\nTB6612FNG", col: 2, fila: 0}
+  - {id: enc, texto: "Encoder\nA y B", col: 2, fila: 1.1}
+  - {id: m, texto: "Motor con\nencoder", col: 3, fila: 0}
+enlaces:
+  - [e, py, "USB ↔"]
+  - [ina, e, I2C]
+  - [e, tb, MCPWM]
+  - [tb, m, AO1/2]
+  - [m, enc, eje]
+  - [enc, e, PCNT]

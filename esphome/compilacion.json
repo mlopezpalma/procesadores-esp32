@@ -1,0 +1,68 @@
+{
+ "esphome": "2026.11.2",
+ "fecha": "2026-12-03",
+ "cadena": "ESP-IDF 5.5.6 nativa (la de ESPHome por defecto)",
+ "placa": "esp32dev",
+ "resultados": {
+  "estacion-salon": {
+   "ram": [
+    44924,
+    180736
+   ],
+   "flash": [
+    866847,
+    1835008
+   ]
+  },
+  "pantalla-entrada": {
+   "ram": [
+    45132,
+    180736
+   ],
+   "flash": [
+    894563,
+    1835008
+   ]
+  },
+  "presencia-salon": {
+   "ram": [
+    45668,
+    180736
+   ],
+   "flash": [
+    865367,
+    1835008
+   ]
+  },
+  "medidor-casa": {
+   "ram": [
+    45284,
+    180736
+   ],
+   "flash": [
+    870279,
+    1835008
+   ]
+  },
+  "reles-salon": {
+   "ram": [
+    44964,
+    180736
+   ],
+   "flash": [
+    852779,
+    1835008
+   ]
+  },
+  "proxy-ble": {
+   "ram": [
+    67964,
+    124580
+   ],
+   "flash": [
+    1256227,
+    1835008
+   ]
+  }
+ }
+}

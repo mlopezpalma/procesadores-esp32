@@ -1,0 +1,10 @@
+titulo: Estación de tinta electrónica con deep sleep
+nodos:
+  - {id: s, texto: "BME280\nmodo forzado", col: 0}
+  - {id: e, texto: "ESP32\ncada 10 min", col: 1, destacado: true}
+  - {id: r, texto: "Memoria\nRTC", col: 1, fila: 1}
+  - {id: p, texto: "E-paper\n2,9 pulgadas", col: 2}
+enlaces:
+  - [s, e, I2C]
+  - [e, r, RTC]
+  - [e, p, SPI]

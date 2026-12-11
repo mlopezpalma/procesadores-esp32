@@ -1,0 +1,28 @@
+# Capítulo 62 — Configuración de Home Assistant del libro. Lo que
+# se puede hacer desde la interfaz (integraciones, áreas, usuarios)
+# se hace allí; aquí va lo que conviene tener en el repositorio.
+default_config:                   # la configuración básica habitual
+
+homeassistant:
+  packages: !include_dir_named paquetes   # un archivo por tema
+
+# Las automatizaciones de la interfaz van a automations.yaml; las
+# del libro, escritas a mano, en su propio bloque con etiqueta.
+automation: !include automations.yaml
+automation libro: !include automatizaciones.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+lovelace:
+  dashboards:
+    panel-libro:                  # la clave lleva un guion
+      mode: yaml
+      filename: paneles/casa.yaml
+      title: Casa del libro
+      icon: mdi:home-analytics
+      show_in_sidebar: true
+
+# Integración propia del capítulo 62 (custom_components/libro_placa)
+libro_placa:
+  host: placa-api.local
+  ficha: !secret placa_api_ficha

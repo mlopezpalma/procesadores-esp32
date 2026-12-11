@@ -1,0 +1,8 @@
+; Proyecto p17: pantalla ILI9341 con LovyanGFX y tactil XPT2046 (ESP32-2432S028R)
+[env:jczn_2432s028r]
+platform = https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip
+board = jczn_2432s028r
+framework = arduino
+monitor_speed = 115200
+lib_deps =
+    lovyan03/LovyanGFX@1.3.1

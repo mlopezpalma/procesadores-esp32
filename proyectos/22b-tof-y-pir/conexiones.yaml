@@ -1,0 +1,12 @@
+titulo: PIR HC-SR501 y láser VL53L0X (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TOF, nombre: Módulo VL53L0X, pines: [VIN, SCL, SDA, GND, XSHUT]}
+  - {id: PIR, nombre: PIR HC-SR501, pines: [VCC, OUT, GND]}
+redes:
+  3V3: [ESP32.3V3, TOF.VIN]
+  5V: [ESP32.5V, PIR.VCC]
+  SDA: [ESP32.GPIO21, TOF.SDA]
+  SCL: [ESP32.GPIO22, TOF.SCL]
+  PIR_OUT: [ESP32.GPIO27, PIR.OUT]
+  GND: [ESP32.GND, TOF.GND, PIR.GND]

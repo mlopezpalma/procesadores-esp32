@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Capítulo 75 — Mando del robot autónomo 75a por Web Bluetooth.
+     Chrome o Edge, en https o en http://localhost. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mando del robot 75a</title>
+<link rel="stylesheet" href="../comun/estilo.css">
+<style>
+  #joystick { width: 16rem; height: 16rem; border: 2px solid var(--borde);
+              border-radius: 1rem; touch-action: none; margin: 1rem 0;
+              display: grid; place-items: center; color: var(--tenue); }
+  #estado { font-size: 2rem; margin: .5rem 0; }
+</style>
+<script type="module" src="mando.js"></script>
+</head>
+<body>
+<h1>Robot 75a</h1>
+<button id="conectar">Conectar</button>
+<button data-orden="manual">Manual</button>
+<button data-orden="auto">Automático</button>
+<button data-orden="parar">Parar</button>
+<button data-orden="rearmar">Rearmar</button>
+<div id="estado">—</div>
+<div id="datos"></div>
+<div id="joystick">mantén pulsado y arrastra</div>
+<p id="aviso">Sin conectar.</p>
+</body>
+</html>

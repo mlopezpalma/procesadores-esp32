@@ -1,0 +1,10 @@
+titulo: ICM-42688-P por I2C con dato listo en INT1 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: ICM, nombre: ICM-42688-P (0x68), pines: [VCC, SCL, SDA, INT1, AD0, GND]}
+redes:
+  INT1: [ESP32.GPIO4, ICM.INT1]
+  SDA: [ESP32.GPIO21, ICM.SDA]
+  SCL: [ESP32.GPIO22, ICM.SCL]
+  3V3: [ESP32.3V3, ICM.VCC]
+  GND: [ESP32.GND, ICM.AD0, ICM.GND]

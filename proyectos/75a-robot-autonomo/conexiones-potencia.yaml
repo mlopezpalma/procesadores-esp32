@@ -1,0 +1,14 @@
+titulo: Robot autónomo, parte de potencia, con la batería, el INA219 en el lado alto, el regulador y la alimentación del puente (XIAO ESP32S3 Sense)
+placa: {id: XIAO, nombre: XIAO ESP32S3 Sense, variante: esp32s3}
+modulos:
+  - {id: BAT, nombre: Batería 3S con fusible, pines: ["+", "-"]}
+  - {id: INA, nombre: "INA219 (shunt de 0,1 Ω)", pines: [VIN+, VIN-]}
+  - {id: REG, nombre: Regulador 5 V, pines: [VIN, GND, VOUT]}
+  - {id: TB, nombre: TB6612FNG (alimentación), pines: [VM, GND]}
+componentes:
+  - {tipo: condensador, id: C1, valor: "470 µF", entre: [VBAT, GND]}
+redes:
+  BAT_MAS: [BAT.+, INA.VIN+]
+  VBAT: [INA.VIN-, REG.VIN, TB.VM]
+  5V: [REG.VOUT, XIAO.5V]
+  GND: [XIAO.GND, BAT.-, REG.GND, TB.GND]

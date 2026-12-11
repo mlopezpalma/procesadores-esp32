@@ -1,0 +1,10 @@
+titulo: Actualización OTA por Zigbee
+nodos:
+  - {id: p, texto: "PC\nota.py", col: 0}
+  - {id: z, texto: "Zigbee2MQTT\nservidor OTA", col: 1}
+  - {id: u, texto: "Adaptador USB\ncoordinador", col: 2}
+  - {id: e, texto: "C6 o H2 48e\ncliente OTA", col: 3, destacado: true}
+enlaces:
+  - [p, z, "archivo .ota"]
+  - [z, u, "USB serie"]
+  - [u, e, "Image Block\n0x0019, 223 B"]

@@ -1,0 +1,8 @@
+titulo: Tres luces en un nodo, cada una en su endpoint
+nodos:
+  - {id: i, texto: "Interruptor 47c\nu otro controlador", col: 0}
+  - {id: e, texto: "C6 o H2 47b\nep 10 On/Off\nep 11 + Level\nep 12 + Color", col: 1, destacado: true}
+  - {id: l, texto: "LED, LED PWM\ny LED RGB", col: 2}
+enlaces:
+  - [i, e, "Zigbee: 0x0006,\n0x0008 y 0x0300"]
+  - [e, l, "GPIO y PWM\na 5 kHz"]

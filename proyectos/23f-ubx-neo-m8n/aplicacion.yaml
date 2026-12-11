@@ -1,0 +1,10 @@
+titulo: NEO-M8N a 10 Hz con UBX-NAV-PVT
+nodos:
+  - {id: s, texto: "Satélites\nGPS", col: 0}
+  - {id: g, texto: "NEO-M8N\n10 Hz", col: 1}
+  - {id: e, texto: "ESP32\nbiblioteca\nde SparkFun", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [s, g, L1]
+  - [e, g, "UBX ↔"]
+  - [e, pc, "USB ↔"]

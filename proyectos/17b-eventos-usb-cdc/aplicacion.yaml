@@ -1,0 +1,12 @@
+titulo: Un puerto CDC de pruebas y un registro de eventos por el conversor
+nodos:
+  - {id: e, texto: "ESP32-S3\neventos\nUSB CDC", col: 0, destacado: true}
+  - {id: u, texto: "Conversor\n(«UART»)", col: 1}
+  - {id: n, texto: "USB integrado\n(«USB»)", col: 1}
+  - {id: a, texto: "PC\nregistro\nttyUSB0", col: 2}
+  - {id: b, texto: "PC\npruebas\nttyACM0", col: 2}
+enlaces:
+  - [e, u, Serial0]
+  - [e, n, ↔ Serial]
+  - [u, a, USB]
+  - [n, b, ↔ USB]

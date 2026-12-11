@@ -1,0 +1,10 @@
+titulo: Un tercer nodo escucha el bus sin dar ACK
+nodos:
+  - {id: a, texto: "ESP32\nnodo A (15a)", col: 0}
+  - {id: b, texto: "ESP32\nnodo B (15a)", col: 0}
+  - {id: c, texto: "ESP32\nsolo escucha\n(15c)", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor", col: 2}
+enlaces:
+  - [a, c, ↔ CAN]
+  - [b, c, ↔ CAN]
+  - [c, pc, USB]

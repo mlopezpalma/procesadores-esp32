@@ -1,0 +1,8 @@
+titulo: "Distancia por tiempo de vuelo (FTM, 802.11mc)"
+nodos:
+  - {id: a, texto: "Placa A\nrespondedor", col: 0}
+  - {id: b, texto: "Placa B\niniciador", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor", col: 2}
+enlaces:
+  - [a, b, FTM]
+  - [b, pc, USB]

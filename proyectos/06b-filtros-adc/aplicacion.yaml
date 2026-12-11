@@ -1,0 +1,8 @@
+titulo: Muestreo a 1 kHz, dos filtros y el Serial Plotter
+nodos:
+  - {id: p, texto: "Potenciómetro", col: 0}
+  - {id: e, texto: "ESP32\nADC a 1 kHz\ny dos filtros", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nSerial Plotter", col: 2}
+enlaces:
+  - [p, e, ADC]
+  - [e, pc, USB]

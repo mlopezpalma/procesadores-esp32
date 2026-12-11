@@ -1,0 +1,20 @@
+titulo: FOC con AS5600 y puente trifásico (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: AS, nombre: Módulo AS5600, pines: [VCC, GND, SDA, SCL, DIR]}
+  - {id: PTE, nombre: Puente trifásico, pines: [VM, GND, IN1, IN2, IN3, EN, OUT1, OUT2, OUT3]}
+  - {id: MOT, nombre: Motor de cardán, pines: [A, B, C]}
+  - {id: FTE, nombre: Fuente de 12 V, pines: ["+", "-"]}
+redes:
+  PWM_A: [ESP32.GPIO25, PTE.IN1]
+  PWM_B: [ESP32.GPIO26, PTE.IN2]
+  PWM_C: [ESP32.GPIO27, PTE.IN3]
+  EN: [ESP32.GPIO14, PTE.EN]
+  SDA: [ESP32.GPIO21, AS.SDA]
+  SCL: [ESP32.GPIO22, AS.SCL]
+  FASE_A: [PTE.OUT1, MOT.A]
+  FASE_B: [PTE.OUT2, MOT.B]
+  FASE_C: [PTE.OUT3, MOT.C]
+  12V: [FTE.+, PTE.VM]
+  3V3: [ESP32.3V3, AS.VCC]
+  GND: [ESP32.GND, AS.GND, AS.DIR, PTE.GND, FTE.-]

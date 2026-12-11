@@ -1,0 +1,10 @@
+titulo: "Persiana Matter 50h con dos relés y posición estimada por tiempo"
+nodos:
+  - {id: h, texto: "Dos relés\nmotor", col: 0}
+  - {id: e, texto: "ESP32 50h\nWindow Covering", col: 1, destacado: true}
+  - {id: r, texto: "Router WiFi o\nborder router Thread", col: 2}
+  - {id: c, texto: "Controlador\nHome Assistant, Google,\nApple, Alexa, chip-tool", col: 3}
+enlaces:
+  - [h, e, "GPIO"]
+  - [e, r, "WiFi o Thread\nIPv6"]
+  - [r, c, "Matter (CASE)\nUDP 5540"]

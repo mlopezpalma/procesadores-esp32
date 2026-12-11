@@ -1,0 +1,12 @@
+titulo: Conmutación en seis pasos guiada por los Hall
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 1, fila: 1}
+  - {id: h, texto: "Sensores\nHall", col: 0, fila: 0}
+  - {id: e, texto: "ESP32\nseis pasos", col: 1, fila: 0, destacado: true}
+  - {id: p, texto: "Puente\ntrifásico", col: 2}
+  - {id: m, texto: "Motor\nBLDC", col: 3}
+enlaces:
+  - [h, e, 3 GPIO]
+  - [pc, e, USB]
+  - [e, p, IN y EN]
+  - [p, m, 3 fases]

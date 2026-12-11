@@ -1,0 +1,485 @@
+[
+ {
+  "id": "subflujo-umbral",
+  "type": "subflow",
+  "name": "Umbral con histéresis",
+  "info": "Avisa una vez al pasar de ALTO y otra al bajar de BAJO, por placa.",
+  "category": "",
+  "in": [
+   {
+    "x": 60,
+    "y": 80,
+    "wires": [
+     {
+      "id": "fn-umbral"
+     }
+    ]
+   }
+  ],
+  "out": [
+   {
+    "x": 380,
+    "y": 80,
+    "wires": [
+     {
+      "id": "fn-umbral",
+      "port": 0
+     }
+    ]
+   }
+  ],
+  "env": [
+   {
+    "name": "ALTO",
+    "type": "num",
+    "value": "30"
+   },
+   {
+    "name": "BAJO",
+    "type": "num",
+    "value": "28"
+   }
+  ],
+  "meta": {},
+  "color": "#DDDDDD",
+  "icon": "font-awesome/fa-bell"
+ },
+ {
+  "id": "fn-umbral",
+  "type": "function",
+  "z": "subflujo-umbral",
+  "name": "umbral-histeresis",
+  "func": "// Aviso con histéresis, una alarma por placa: salta al pasar de\n// ALTO y no se rearma hasta bajar de BAJO. ALTO y BAJO son\n// propiedades del subflujo (variables de entorno de cada copia).\nconst alto = Number(env.get(\"ALTO\"));\nconst bajo = Number(env.get(\"BAJO\"));\nif (!(bajo < alto)) {\n    node.error(`umbrales mal puestos: BAJO=${bajo} ALTO=${alto}`);\n    return null;\n}\nconst placa = msg.topic.split(\"/\")[1] || msg.topic;\nconst t = msg.payload && msg.payload.temp;\nif (!Number.isFinite(t)) return null;\nconst activas = context.get(\"activas\") || {};\nlet texto = null;\nif (!activas[placa] && t > alto) {\n    activas[placa] = true;\n    texto = `ALERTA ${placa}: ${t} °C, por encima de ${alto} °C`;\n} else if (activas[placa] && t < bajo) {\n    activas[placa] = false;\n    texto = `FIN ${placa}: ${t} °C, ya por debajo de ${bajo} °C`;\n}\ncontext.set(\"activas\", activas);\nif (texto === null) return null;   // sin cambio: no se avisa\nreturn { topic: `Aviso de ${placa}`, payload: texto, placa: placa };\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 220,
+  "y": 80,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "pestana-guardar",
+  "type": "tab",
+  "label": "Guardar y avisar",
+  "disabled": false,
+  "info": "InfluxDB por lotes, SQLite y avisos por Telegram y correo. Las claves llegan por variables de entorno.",
+  "env": []
+ },
+ {
+  "id": "broker-libro",
+  "type": "mqtt-broker",
+  "name": "Mosquitto del libro",
+  "broker": "${MQTT_HOST}",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": "",
+  "credentials": {
+   "user": "${MQTT_USUARIO}",
+   "password": "${MQTT_CLAVE}"
+  }
+ },
+ {
+  "id": "influx-libro",
+  "type": "influxdb",
+  "hostname": "127.0.0.1",
+  "port": 8086,
+  "protocol": "http",
+  "database": "",
+  "name": "InfluxDB del libro",
+  "usetls": false,
+  "tls": "",
+  "influxdbVersion": "2.0",
+  "url": "${INFLUX_URL}",
+  "timeout": 10,
+  "rejectUnauthorized": true,
+  "credentials": {
+   "token": "${INFLUX_TOKEN_NODERED}"
+  }
+ },
+ {
+  "id": "sqlite-libro",
+  "type": "sqlitedb",
+  "db": "/data/medidas.sqlite",
+  "mode": "RWC"
+ },
+ {
+  "id": "bot-avisos",
+  "type": "telegram bot",
+  "botname": "avisos del libro",
+  "usernames": "",
+  "chatids": "",
+  "baseapiurl": "",
+  "testenvironment": false,
+  "updatemode": "none",
+  "addressfamily": "",
+  "pollinterval": 300,
+  "usesocks": false,
+  "sockshost": "",
+  "socksprotocol": "socks5",
+  "socksport": 6667,
+  "socksusername": "anonymous",
+  "sockspassword": "",
+  "bothost": "",
+  "botpath": "",
+  "localbothost": "0.0.0.0",
+  "localbotport": 8443,
+  "publicbotport": 8443,
+  "privatekey": "",
+  "certificate": "",
+  "useselfsignedcertificate": false,
+  "sslterminated": false,
+  "verboselogging": false,
+  "credentials": {
+   "token": "${TELEGRAM_TOKEN}"
+  }
+ },
+ {
+  "id": "mqtt-guardar",
+  "type": "mqtt in",
+  "z": "pestana-guardar",
+  "name": "Temperaturas",
+  "topic": "libro/+/temperatura",
+  "qos": "1",
+  "datatype": "auto-detect",
+  "broker": "broker-libro",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 100,
+  "wires": [
+   [
+    "fn-influx",
+    "fn-sqlite",
+    "umbral-30"
+   ]
+  ]
+ },
+ {
+  "id": "fn-influx",
+  "type": "function",
+  "z": "pestana-guardar",
+  "name": "a-influx",
+  "func": "// InfluxDB: cada medida de «libro/<id>/temperatura» como un punto\n// de la medida «temperatura» con la etiqueta placa: lo mismo que\n// escribe Telegraf en Series temporales. El nodo de InfluxDB escribe\n// todo número de JavaScript como real, igual que Telegraf, así que\n// los dos caminos no chocan por el tipo de un campo.\nconst placa = msg.topic.split(\"/\")[1];\nconst d = msg.payload;\nif (!placa || !Number.isFinite(d && d.temp)) return null;\nconst campos = { temp: d.temp };\nif (Number.isFinite(d.n)) campos.n = d.n;\nif (Number.isFinite(d.rssi)) campos.rssi = d.rssi;\nmsg.payload = {\n    measurement: \"temperatura\",\n    tags: { placa: placa },\n    fields: campos,\n    timestamp: new Date(),          // la hora a la que llegó\n};\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 360,
+  "y": 60,
+  "wires": [
+   [
+    "lote-6"
+   ]
+  ]
+ },
+ {
+  "id": "lote-6",
+  "type": "join",
+  "z": "pestana-guardar",
+  "name": "lotes de 6",
+  "mode": "custom",
+  "build": "array",
+  "property": "payload",
+  "propertyType": "msg",
+  "key": "topic",
+  "joiner": "\\n",
+  "joinerType": "str",
+  "useparts": false,
+  "accumulate": false,
+  "timeout": "60",
+  "count": "6",
+  "reduceRight": false,
+  "reduceExp": "",
+  "reduceInit": "",
+  "reduceInitType": "",
+  "reduceFixup": "",
+  "x": 540,
+  "y": 60,
+  "wires": [
+   [
+    "influx-lotes"
+   ]
+  ]
+ },
+ {
+  "id": "influx-lotes",
+  "type": "influxdb batch",
+  "z": "pestana-guardar",
+  "influxdb": "influx-libro",
+  "precision": "",
+  "retentionPolicy": "",
+  "name": "bucket libro",
+  "database": "",
+  "precisionV18FluxV20": "ms",
+  "retentionPolicyV18Flux": "",
+  "org": "casa",
+  "bucket": "libro",
+  "x": 730,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "crear-tabla",
+  "type": "inject",
+  "z": "pestana-guardar",
+  "name": "al arrancar",
+  "props": [],
+  "repeat": "",
+  "crontab": "",
+  "once": true,
+  "onceDelay": 0.5,
+  "topic": "",
+  "x": 370,
+  "y": 140,
+  "wires": [
+   [
+    "sqlite-crear"
+   ]
+  ]
+ },
+ {
+  "id": "sqlite-crear",
+  "type": "sqlite",
+  "z": "pestana-guardar",
+  "mydb": "sqlite-libro",
+  "sqlquery": "fixed",
+  "sql": "CREATE TABLE IF NOT EXISTS medidas (placa TEXT, t INTEGER, temp REAL, rssi INTEGER);\nCREATE INDEX IF NOT EXISTS medidas_placa_t ON medidas (placa, t);",
+  "name": "crear tabla",
+  "x": 570,
+  "y": 140,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "fn-sqlite",
+  "type": "function",
+  "z": "pestana-guardar",
+  "name": "a-sqlite",
+  "func": "// SQLite: los parámetros de la sentencia preparada del nodo sqlite\n// (INSERT … VALUES ($placa, $t, $temp, $rssi)). Con parámetros, un\n// texto raro en el tema nunca se convierte en SQL.\nconst placa = msg.topic.split(\"/\")[1];\nconst d = msg.payload;\nif (!placa || !Number.isFinite(d && d.temp)) return null;\nmsg.params = {\n    $placa: placa,\n    $t: Math.round(Date.now() / 1000),     // segundos UTC\n    $temp: d.temp,\n    $rssi: Number.isFinite(d.rssi) ? d.rssi : null,\n};\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 360,
+  "y": 180,
+  "wires": [
+   [
+    "sqlite-insertar"
+   ]
+  ]
+ },
+ {
+  "id": "sqlite-insertar",
+  "type": "sqlite",
+  "z": "pestana-guardar",
+  "mydb": "sqlite-libro",
+  "sqlquery": "prepared",
+  "sql": "INSERT INTO medidas (placa, t, temp, rssi) VALUES ($placa, $t, $temp, $rssi)",
+  "name": "insertar",
+  "x": 560,
+  "y": 180,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "umbral-30",
+  "type": "subflow:subflujo-umbral",
+  "z": "pestana-guardar",
+  "name": "30 °C / 28 °C",
+  "env": [
+   {
+    "name": "ALTO",
+    "value": "30",
+    "type": "num"
+   },
+   {
+    "name": "BAJO",
+    "value": "28",
+    "type": "num"
+   }
+  ],
+  "x": 370,
+  "y": 260,
+  "wires": [
+   [
+    "fn-telegram",
+    "correo"
+   ]
+  ]
+ },
+ {
+  "id": "fn-telegram",
+  "type": "function",
+  "z": "pestana-guardar",
+  "name": "a-telegram",
+  "func": "// Telegram: el nodo «telegram sender» espera en msg.payload el chat,\n// el tipo y el contenido. El chat sale de una variable de entorno:\n// ni el token del bot ni el chat se escriben en el flujo.\nconst chat = env.get(\"TELEGRAM_CHAT\");\nif (!chat) {\n    node.warn(\"TELEGRAM_CHAT vacío: no se manda el aviso\");\n    return null;\n}\nmsg.payload = { chatId: chat, type: \"message\", content: msg.payload };\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 570,
+  "y": 240,
+  "wires": [
+   [
+    "telegram-envio"
+   ]
+  ]
+ },
+ {
+  "id": "telegram-envio",
+  "type": "telegram sender",
+  "z": "pestana-guardar",
+  "name": "",
+  "bot": "bot-avisos",
+  "haserroroutput": false,
+  "outputs": 1,
+  "x": 770,
+  "y": 240,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "correo",
+  "type": "e-mail",
+  "z": "pestana-guardar",
+  "server": "${SMTP_SERVIDOR}",
+  "port": "${SMTP_PUERTO}",
+  "authtype": "BASIC",
+  "saslformat": true,
+  "token": "oauth2Response.access_token",
+  "secure": false,
+  "tls": true,
+  "name": "${CORREO_AVISOS}",
+  "dname": "correo de aviso",
+  "x": 580,
+  "y": 290,
+  "wires": [],
+  "credentials": {
+   "userid": "${SMTP_USUARIO}",
+   "password": "${SMTP_CLAVE}"
+  }
+ },
+ {
+  "id": "mqtt-caidas",
+  "type": "mqtt in",
+  "z": "pestana-guardar",
+  "name": "En línea",
+  "topic": "libro/+/estado",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker-libro",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 360,
+  "wires": [
+   [
+    "solo-cambios"
+   ]
+  ]
+ },
+ {
+  "id": "solo-cambios",
+  "type": "rbe",
+  "z": "pestana-guardar",
+  "name": "solo si cambia",
+  "func": "rbei",
+  "gap": "",
+  "start": "",
+  "inout": "out",
+  "septopics": true,
+  "property": "payload",
+  "topi": "topic",
+  "x": 330,
+  "y": 360,
+  "wires": [
+   [
+    "si-offline"
+   ]
+  ]
+ },
+ {
+  "id": "si-offline",
+  "type": "switch",
+  "z": "pestana-guardar",
+  "name": "offline",
+  "property": "payload",
+  "propertyType": "msg",
+  "rules": [
+   {
+    "t": "eq",
+    "v": "offline",
+    "vt": "str"
+   }
+  ],
+  "checkall": "true",
+  "repair": false,
+  "outputs": 1,
+  "x": 490,
+  "y": 360,
+  "wires": [
+   [
+    "texto-caida"
+   ]
+  ]
+ },
+ {
+  "id": "texto-caida",
+  "type": "template",
+  "z": "pestana-guardar",
+  "name": "texto del aviso",
+  "field": "payload",
+  "fieldType": "msg",
+  "format": "handlebars",
+  "syntax": "mustache",
+  "template": "Placa desconectada (last will): {{topic}}",
+  "output": "str",
+  "x": 660,
+  "y": 360,
+  "wires": [
+   [
+    "fn-telegram"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,13 @@
+titulo: Lazo de velocidad con PID a 1 kHz y telemetría en Python
+nodos:
+  - {id: py, texto: "PC · Python\ntelemetria.py", col: 0, fila: 0}
+  - {id: e, texto: "ESP32\nPCNT → PID\na 1 kHz", col: 1, fila: 0, destacado: true}
+  - {id: tb, texto: "Puente H\nTB6612FNG", col: 2, fila: 0}
+  - {id: m, texto: "Motor\ncon reductora", col: 3, fila: 0}
+  - {id: enc, texto: "Encoder\nA y B", col: 2, fila: 1.1}
+enlaces:
+  - [e, py, "USB ↔"]
+  - [e, tb, MCPWM]
+  - [tb, m, AO1/2]
+  - [m, enc, eje]
+  - [enc, e, PCNT]

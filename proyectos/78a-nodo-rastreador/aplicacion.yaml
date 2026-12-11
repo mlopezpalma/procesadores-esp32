@@ -1,0 +1,17 @@
+titulo: Rastreador GPS por LoRa, de la posición del nodo al mapa en vivo, por TTN o por la pasarela propia
+nodos:
+  - {id: gps, texto: "NEO-M8N", col: 0, fila: 0}
+  - {id: n, texto: "Nodo 78a\ndeep sleep", col: 1, fila: 0, destacado: true}
+  - {id: ttn, texto: "Pasarelas\ny TTN", col: 2, fila: 0}
+  - {id: p51, texto: "Pasarela\n51e", col: 2, fila: 1}
+  - {id: sv, texto: "Servidor\nPython", col: 3, fila: 0}
+  - {id: br, texto: "Mosquitto", col: 3, fila: 1}
+  - {id: web, texto: "Mapa web\ny Python", col: 4, fila: 0}
+enlaces:
+  - [gps, n, UBX · UART]
+  - [n, ttn, LoRaWAN]
+  - [n, p51, P2P]
+  - [ttn, sv, MQTT TLS]
+  - [p51, br, MQTT]
+  - [br, sv, ↔ MQTT]
+  - [sv, web, "MQTT\nWebSocket"]

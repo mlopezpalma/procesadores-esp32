@@ -1,0 +1,9 @@
+titulo: Sensor de pulso MAX30102 por I2C (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: MAX, nombre: Módulo MAX30102, pines: [VIN, SDA, SCL, GND, INT]}
+redes:
+  3V3: [ESP32.3V3, MAX.VIN]
+  SDA: [ESP32.GPIO21, MAX.SDA]
+  SCL: [ESP32.GPIO22, MAX.SCL]
+  GND: [ESP32.GND, MAX.GND]

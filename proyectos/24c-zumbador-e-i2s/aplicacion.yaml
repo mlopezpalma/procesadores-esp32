@@ -1,0 +1,12 @@
+titulo: Tonos con el LEDC y audio con el I2S
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nLEDC e I2S", col: 1, destacado: true}
+  - {id: z, texto: "Transistor\ny zumbador", col: 2}
+  - {id: a, texto: "MAX98357A\nDAC y clase D", col: 2}
+  - {id: alt, texto: "Altavoz\n8 Ω", col: 3, fila: 0.5}
+enlaces:
+  - [pc, e, órdenes]
+  - [e, z, PWM]
+  - [e, a, I2S]
+  - [a, alt, PWM]

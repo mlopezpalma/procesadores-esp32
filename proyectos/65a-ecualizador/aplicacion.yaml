@@ -1,0 +1,12 @@
+titulo: Ecualizador en tiempo real repartido en los dos núcleos
+nodos:
+  - {id: mic, texto: "INMP441\n48 kHz", col: 0}
+  - {id: n1, texto: "Núcleo 1\npaso alto, notch,\n10 biquads", col: 1, grupo: ESP32}
+  - {id: n0, texto: "Núcleo 0\nórdenes y\ncoeficientes", col: 1, fila: 1, grupo: ESP32}
+  - {id: amp, texto: "MAX98357\naltavoz", col: 2}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2, fila: 1}
+enlaces:
+  - [mic, n1, I2S 0]
+  - [n1, amp, I2S 1]
+  - [n0, n1, cola]
+  - [pc, n0, USB]

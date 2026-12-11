@@ -1,0 +1,11 @@
+titulo: OLED por I2C y potenciómetro en el ADC (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: OLED, nombre: OLED 128x64 I2C, pines: [VCC, GND, SCL, SDA]}
+  - {id: POT, nombre: Potenciómetro, pines: [E1, CURSOR, E2]}
+redes:
+  SDA: [ESP32.GPIO21, OLED.SDA]
+  SCL: [ESP32.GPIO22, OLED.SCL]
+  ADC: [ESP32.GPIO34, POT.CURSOR]
+  3V3: [ESP32.3V3, OLED.VCC, POT.E1]
+  GND: [ESP32.GND, OLED.GND, POT.E2]

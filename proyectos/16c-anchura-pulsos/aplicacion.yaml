@@ -1,0 +1,8 @@
+titulo: El RMT mide los pulsos que genera el propio ESP32
+nodos:
+  - {id: g, texto: "ESP32\ngenerador\n(digitalWrite)", col: 0, destacado: true}
+  - {id: r, texto: "ESP32\nRMT RX", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [g, r, cable]
+  - [r, pc, USB]

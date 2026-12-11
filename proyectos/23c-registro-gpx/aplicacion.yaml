@@ -1,0 +1,12 @@
+titulo: La ruta en GPX en la tarjeta SD y en un mapa
+nodos:
+  - {id: s, texto: "Satélites\nGPS", col: 0}
+  - {id: g, texto: "Antena\ny módulo GPS", col: 1}
+  - {id: e, texto: "ESP32\nTinyGPSPlus", col: 2, destacado: true}
+  - {id: sd, texto: "Tarjeta SD\nruta.gpx", col: 3}
+  - {id: pc, texto: "PC · Python\nmapa HTML", col: 4}
+enlaces:
+  - [s, g, L1]
+  - [g, e, NMEA]
+  - [e, sd, SPI]
+  - [sd, pc, GPX]

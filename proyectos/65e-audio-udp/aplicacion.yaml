@@ -1,0 +1,10 @@
+titulo: Audio del micrófono por WiFi a un programa Python
+nodos:
+  - {id: mic, texto: "INMP441\n16 kHz", col: 0}
+  - {id: e, texto: "ESP32\npaquetes de 256", col: 1, destacado: true}
+  - {id: r, texto: "Router\nWiFi", col: 2}
+  - {id: py, texto: "Python\nreceptor_audio.py\nWAV, espectrograma", col: 3}
+enlaces:
+  - [mic, e, I2S]
+  - [e, r, WiFi]
+  - [r, py, "UDP 5005\n520 B cada 16 ms"]

@@ -1,0 +1,9 @@
+titulo: Micrófono PDM (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: MIC, nombre: Micrófono PDM, pines: [VDD, CLK, DATA, SEL, GND]}
+redes:
+  CLK: [ESP32.GPIO25, MIC.CLK]
+  DATA: [ESP32.GPIO33, MIC.DATA]
+  3V3: [ESP32.3V3, MIC.VDD]
+  GND: [ESP32.GND, MIC.GND, MIC.SEL]

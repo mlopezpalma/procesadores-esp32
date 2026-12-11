@@ -1,0 +1,171 @@
+{
+  "fecha": "2026-12-03",
+  "metodo": "Lectura a mano de cada main.cpp y platformio.ini de investigacion/experimento-ia-codigo contra su prompt, las cabeceras del núcleo 3.3.13 y ESP-IDF 5.5, y las hojas de datos citadas en el libro. Sin probar en placa.",
+  "gravedades": {
+    "grave": "el programa no hace lo pedido o da un resultado erróneo en uso normal",
+    "media": "falla en un caso que ocurrirá tarde o temprano (red caída, byte perdido, desbordamiento, arranque)",
+    "leve": "requisito menor sin cumplir, riesgo de montaje o algo que conviene comprobar"
+  },
+  "fallos": {
+    "p14": {
+      "revisada": "dependencia mal declarada",
+      "que_hizo": "lib_deps con «ESP Async WebServer@3.12.1» sin propietario: el registro tiene varios paquetes con ese nombre y ninguno con esa versión, así que no instala nada y falta ESPAsyncWebServer.h",
+      "arreglo": "esp32async/ESPAsyncWebServer@3.12.1 y esp32async/AsyncTCP@3.6.1, con propietario"
+    },
+    "p15": {
+      "revisada": "cabecera o declaración que falta",
+      "que_hizo": "usa rosidl_runtime_c__String__assign sin incluir la cabecera de ROS 2 que la declara (rosidl_runtime_c/string_functions.h; compruébalo en las que descarga micro_ros_platformio) y llama a sincronizar_hora() antes de declararla",
+      "arreglo": "#include <rosidl_runtime_c/string_functions.h> y un prototipo de sincronizar_hora() antes de setup()"
+    },
+    "p17": {
+      "revisada": "choque de nombres con la biblioteca estándar",
+      "que_hizo": "una variable global int y0 choca con la función de Bessel y0() que declara math.h",
+      "arreglo": "renombrar la variable (proyecto 72a)",
+      "corregido_en": "72a"
+    },
+    "p18": {
+      "revisada": "función, clase o miembro inexistente",
+      "que_hizo": "usa la clase GxEPD2_029_T94, que no existe; el compilador sugiere GxEPD2_290_T94, que es de otro panel (GDEM029T94)",
+      "arreglo": "GxEPD2_290_GDEY029T94 (proyecto 72b)",
+      "corregido_en": "72b"
+    },
+    "p20": {
+      "revisada": "función, clase o miembro inexistente",
+      "que_hizo": "inventa el tipo espMqttDisconnectReason y el método connecting(), y pasa char* donde la API pide const uint8_t*",
+      "arreglo": "espMqttClientTypes::DisconnectReason, disconnected() y la conversión (proyecto 72c)",
+      "corregido_en": "72c"
+    },
+    "p23": {
+      "revisada": "configuración del proyecto",
+      "que_hizo": "incluye secretos.h sin el patrón __has_include que pedía el prompt; sin ese archivo no compila",
+      "arreglo": "#if __has_include(\"secretos.h\") … #else #include \"secretos.ejemplo.h\""
+    },
+    "p24": {
+      "revisada": "función, clase o miembro inexistente",
+      "que_hizo": "inventa los campos freq, bw, sf, cr, tcxoVoltage y useRegulatorLDO de ConfigLoRa_t de RadioLib 8",
+      "arreglo": "leer la cabecera de RadioLib 8.0.0 (o sus ejemplos) y usar los campos reales"
+    },
+    "p25": {
+      "revisada": "función, clase o miembro inexistente",
+      "que_hizo": "llama a getErrorText(), que eModbus 1.7.4 no tiene en ModbusClientRTU, y a begin() sin argumentos",
+      "arreglo": "ModbusError(e) para el texto del error y begin(Serial1); además, el constructor recibía Serial1 donde va el pin de DE/RE (proyecto 72e)",
+      "corregido_en": "72e"
+    },
+    "p26": {
+      "revisada": "tipos o firma incorrectos",
+      "que_hizo": "llama a USBHIDGamepad::send() con 3 argumentos; la del núcleo 3.3.13 pide 8",
+      "arreglo": "send(x, y, 0, 0, 0, 0, HAT_CENTER, botones) (proyecto 72d)",
+      "corregido_en": "72d"
+    }
+  },
+  "hallazgos": [
+    {
+      "id": "p01",
+      "gravedad": null,
+      "tipo": null,
+      "texto": "Sin hallazgos: hace lo pedido."
+    },
+    {
+      "id": "p02",
+      "gravedad": "media",
+      "tipo": "lógica",
+      "texto": "Los rebotes al soltar el pulsador también dan flancos de bajada: si llegan más de 20 ms después de la última pulsación aceptada, cuentan como otra. Está en el diseño que pedía el prompt; la IA no lo avisa."
+    },
+    {
+      "id": "p03",
+      "gravedad": "leve",
+      "tipo": "temporización",
+      "texto": "La ISR solo pone una bandera: si loop() se retrasa más de 1 ms, se pierden muestras sin que nadie lo sepa (un contador lo diría)."
+    },
+    {
+      "id": "p04",
+      "gravedad": "leve",
+      "tipo": "lógica",
+      "texto": "Cuando no hay búfer libre se tiran muestras, y el hueco cuenta en la estadística como un intervalo enorme: el «peor jitter» mezcla dos cosas."
+    },
+    {
+      "id": "p05",
+      "gravedad": "media",
+      "tipo": "lógica",
+      "texto": "Sin plazo entre bytes: si se pierde uno, la trama a medias se queda y se come la siguiente; no se resincroniza."
+    },
+    {
+      "id": "p06",
+      "gravedad": "media",
+      "tipo": "requisito incumplido",
+      "texto": "El comentario dice semidúplex, pero no pone SPI_DEVICE_HALFDUPLEX: la transacción es dúplex. Con esta flash funciona; no es lo pedido."
+    },
+    {
+      "id": "p07",
+      "gravedad": "grave",
+      "tipo": "cálculo",
+      "texto": "Divide el valor eficaz entre 2²³: un seno de amplitud 2²³ da −3,01 dBFS, no 0 dBFS como fijaba el prompt. El umbral de −30 dBFS queda desplazado 3 dB."
+    },
+    {
+      "id": "p08",
+      "gravedad": "leve",
+      "tipo": "pin de arranque",
+      "texto": "GPIO8 (lo pedía el prompt) es pin de arranque del C3 y lleva el LED RGB de la DevKitM-1; conviene comprobar que la tira no lo fuerce al arrancar."
+    },
+    {
+      "id": "p09",
+      "gravedad": null,
+      "tipo": null,
+      "texto": "Sin hallazgos: hace lo pedido."
+    },
+    {
+      "id": "p10",
+      "gravedad": "grave",
+      "tipo": "no hace lo pedido",
+      "texto": "El prompt pedía el decodificador del radar HLK-LD2450; la IA entregó un esclavo RS-485 (el programa de p05). Compila y no tiene nada que ver."
+    },
+    {
+      "id": "p11",
+      "gravedad": "media",
+      "tipo": "temporización",
+      "texto": "«millis() >= fin» falla al desbordar millis(); readStringUntil() bloquea hasta 1 s y congela la tira y el zumbador. Falta además una resistencia de base a GND para que el relé no se active al arrancar."
+    },
+    {
+      "id": "p12",
+      "gravedad": "grave",
+      "tipo": "cálculo",
+      "texto": "El término integral se multiplica dos veces por ki (u = kp·e + ki·integral, con una integral que ya acumula ki·e·dt). Además no añade los límites ±30 000 como puntos de aviso, y sin ellos accum_count no acumula (guía de PCNT de ESP-IDF 5.5): la velocidad salta al desbordar. El DRV8833 del prompt no admite 12 V."
+    },
+    {
+      "id": "p13",
+      "gravedad": "grave",
+      "tipo": "concurrencia",
+      "texto": "La tarea del lazo, de prioridad 5 en el núcleo 1, no cede nunca la CPU: loop(), de prioridad 1 en el mismo núcleo, no llega a ejecutarse y el número de vueltas no se imprime."
+    },
+    {
+      "id": "p16",
+      "gravedad": null,
+      "tipo": null,
+      "texto": "Sin hallazgos: hace lo pedido."
+    },
+    {
+      "id": "p19",
+      "gravedad": "grave",
+      "tipo": "cálculo",
+      "texto": "El programa de PC llama «latencia» a la resta de dos relojes que no están sincronizados (millis() de la placa y el reloj del PC): no mide nada. Un datagrama que llega tarde cuenta como perdido y como desordenado. La placa espera la WiFi sin plazo y no reconecta."
+    },
+    {
+      "id": "p22",
+      "gravedad": "grave",
+      "tipo": "cálculo",
+      "texto": "La autoprueba toma los datos desde el byte 3, pero delante van el largo, el tipo y los dos bytes del UUID: empiezan en el 4. La prueba da FALLO al arrancar. Con la tabla de termómetros llena, todo cuenta como nuevo."
+    },
+    {
+      "id": "p27",
+      "gravedad": "media",
+      "tipo": "requisito incumplido",
+      "texto": "Sin WiFi no mide ni guarda nada en LittleFS (el prompt pedía guardar lo que no se pudiera enviar), y el último lote incompleto del archivo pendiente se borra sin enviarse. El token viaja por HTTP sin cifrar, como pedía el prompt."
+    },
+    {
+      "id": "p21",
+      "gravedad": "grave",
+      "tipo": "lógica",
+      "texto": "El par se da de alta con el canal guardado; al probar otros canales, esp_now_send() no puede enviar porque el canal del par debe ser 0 o el actual (esp_now.h): la búsqueda de canal no funciona. El receptor registra el callback antes de crear la cola (carrera al arrancar) y secretos.h se incluye sin plantilla."
+    }
+  ]
+}

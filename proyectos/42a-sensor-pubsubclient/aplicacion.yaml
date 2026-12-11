@@ -1,0 +1,10 @@
+titulo: Sensor que publica por MQTT con PubSubClient
+nodos:
+  - {id: e, texto: "ESP32\nsensor interno\nPubSubClient", col: 0, destacado: true}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 1}
+  - {id: s, texto: "PC\nmosquitto_sub", col: 2}
+  - {id: p, texto: "Python\npaho-mqtt", col: 2}
+enlaces:
+  - [e, b, "WiFi/MQTT\nQoS 0"]
+  - [b, s, "MQTT"]
+  - [b, p, "MQTT"]

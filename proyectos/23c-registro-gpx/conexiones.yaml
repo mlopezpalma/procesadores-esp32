@@ -1,0 +1,17 @@
+titulo: GPS y tarjeta microSD por SPI (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: GPS, nombre: Módulo GPS, pines: [VCC, TX, RX, GND, PPS]}
+  - {id: SD, nombre: Módulo microSD, pines: [VCC, CS, SCK, MISO, MOSI, GND]}
+redes:
+  3V3: [ESP32.3V3, GPS.VCC, SD.VCC]
+  CS: [ESP32.GPIO5 (SS), SD.CS]
+  SCK: [ESP32.GPIO18 (SCK), SD.SCK]
+  MISO: [ESP32.GPIO19 (MISO), SD.MISO]
+  MOSI: [ESP32.GPIO23 (MOSI), SD.MOSI]
+  U1RX: [ESP32.GPIO26, GPS.TX]
+  U1TX: [ESP32.GPIO27, GPS.RX]
+  GND: [ESP32.GND, GPS.GND, SD.GND]
+pines_fijos:
+  GPIO19: MISO por defecto (pins_arduino.h)
+  GPIO23: MOSI por defecto (pins_arduino.h)

@@ -1,0 +1,14 @@
+titulo: Un cluster propio hasta Home Assistant
+nodos:
+  - {id: r, texto: "Contador\nde agua (reed)", col: 0}
+  - {id: e, texto: "C6 o H2 47g\ncluster 0xFC10", col: 1, destacado: true}
+  - {id: u, texto: "Adaptador USB\ncoordinador", col: 2}
+  - {id: z, texto: "Zigbee2MQTT\n+ converter", col: 3}
+  - {id: m, texto: "Mosquitto", col: 4}
+  - {id: h, texto: "Home Assistant\ny Python", col: 5}
+enlaces:
+  - [r, e, "GPIO2"]
+  - [e, u, "Zigbee\nReport 0xFC10"]
+  - [u, z, "USB serie"]
+  - [z, m, "MQTT JSON"]
+  - [m, h, "MQTT"]

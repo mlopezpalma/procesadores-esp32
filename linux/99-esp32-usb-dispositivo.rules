@@ -1,0 +1,20 @@
+# Reglas udev para el ESP32-S2/S3 como dispositivo USB.
+# Instalación:
+#   sudo cp 99-esp32-usb-dispositivo.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Desenchufa y vuelve a enchufar la placa. Añade tu usuario al grupo
+# plugdev (sudo usermod -aG plugdev $USER) y vuelve a entrar.
+# VID 303A y PID 0002: los del núcleo 3.3.13 (USB.cpp) para TinyUSB.
+
+# --- Clase vendor (56f): pyusb abre el dispositivo USB, no un tty
+SUBSYSTEM=="usb", ATTR{idVendor}=="303a", ATTR{idProduct}=="0002", \
+  MODE="0660", GROUP="plugdev"
+
+# --- HID (56a, 56b): /dev/hidrawN legible sin sudo para usbdisp.hid
+KERNEL=="hidraw*", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="0002", \
+  MODE="0660", GROUP="plugdev"
+
+# --- CDC (56c): ModemManager no debe sondear el puerto
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="0002", \
+  MODE="0660", GROUP="dialout", ENV{ID_MM_DEVICE_IGNORE}="1", \
+  SYMLINK+="esp32-tinyusb-%n"

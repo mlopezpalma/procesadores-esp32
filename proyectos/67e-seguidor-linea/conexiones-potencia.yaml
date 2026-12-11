@@ -1,0 +1,16 @@
+titulo: Seguidor de línea, parte de potencia, con 4 pilas AA, el regulador, el DRV8833 y los motores (ESP32-CAM AI-Thinker)
+placa: {id: CAM, nombre: ESP32-CAM, variante: esp32}
+modulos:
+  - {id: BAT, nombre: 4 pilas AA (6 V), pines: ["+", "-"]}
+  - {id: REG, nombre: Regulador 5 V, pines: [VIN, GND, VOUT]}
+  - {id: DRV, nombre: DRV8833 (potencia), pines: [VM, GND, AOUT1, AOUT2, BOUT1, BOUT2]}
+  - {id: MI, nombre: Motor izquierdo, pines: [M+, M-]}
+  - {id: MD, nombre: Motor derecho, pines: [M+, M-]}
+redes:
+  VBAT: [BAT.+, REG.VIN, DRV.VM]
+  5V: [REG.VOUT, CAM.5V]
+  AOUT1: [DRV.AOUT1, MI.M+]
+  AOUT2: [DRV.AOUT2, MI.M-]
+  BOUT1: [DRV.BOUT1, MD.M+]
+  BOUT2: [DRV.BOUT2, MD.M-]
+  GND: [CAM.GND, BAT.-, REG.GND, DRV.GND]

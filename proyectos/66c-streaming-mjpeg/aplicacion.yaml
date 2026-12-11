@@ -1,0 +1,10 @@
+titulo: Streaming MJPEG por HTTP al navegador y a OpenCV
+nodos:
+  - {id: s, texto: "Sensor\nOV2640", col: 0}
+  - {id: e, texto: "ESP32\nesp_http_server", col: 1, destacado: true}
+  - {id: n, texto: "Navegador\nhttp://IP/", col: 2, fila: 0}
+  - {id: p, texto: "PC\nver_stream.py\n(OpenCV)", col: 2, fila: 1}
+enlaces:
+  - [s, e, "DVP\n(JPEG VGA)"]
+  - [e, n, "WiFi · HTTP\n:80 y :81/stream"]
+  - [e, p, "WiFi · MJPEG\n:81/stream"]

@@ -1,0 +1,8 @@
+titulo: "La placa como estación y punto de acceso a la vez (AP 192.168.4.1)"
+nodos:
+  - {id: m, texto: "Móvil", col: 0}
+  - {id: e, texto: "ESP32\nAP+STA", col: 1, destacado: true}
+  - {id: r, texto: "Router\nde casa", col: 2}
+enlaces:
+  - [m, e, HTTP]
+  - [e, r, WiFi STA]

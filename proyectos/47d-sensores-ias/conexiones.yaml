@@ -1,0 +1,13 @@
+titulo: Sensores 47d de contacto, presencia y vibración (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: REED, nombre: Reed de puerta, pines: [A, B]}
+  - {id: PIR, nombre: PIR HC-SR501, pines: [VCC, OUT, GND]}
+  - {id: SW420, nombre: SW-420 (vibración), pines: [VCC, GND, DO]}
+redes:
+  CONTACTO: [C6.GPIO2, REED.A]
+  PIR_OUT: [C6.GPIO3, PIR.OUT]
+  VIBRA: [C6.GPIO22, SW420.DO]
+  5V: [C6.5V, PIR.VCC]
+  3V3: [C6.3V3, SW420.VCC]
+  GND: [C6.GND, REED.B, PIR.GND, SW420.GND]

@@ -1,0 +1,10 @@
+titulo: Un ESP32 maestro lee los registros de otro ESP32 esclavo
+nodos:
+  - {id: pa, texto: "PC\nmonitor serie", col: 0}
+  - {id: m, texto: "Placa A\nmaestro (11b)", col: 1, destacado: true}
+  - {id: s, texto: "Placa B\nesclavo 0x28", col: 2, destacado: true}
+  - {id: pb, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [m, pa, USB]
+  - [m, s, ↔ I2C]
+  - [s, pb, USB]

@@ -1,0 +1,8 @@
+titulo: "OTA desde el navegador con ElegantOTA en /update"
+nodos:
+  - {id: n, texto: "Navegador", col: 0}
+  - {id: e, texto: "ESP32\nElegantOTA", col: 1, destacado: true}
+  - {id: f, texto: "Ranura\nOTA libre", col: 2}
+enlaces:
+  - [n, e, HTTP]
+  - [e, f, flash]

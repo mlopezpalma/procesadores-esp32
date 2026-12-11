@@ -1,0 +1,13 @@
+titulo: NTC y nodo Meshtastic por UART (ESP32 DevKitC con una T-Beam)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TB, nombre: T-Beam con Meshtastic, pines: [GPIO35 (RXD), GPIO15 (TXD), GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 10 kΩ, entre: [3V3, NTC]}
+  - {tipo: resistencia, id: RT, valor: NTC 10 kΩ, entre: [NTC, GND]}
+redes:
+  NTC: [ESP32.GPIO34]
+  U_TX: [ESP32.GPIO25, TB.GPIO35 (RXD)]
+  U_RX: [ESP32.GPIO26, TB.GPIO15 (TXD)]
+  3V3: [ESP32.3V3]
+  GND: [ESP32.GND, TB.GND]

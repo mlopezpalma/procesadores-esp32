@@ -1,0 +1,14 @@
+titulo: Robot de equilibrio con el lazo de 500 Hz en el núcleo 1 y las comunicaciones en el 0
+nodos:
+  - {id: mpu, texto: "MPU6050\ny encoders", col: 0, fila: 0}
+  - {id: pc, texto: "PC\nmonitor serie", col: 0, fila: 1}
+  - {id: n1, texto: "Núcleo 1:\ncontrol a 500 Hz", col: 1, fila: 0, destacado: true}
+  - {id: n0, texto: "Núcleo 0:\ncomunicaciones", col: 1, fila: 1, destacado: true}
+  - {id: tb, texto: "TB6612FNG", col: 2}
+  - {id: m, texto: "Dos\nmotores", col: 3}
+enlaces:
+  - [mpu, n1, sensores]
+  - [n1, n0, cola]
+  - [pc, n0, ↔ USB]
+  - [n1, tb, MCPWM]
+  - [tb, m, M+ y M-]

@@ -1,0 +1,12 @@
+titulo: "Lámpara CoAP 49d: la manejan 49e por la malla y el PC por el border router"
+nodos:
+  - {id: pc, texto: "PC Python\naiocoap", col: 0}
+  - {id: br, texto: "Border router\nOTBR", col: 1}
+  - {id: i, texto: "49e interruptor\n(pulsador BOOT)", col: 1}
+  - {id: e, texto: "ESP32-C6 / H2\n49d lámpara", col: 2, destacado: true}
+  - {id: l, texto: "LED", col: 3}
+enlaces:
+  - [pc, br, "IPv6 por\nWiFi/Ethernet"]
+  - [br, e, "CoAP\nGET y PUT"]
+  - [i, e, "CoAP PUT\nmulticast"]
+  - [e, l, "GPIO"]

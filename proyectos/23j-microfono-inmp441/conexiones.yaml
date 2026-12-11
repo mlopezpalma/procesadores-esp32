@@ -1,0 +1,10 @@
+titulo: Micrófono I2S INMP441 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: MIC, nombre: Módulo INMP441, pines: [VDD, WS, SCK, SD, L/R, GND]}
+redes:
+  3V3: [ESP32.3V3, MIC.VDD]
+  WS: [ESP32.GPIO25, MIC.WS]
+  BCLK: [ESP32.GPIO32, MIC.SCK]
+  SD: [ESP32.GPIO33, MIC.SD]
+  GND: [ESP32.GND, MIC.L/R, MIC.GND]

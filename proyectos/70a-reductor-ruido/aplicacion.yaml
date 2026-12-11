@@ -1,0 +1,10 @@
+titulo: Reducción de ruido en tiempo real
+nodos:
+  - {id: m, texto: "INMP441\nmicrófono", col: 0}
+  - {id: r, texto: "Reductor\n512 / 256\nWiener", col: 1, destacado: true}
+  - {id: a, texto: "MAX98357\naltavoz", col: 2, fila: 0}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2, fila: 1}
+enlaces:
+  - [m, r, I2S · 16 kHz]
+  - [r, a, I2S]
+  - [r, pc, USB]

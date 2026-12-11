@@ -1,0 +1,8 @@
+titulo: "Escáner de redes y ocupación de canales"
+nodos:
+  - {id: aps, texto: "AP vecinos", col: 0}
+  - {id: e, texto: "ESP32\nescáner", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor", col: 2}
+enlaces:
+  - [aps, e, balizas]
+  - [e, pc, USB]

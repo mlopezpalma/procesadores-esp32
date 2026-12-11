@@ -1,0 +1,11 @@
+titulo: Memoria flash W25Q en el bus SPI (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: W25, nombre: Módulo W25Q, pines: [/CS, CLK, DO, DI, /WP, /HOLD, VCC, GND]}
+redes:
+  3V3: [ESP32.3V3, W25.VCC, W25./WP, W25./HOLD]
+  CS: [ESP32.GPIO4, W25./CS]
+  SCK: [ESP32.GPIO18, W25.CLK]
+  MISO: [ESP32.GPIO19, W25.DO]
+  MOSI: [ESP32.GPIO23, W25.DI]
+  GND: [ESP32.GND, W25.GND]

@@ -1,0 +1,10 @@
+titulo: Espectro de vibraciones a 1 kHz
+nodos:
+  - {id: v, texto: "Ventilador\no motor", col: 0}
+  - {id: i, texto: "ICM-42688-P\n1 kHz", col: 1}
+  - {id: e, texto: "ESP32\nFFT", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [v, i, vibración]
+  - [i, e, "I2C\n+ INT1"]
+  - [e, pc, ↔ USB]

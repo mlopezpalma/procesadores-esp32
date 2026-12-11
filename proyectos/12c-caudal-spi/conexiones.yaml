@@ -1,0 +1,4 @@
+titulo: Puente de MOSI a MISO (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+redes:
+  BUCLE: [ESP32.GPIO19, ESP32.GPIO23]

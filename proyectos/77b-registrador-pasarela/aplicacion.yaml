@@ -1,0 +1,12 @@
+titulo: Del nodo a Grafana y a la web pasando por la pasarela
+nodos:
+  - {id: n, texto: "Nodos 77a\n(batería)", col: 0}
+  - {id: p, texto: "Pasarela 77b\nduplicados,\nperdidos, silencio", destacado: true, col: 1}
+  - {id: b, texto: "Mosquitto", col: 2}
+  - {id: t, texto: "Telegraf →\nInfluxDB →\nGrafana", col: 3, fila: 0}
+  - {id: w, texto: "Panel web\n(WebSocket)", col: 3, fila: 1}
+enlaces:
+  - [n, p, "ESP-NOW\n20 B"]
+  - [p, b, "WiFi · MQTT\nJSON"]
+  - [b, t, MQTT]
+  - [b, w, MQTT/WS]

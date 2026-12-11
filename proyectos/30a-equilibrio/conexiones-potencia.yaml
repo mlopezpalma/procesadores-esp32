@@ -1,0 +1,14 @@
+titulo: Robot de equilibrio, parte de potencia, con la batería, el TB6612FNG y los motores (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: BAT, nombre: Batería 3S, pines: ["+", "-"]}
+  - {id: TB, nombre: TB6612FNG (potencia), pines: [VM, GND, AO1, AO2, BO1, BO2]}
+  - {id: MI, nombre: Motor izquierdo, pines: [M+, M-]}
+  - {id: MD, nombre: Motor derecho, pines: [M+, M-]}
+redes:
+  VBAT: [BAT.+, TB.VM]
+  AO1: [TB.AO1, MI.M+]
+  AO2: [TB.AO2, MI.M-]
+  BO1: [TB.BO1, MD.M+]
+  BO2: [TB.BO2, MD.M-]
+  GND: [ESP32.GND, BAT.-, TB.GND]

@@ -1,0 +1,8 @@
+titulo: "Malla de tres placas con painlessMesh (TCP 5555)"
+nodos:
+  - {id: a, texto: "Nodo A", col: 0}
+  - {id: b, texto: "Nodo B", col: 1, destacado: true}
+  - {id: c, texto: "Nodo C", col: 2}
+enlaces:
+  - [a, b, malla]
+  - [b, c, malla]

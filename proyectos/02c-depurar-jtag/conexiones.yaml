@@ -1,0 +1,11 @@
+titulo: Sonda ESP-Prog en los pines JTAG del ESP32 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+pines_fijos: {GPIO12: "MTDI, JTAG fijo en el ESP32", GPIO13: "MTCK, JTAG fijo en el ESP32", GPIO14: "MTMS, JTAG fijo en el ESP32", GPIO15: "MTDO, JTAG fijo en el ESP32"}
+modulos:
+  - {id: PROG, nombre: ESP-Prog (JTAG), pines: [TDI, TCK, TMS, TDO, GND]}
+redes:
+  TDI: [ESP32.GPIO12, PROG.TDI]
+  TCK: [ESP32.GPIO13, PROG.TCK]
+  TMS: [ESP32.GPIO14, PROG.TMS]
+  TDO: [ESP32.GPIO15, PROG.TDO]
+  GND: [ESP32.GND, PROG.GND]

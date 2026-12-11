@@ -1,0 +1,10 @@
+titulo: "Interruptor CoAP 49e: una pulsación, un PUT no confirmable al grupo ff03::abcd y todas las lámparas obedecen"
+nodos:
+  - {id: b, texto: "Pulsador\nBOOT", col: 0}
+  - {id: e, texto: "ESP32-C6 / H2\n49e", col: 1, destacado: true}
+  - {id: l1, texto: "Lámpara 49d", col: 2}
+  - {id: l2, texto: "Otra lámpara 49d", col: 2}
+enlaces:
+  - [b, e, "GPIO 9"]
+  - [e, l1, "CoAP\nNON"]
+  - [e, l2, "CoAP\nNON"]

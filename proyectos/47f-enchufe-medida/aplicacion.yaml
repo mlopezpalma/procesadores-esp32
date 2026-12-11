@@ -1,0 +1,8 @@
+titulo: Enchufe con medida, router de la malla
+nodos:
+  - {id: m, texto: "INA219 y\nMOSFET", col: 0}
+  - {id: e, texto: "C6 o H2 47f\nrouter: reenvía y\nadopta hijos", col: 1, destacado: true}
+  - {id: c, texto: "Coordinador\no Z2M", col: 2}
+enlaces:
+  - [m, e, "I2C + GPIO"]
+  - [e, c, "On/Off 0x0006\nElectrical Meas.\n0x0B04"]

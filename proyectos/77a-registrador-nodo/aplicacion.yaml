@@ -1,0 +1,8 @@
+titulo: Nodo de vibraciones que solo habla cuando hay algo que contar
+nodos:
+  - {id: s, texto: "ICM-42688-P\n1 kHz, 1 s", col: 0}
+  - {id: e, texto: "ESP32-C3\nbandas + red int8\ny decisión", destacado: true, col: 1}
+  - {id: p, texto: "Pasarela 77b", col: 2}
+enlaces:
+  - [s, e, I2C + INT1]
+  - [e, p, "ESP-NOW · 20 B\nsolo eventos"]

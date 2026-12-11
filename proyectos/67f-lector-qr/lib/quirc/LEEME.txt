@@ -1,0 +1,8 @@
+# quirc
+
+Copia sin cambios de `lib/` de https://github.com/dlbeer/quirc
+(commit f2e4271ae43a15d9263704e07bc86cba5697d74d, versión 1.2),
+con su licencia ISC en `LICENSE`. Es la misma biblioteca que usaba
+ESP32QRCodeReader por dentro, que no compila con el núcleo 3.x.
+Las pruebas del PC (`python/tests/test_vision.py`) compilan estos
+mismos archivos con gcc.

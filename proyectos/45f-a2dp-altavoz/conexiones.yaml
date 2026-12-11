@@ -1,0 +1,13 @@
+titulo: Altavoz Bluetooth con MAX98357A (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: AMP, nombre: Módulo MAX98357A, pines: [BCLK, LRC, DIN, VIN, GND, GAIN, SD, SAL+, SAL-]}
+  - {id: ALT, nombre: Altavoz 4-8 Ω, pines: ["+", "-"]}
+redes:
+  BCLK: [ESP32.GPIO26, AMP.BCLK]
+  LRC: [ESP32.GPIO25, AMP.LRC]
+  DIN: [ESP32.GPIO22, AMP.DIN]
+  5V: [ESP32.5V, AMP.VIN]
+  GND: [ESP32.GND, AMP.GND]
+  ALTP: [AMP.SAL+, ALT.+]
+  ALTN: [AMP.SAL-, ALT.-]

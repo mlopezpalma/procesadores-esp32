@@ -1,0 +1,10 @@
+titulo: El ESP32 como esclavo 10 del bus, leído desde el PC o desde otro ESP32
+nodos:
+  - {id: pc, texto: "PC con pymodbus\n+ USB-RS-485", col: 0}
+  - {id: m, texto: "o un ESP32\nmaestro (54a, 54c)", col: 0}
+  - {id: e, texto: "ESP32 esclavo 10\neModbus\nmapa.h", col: 1, destacado: true}
+  - {id: io, texto: "relés, pulsador,\nADC y temperatura", col: 2}
+enlaces:
+  - [pc, e, "↔ RS-485, 19 200 8E1"]
+  - [m, e, "↔ RS-485"]
+  - [e, io, GPIO y ADC]

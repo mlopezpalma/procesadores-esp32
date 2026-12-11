@@ -1,0 +1,9 @@
+titulo: Depuración por JTAG desde VS Code
+nodos:
+  - {id: pc, texto: "PC\nVS Code\nGDB, OpenOCD", col: 0, fila: 0}
+  - {id: s, texto: "ESP-Prog\n(ESP32 y S2)", col: 1, fila: 1}
+  - {id: e, texto: "ESP32\npunto de ruptura", col: 2, fila: 0, destacado: true}
+enlaces:
+  - [pc, e, USB-JTAG (S3, C3, C6, H2)]
+  - [pc, s, USB]
+  - [s, e, JTAG]

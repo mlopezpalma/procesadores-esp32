@@ -1,0 +1,10 @@
+titulo: Sensor dormido que informa al coordinador
+nodos:
+  - {id: s, texto: "AHT20", col: 0}
+  - {id: e, texto: "C6 o H2 47a\ndispositivo final\ndormido", col: 1, destacado: true}
+  - {id: c, texto: "Coordinador\n47e, 48a o Z2M", col: 2}
+  - {id: a, texto: "Termostato,\nHome Assistant", col: 3}
+enlaces:
+  - [s, e, "I2C a 100 kHz"]
+  - [e, c, "Zigbee 802.15.4\nReport 0x0402/0x0405"]
+  - [c, a, "relé o MQTT"]

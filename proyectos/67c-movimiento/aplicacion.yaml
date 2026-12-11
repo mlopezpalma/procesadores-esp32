@@ -1,0 +1,10 @@
+titulo: Detector de movimiento por diferencia de fotogramas
+nodos:
+  - {id: s, texto: "Sensor\n(grises QQVGA)", col: 0}
+  - {id: e, texto: "ESP32\ndiferencia · manchas", col: 1, destacado: true}
+  - {id: l, texto: "LED\n(alarma)", col: 2, fila: 0}
+  - {id: p, texto: "PC\nmonitor serie", col: 2, fila: 1}
+enlaces:
+  - [s, e, DVP · DMA]
+  - [e, l, "GPIO33"]
+  - [e, p, "USB serie"]

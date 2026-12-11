@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Capítulo 43: panel MQTT por WebSocket con MQTT.js 5.17.0.
+     Se conecta al listener 9001 de Mosquitto, muestra la temperatura
+     y el estado de cada placa y manda órdenes al relé. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panel MQTT del libro</title>
+<script src="https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 1em; }
+  td, th { padding: 0.3em 0.8em; border-bottom: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Placas</h1>
+<p>Broker: <input id="url" value="ws://localhost:9001" size="28">
+   usuario <input id="usu" value="panel" size="8">
+   clave <input id="clave" type="password" size="8">
+   <button id="conectar">Conectar</button> <span id="estado"></span></p>
+<table><thead><tr><th>Placa</th><th>Estado</th><th>Temp.</th>
+<th>Relé</th><th></th></tr></thead><tbody id="filas"></tbody></table>
+<script>
+const placas = {};                  // id -> fila de la tabla
+let cliente = null;
+
+function fila(id) {                 // crea la fila la primera vez
+  if (!placas[id]) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${id}</td><td></td><td></td><td></td>
+      <td><button>ON</button> <button>OFF</button></td>`;
+    tr.querySelectorAll("button").forEach(b => b.onclick = () =>
+      cliente.publish(`libro/${id}/rele/set`, b.textContent,
+                      { qos: 1 }));
+    document.getElementById("filas").appendChild(tr);
+    placas[id] = tr.children;
+  }
+  return placas[id];
+}
+
+document.getElementById("conectar").onclick = () => {
+  cliente = mqtt.connect(document.getElementById("url").value, {
+    username: document.getElementById("usu").value,
+    password: document.getElementById("clave").value,
+    clientId: "panel-" + Math.random().toString(16).slice(2, 8),
+  });
+  const est = document.getElementById("estado");
+  cliente.on("connect", () => {
+    est.textContent = "conectado";
+    cliente.subscribe("libro/+/+", { qos: 1 });
+  });
+  cliente.on("close", () => est.textContent = "desconectado");
+  cliente.on("message", (tema, carga) => {
+    const [, id, que] = tema.split("/");
+    const c = fila(id), texto = carga.toString();
+    if (que === "estado") c[1].textContent = texto;
+    if (que === "rele") c[3].textContent = texto;
+    if (que === "temperatura") {
+      try { c[2].textContent = JSON.parse(texto).temp + " °C"; }
+      catch (e) { c[2].textContent = "?"; }
+    }
+  });
+};
+</script>
+</body>
+</html>

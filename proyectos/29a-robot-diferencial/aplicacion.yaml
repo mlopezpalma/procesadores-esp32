@@ -1,0 +1,14 @@
+titulo: Robot diferencial con el control a 200 Hz en el núcleo 1
+nodos:
+  - {id: enc, texto: "Encoders", col: 0, fila: 0}
+  - {id: pc, texto: "PC\nmonitor serie", col: 0, fila: 1}
+  - {id: n1, texto: "Núcleo 1:\ncontrol a 200 Hz", col: 1, fila: 0, destacado: true, grupo: "ESP32"}
+  - {id: n0, texto: "Núcleo 0:\nnavegación y órdenes", col: 1, fila: 1, destacado: true, grupo: "ESP32"}
+  - {id: tb, texto: "TB6612FNG", col: 2, fila: 0}
+  - {id: m, texto: "Dos motores", col: 3, fila: 0}
+enlaces:
+  - [enc, n1, A y B · PCNT]
+  - [n0, n1, Compartido]
+  - [pc, n0, ↔ USB serie]
+  - [n1, tb, MCPWM]
+  - [tb, m, M+ y M-]

@@ -1,0 +1,12 @@
+titulo: "Asistente de voz: la placa graba y habla; el PC entiende"
+nodos:
+  - {id: mic, texto: "INMP441\nmicrófono", col: 0}
+  - {id: alt, texto: "MAX98357\naltavoz", col: 0}
+  - {id: e, texto: "ESP32 71e\ngraba 3 s\nreproduce", destacado: true, col: 1}
+  - {id: p, texto: "Pasarela\nWhisper local\nvoz local", col: 2}
+  - {id: api, texto: "API de Claude\ntexto", col: 3}
+enlaces:
+  - [mic, e, "I2S · 16 kHz"]
+  - [e, alt, "I2S · 16 kHz"]
+  - [e, p, "WiFi/HTTP · WAV"]
+  - [p, api, "HTTPS · texto"]

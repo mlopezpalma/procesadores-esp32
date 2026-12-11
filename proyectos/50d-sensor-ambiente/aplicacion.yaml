@@ -1,0 +1,10 @@
+titulo: "Sensor Matter 50d: temperatura y humedad del BME280"
+nodos:
+  - {id: h, texto: "BME280", col: 0}
+  - {id: e, texto: "ESP32 50d\nTemp. + Humedad", col: 1, destacado: true}
+  - {id: r, texto: "Router WiFi o\nborder router Thread", col: 2}
+  - {id: c, texto: "Controlador\nHome Assistant, Google,\nApple, Alexa, chip-tool", col: 3}
+enlaces:
+  - [h, e, "I2C\n100 kHz"]
+  - [e, r, "WiFi o Thread\nIPv6"]
+  - [r, c, "Matter (CASE)\nUDP 5540"]

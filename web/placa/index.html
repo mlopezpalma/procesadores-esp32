@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Capítulo 59: la página que sirve el ESP32 del proyecto 59c.
+     python -m web.empaquetar la comprime en proyectos/59c-…/data. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placa</title>
+<link rel="stylesheet" href="../comun/estilo.css">
+<script type="module" src="placa.js"></script>
+</head>
+<body>
+<h1>Placa</h1>
+<p id="estado" role="status">conectando…</p>
+<p class="grande" id="temp">— °C</p>
+<svg viewBox="0 0 400 100" aria-label="Temperatura interna">
+  <polyline id="traza"></polyline></svg>
+<p><label><input type="checkbox" id="led"> LED</label></p>
+<p class="pie" id="pie"></p>
+</body>
+</html>

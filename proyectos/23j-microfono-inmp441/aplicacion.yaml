@@ -1,0 +1,10 @@
+titulo: Nivel sonoro con un micrófono digital
+nodos:
+  - {id: s, texto: "Sonido", col: 0}
+  - {id: m, texto: "INMP441\nMEMS, 24 bits", col: 1}
+  - {id: e, texto: "ESP32\nvalor eficaz\ny dB SPL", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [s, m, presión]
+  - [m, e, I2S]
+  - [e, pc, USB]

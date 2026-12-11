@@ -1,0 +1,10 @@
+titulo: Lazo DAC, filtro RC antialiasing y ADC (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+pines_fijos: {GPIO25: "DAC canal 1, fijo en el ESP32"}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "10 kΩ", entre: [DAC, ADC]}
+  - {tipo: condensador, id: C1, valor: "100 nF", entre: [ADC, GND]}
+redes:
+  DAC: [ESP32.GPIO25]
+  ADC: [ESP32.GPIO34]
+  GND: [ESP32.GND]

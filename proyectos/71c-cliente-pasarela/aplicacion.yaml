@@ -1,0 +1,10 @@
+titulo: "El ESP32 pregunta a la pasarela; la clave no sale del PC"
+nodos:
+  - {id: b, texto: "Pulsador", col: 0}
+  - {id: e, texto: "ESP32 71c\ntoken de\ndispositivo", destacado: true, col: 1}
+  - {id: p, texto: "Pasarela Python\nclave · límites\nregistro", col: 2}
+  - {id: api, texto: "API de Claude", col: 3}
+enlaces:
+  - [b, e, "GPIO"]
+  - [e, p, "WiFi/HTTP · SSE"]
+  - [p, api, "HTTPS · SDK"]

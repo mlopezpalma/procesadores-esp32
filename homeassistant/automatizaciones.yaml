@@ -1,0 +1,98 @@
+# Capítulo 62 — Automatizaciones del libro, escritas a mano. Usan
+# las entidades de las placas ESPHome (repo/esphome/). La prueba
+# tests/test_homeassistant.py comprueba que todas existen.
+
+- id: libro_luz_por_presencia
+  alias: Luz del salón con presencia, de noche
+  description: Enciende al detectar a alguien si el sol está bajo.
+  mode: restart                   # cada detección reinicia la cuenta
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.presencia_salon_presencia
+      to: "on"
+  conditions:
+    - condition: state
+      entity_id: sun.sun
+      state: below_horizon
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.reles_salon_luz
+    - wait_for_trigger:           # espera a que se vacíe la sala
+        - trigger: state
+          entity_id: binary_sensor.presencia_salon_presencia
+          to: "off"
+          for:
+            minutes: 5
+    - action: switch.turn_off
+      target:
+        entity_id: switch.reles_salon_luz
+
+- id: libro_persiana_al_anochecer
+  alias: Bajar la persiana al anochecer
+  triggers:
+    - trigger: sun
+      event: sunset
+      offset: "00:15:00"          # un cuarto de hora después
+  actions:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.reles_salon_persiana
+
+- id: libro_persiana_por_la_manana
+  alias: Subir la persiana los días laborables
+  triggers:
+    - trigger: time
+      at: "08:00:00"
+  conditions:
+    - condition: time
+      weekday: [mon, tue, wed, thu, fri]
+  actions:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.reles_salon_persiana
+
+- id: libro_aviso_potencia
+  alias: Aviso de potencia alta
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.medidor_casa_potencia
+      above: 3000                 # W
+      for:
+        minutes: 2
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: Potencia alta
+        message: >-
+          La casa consume {{ states('sensor.medidor_casa_potencia') }} W
+          desde hace 2 minutos.
+
+- id: libro_placa_desconectada
+  alias: Aviso si una placa deja de contestar
+  triggers:
+    - trigger: state
+      entity_id:
+        - sensor.estacion_salon_temperatura
+        - switch.reles_salon_luz
+        - binary_sensor.presencia_salon_presencia
+        - sensor.medidor_casa_potencia
+      to: unavailable
+      for:
+        minutes: 5
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: Placa sin conexión
+        message: >-
+          {{ state_attr(trigger.entity_id, 'friendly_name') }} no
+          contesta desde hace 5 minutos.
+
+- id: libro_dpv_alto
+  alias: DPV alto en el salón
+  use_blueprint:
+    path: libro/aviso_umbral.yaml
+    input:
+      sensor: sensor.estacion_salon_dpv
+      umbral: 1.6                 # kPa: aire seco para las plantas
+      minutos: 30

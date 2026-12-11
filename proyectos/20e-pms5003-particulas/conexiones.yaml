@@ -1,0 +1,9 @@
+titulo: Sensor de partículas PMS5003 por UART (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: PMS, nombre: PMS5003, pines: [VCC, RX, TX, SET, GND]}
+redes:
+  TX_PMS: [ESP32.GPIO26, PMS.TX]
+  RX_PMS: [ESP32.GPIO27, PMS.RX]
+  5V: [ESP32.5V, PMS.VCC]
+  GND: [ESP32.GND, PMS.GND]

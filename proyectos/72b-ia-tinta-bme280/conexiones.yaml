@@ -1,0 +1,16 @@
+titulo: Tinta electrónica y BME280 del proyecto p18 corregido (ESP32-C3 DevKitM-1)
+placa: {id: C3, nombre: ESP32-C3 DevKitM-1, variante: esp32c3}
+modulos:
+  - {id: EPD, nombre: Pantalla GDEY029T94 (SSD1680), pines: [VCC, GND, DIN, CLK, CS, DC, RST, BUSY]}
+  - {id: BME, nombre: Módulo BME280, pines: [VCC, GND, SCL, SDA]}
+redes:
+  MOSI: [C3.GPIO6, EPD.DIN]
+  SCK: [C3.GPIO4, EPD.CLK]
+  CS: [C3.GPIO7, EPD.CS]
+  DC: [C3.GPIO5, EPD.DC]
+  RST: [C3.GPIO10, EPD.RST]
+  BUSY: [C3.GPIO3, EPD.BUSY]
+  SDA: [C3.GPIO0, BME.SDA]
+  SCL: [C3.GPIO1, BME.SCL]
+  3V3: [C3.3V3, EPD.VCC, BME.VCC]
+  GND: [C3.GND, EPD.GND, BME.GND]

@@ -1,0 +1,10 @@
+titulo: Analizador de espectro en el navegador
+nodos:
+  - {id: mic, texto: "INMP441\n48 kHz", col: 0}
+  - {id: e, texto: "ESP32\nFFT y servidor web", col: 1, destacado: true}
+  - {id: r, texto: "Router\nWiFi", col: 2}
+  - {id: n, texto: "Navegador\nlienzo HTML", col: 3}
+enlaces:
+  - [mic, e, I2S]
+  - [e, r, WiFi]
+  - [r, n, "WebSocket\n32 B cada 50 ms"]

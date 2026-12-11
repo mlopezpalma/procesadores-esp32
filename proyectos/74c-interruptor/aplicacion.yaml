@@ -1,0 +1,10 @@
+titulo: El interruptor enlazado con la luz
+nodos:
+  - {id: p, texto: "Pulsador", col: 0}
+  - {id: e, texto: "ESP32-H2 74c\nfinal dormido", col: 1, destacado: true}
+  - {id: l, texto: "Luz 74b", col: 2}
+  - {id: z, texto: "Zigbee2MQTT\n(solo configura)", col: 2, fila: 1}
+enlaces:
+  - [p, e, "EXT1 despierta"]
+  - [e, l, "Toggle\n(enlace)"]
+  - [z, e, "Bind_req"]

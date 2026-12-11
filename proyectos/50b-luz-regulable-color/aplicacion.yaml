@@ -1,0 +1,10 @@
+titulo: "Dos luces en un nodo Matter (50b): endpoint 1 regulable y endpoint 2 de color"
+nodos:
+  - {id: h, texto: "LED (PWM)\nLED RGB", col: 0}
+  - {id: e, texto: "ESP32 50b\nEP1 + EP2", col: 1, destacado: true}
+  - {id: r, texto: "Router WiFi o\nborder router Thread", col: 2}
+  - {id: c, texto: "Controlador\nHome Assistant, Google,\nApple, Alexa, chip-tool", col: 3}
+enlaces:
+  - [h, e, "PWM\nRMT"]
+  - [e, r, "WiFi o Thread\nIPv6"]
+  - [r, c, "Matter (CASE)\nUDP 5540"]

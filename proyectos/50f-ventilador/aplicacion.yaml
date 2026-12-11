@@ -1,0 +1,10 @@
+titulo: "Ventilador Matter 50f con PWM de 25 kHz"
+nodos:
+  - {id: h, texto: "MOSFET y\nventilador", col: 0}
+  - {id: e, texto: "ESP32 50f\nFan", col: 1, destacado: true}
+  - {id: r, texto: "Router WiFi o\nborder router Thread", col: 2}
+  - {id: c, texto: "Controlador\nHome Assistant, Google,\nApple, Alexa, chip-tool", col: 3}
+enlaces:
+  - [h, e, "PWM\n25 kHz"]
+  - [e, r, "WiFi o Thread\nIPv6"]
+  - [r, c, "Matter (CASE)\nUDP 5540"]

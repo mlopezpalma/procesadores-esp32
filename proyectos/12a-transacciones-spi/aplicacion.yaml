@@ -1,0 +1,8 @@
+titulo: El ESP32 interroga a la flash SPI y muestra lo que lee
+nodos:
+  - {id: f, texto: "Flash\nW25Q", col: 0}
+  - {id: e, texto: "ESP32\nmaestro SPI", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [e, f, ↔ SPI]
+  - [e, pc, USB]

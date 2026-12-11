@@ -1,0 +1,17 @@
+titulo: Nodo con ICM-42688-P, batería y divisor de medida (ESP32-C3)
+placa: {id: C3, nombre: ESP32-C3 DevKitM, variante: esp32c3}
+modulos:
+  - {id: ICM, nombre: ICM-42688-P (0x68), pines: [VCC, SCL, SDA, INT1, AD0, GND]}
+  - {id: BAT, nombre: "LiPo y regulador", pines: [VBAT, 3V3, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "1 MΩ", entre: [VBAT, VMED]}
+  - {tipo: resistencia, id: R2, valor: "1 MΩ", entre: [VMED, GND]}
+  - {tipo: condensador, id: C1, valor: "100 nF", entre: [VMED, GND]}
+redes:
+  INT1: [C3.GPIO4, ICM.INT1]
+  SDA: [C3.GPIO6, ICM.SDA]
+  SCL: [C3.GPIO7, ICM.SCL]
+  VMED: [C3.GPIO3]
+  VBAT: [BAT.VBAT]
+  3V3: [C3.3V3, ICM.VCC, BAT.3V3]
+  GND: [C3.GND, ICM.AD0, ICM.GND, BAT.GND]

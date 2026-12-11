@@ -1,0 +1,14 @@
+titulo: Micrófono INMP441 y LED (ESP32-S3 DevKitC)
+placa: {id: ESP32, nombre: ESP32-S3 DevKitC, variante: esp32s3}
+modulos:
+  - {id: MIC, nombre: Módulo INMP441, pines: [VDD, SCK, WS, SD, L/R, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [LED, ANODO]}
+  - {tipo: led, id: D1, entre: [ANODO, GND]}
+redes:
+  BCLK: [ESP32.GPIO5, MIC.SCK]
+  WS: [ESP32.GPIO6, MIC.WS]
+  SD: [ESP32.GPIO15, MIC.SD]
+  LED: [ESP32.GPIO4]
+  3V3: [ESP32.3V3, MIC.VDD]
+  GND: [ESP32.GND, MIC.GND, MIC.L/R]

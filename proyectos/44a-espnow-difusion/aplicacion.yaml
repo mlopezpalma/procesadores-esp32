@@ -1,0 +1,10 @@
+titulo: Difusión ESP-NOW entre varias placas en el canal 6
+nodos:
+  - {id: a, texto: "ESP32 A", col: 0, destacado: true}
+  - {id: b, texto: "ESP32 B", col: 1}
+  - {id: c, texto: "ESP32 C", col: 1}
+  - {id: p, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [a, b, "↔ ESP-NOW\ndifusión"]
+  - [a, c, "↔ ESP-NOW\ndifusión"]
+  - [b, p, "USB"]

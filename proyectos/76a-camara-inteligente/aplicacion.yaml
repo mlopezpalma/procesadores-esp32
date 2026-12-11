@@ -1,0 +1,16 @@
+titulo: Cámara inteligente con la red neuronal en la placa
+nodos:
+  - {id: cam, texto: "Cámara\n320×240 gris", col: 0, fila: 0}
+  - {id: sw, texto: "Interruptor\ny LED", col: 0, fila: 1}
+  - {id: n1, texto: "S3, núcleo 1:\nzonas, red\ny decisión", col: 1, fila: 0, destacado: true}
+  - {id: n0, texto: "S3, núcleo 0:\nJPEG, SD,\nMQTT y web", col: 1, fila: 1, destacado: true}
+  - {id: sd, texto: "microSD\n7 días", col: 2, fila: 0}
+  - {id: br, texto: "Broker\nMQTT", col: 2, fila: 1}
+  - {id: cli, texto: "Home Assistant,\nweb y app\nde escritorio", col: 3, fila: 1}
+enlaces:
+  - [cam, n1, DVP]
+  - [sw, n0, GPIO]
+  - [n1, n0, colas]
+  - [n0, sd, SPI]
+  - [n0, br, "WiFi · MQTT"]
+  - [br, cli, "MQTT y WebSocket"]

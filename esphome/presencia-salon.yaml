@@ -1,0 +1,56 @@
+# Capítulo 62 — Presencia con el radar HLK-LD2410 por UART, con el
+# componente ld2410 de ESPHome. El protocolo y las puertas de
+# distancia se explican en el capítulo de distancia y radar.
+substitutions:
+  nombre: presencia-salon
+  nombre_visible: Presencia salón
+
+packages:
+  base: !include comun/base.yaml
+
+api:
+  encryption:
+    key: !secret api_presencia
+
+uart:
+  id: uart_radar
+  rx_pin: GPIO26                  # RX del ESP32 ← TX del radar
+  tx_pin: GPIO27                  # TX del ESP32 → RX del radar
+  baud_rate: 256000               # el de fábrica del LD2410
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+  uart_id: uart_radar
+
+binary_sensor:
+  - platform: ld2410
+    has_target:
+      name: Presencia
+    has_moving_target:
+      name: En movimiento
+    has_still_target:
+      name: Quieto
+
+sensor:
+  - platform: ld2410
+    moving_distance:
+      name: Distancia en movimiento
+    still_distance:
+      name: Distancia quieto
+    detection_distance:
+      name: Distancia de detección
+
+number:
+  - platform: ld2410
+    timeout:
+      name: Tiempo sin presencia
+    max_move_distance_gate:
+      name: Puerta máxima en movimiento
+    max_still_distance_gate:
+      name: Puerta máxima quieto
+
+switch:
+  - platform: ld2410
+    engineering_mode:
+      name: Modo ingeniería

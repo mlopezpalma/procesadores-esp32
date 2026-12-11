@@ -1,0 +1,10 @@
+titulo: "Conexión robusta con nombre en la red y hora de Madrid"
+nodos:
+  - {id: e, texto: "ESP32\nestación", col: 0, destacado: true}
+  - {id: r, texto: "Router\nDHCP y DNS", col: 1}
+  - {id: pc, texto: "PC\nplaca.local", col: 2, fila: 0}
+  - {id: ntp, texto: "Servidor\nNTP", col: 2, fila: 1}
+enlaces:
+  - [e, r, WiFi]
+  - [r, pc, mDNS]
+  - [r, ntp, NTP]

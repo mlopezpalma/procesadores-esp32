@@ -1,0 +1,12 @@
+titulo: Corriente, potencia y energía de una carga
+nodos:
+  - {id: f, texto: "Fuente\nde 5 V", col: 0}
+  - {id: i, texto: "INA219\nshunt 0,1 Ω", col: 1}
+  - {id: c, texto: "Carga\n47 Ω", col: 2, fila: 1}
+  - {id: e, texto: "ESP32\nenergía (mWh)", col: 2, fila: -0.2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [f, i, corriente]
+  - [i, c, carga]
+  - [i, e, I2C]
+  - [e, pc, USB]

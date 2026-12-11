@@ -1,0 +1,17 @@
+titulo: INMP441 y TFT ST7789 por SPI (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: MIC, nombre: Módulo INMP441, pines: [VDD, SCK, WS, SD, L/R, GND]}
+  - {id: TFT, nombre: TFT 240x320 SPI, pines: [VCC, GND, SCK, MOSI, CS, DC, RST, BL]}
+redes:
+  MIC_BCLK: [ESP32.GPIO26, MIC.SCK]
+  MIC_WS: [ESP32.GPIO25, MIC.WS]
+  MIC_SD: [ESP32.GPIO33, MIC.SD]
+  SCK: [ESP32.GPIO18, TFT.SCK]
+  MOSI: [ESP32.GPIO23, TFT.MOSI]
+  CS: [ESP32.GPIO4, TFT.CS]
+  DC: [ESP32.GPIO27, TFT.DC]
+  RST: [ESP32.GPIO21, TFT.RST]
+  BL: [ESP32.GPIO32, TFT.BL]
+  3V3: [ESP32.3V3, MIC.VDD, TFT.VCC]
+  GND: [ESP32.GND, MIC.GND, MIC.L/R, TFT.GND]

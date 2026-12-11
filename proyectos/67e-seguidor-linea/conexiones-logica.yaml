@@ -1,0 +1,14 @@
+titulo: Seguidor de línea, parte de lógica, con las entradas del DRV8833 (ESP32-CAM AI-Thinker)
+placa: {id: CAM, nombre: ESP32-CAM, variante: esp32}
+modulos:
+  - {id: DRV, nombre: DRV8833 (lógica), pines: [AIN1, AIN2, BIN1, BIN2, SLP, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "10 kΩ", entre: [BIN2, GND]}
+  - {tipo: resistencia, id: R2, valor: "10 kΩ", entre: [AIN2, GND]}
+redes:
+  AIN1: [CAM.GPIO13, DRV.AIN1]
+  AIN2: [CAM.GPIO15, DRV.AIN2]
+  BIN1: [CAM.GPIO14, DRV.BIN1]
+  BIN2: [CAM.GPIO2, DRV.BIN2]
+  3V3: [CAM.3V3, DRV.SLP]
+  GND: [CAM.GND, DRV.GND]

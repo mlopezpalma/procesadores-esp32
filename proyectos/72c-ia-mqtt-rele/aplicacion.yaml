@@ -1,0 +1,9 @@
+titulo: "p20 corregido: temperatura y relé por MQTT"
+nodos:
+  - {id: e, texto: "ESP32-C3\n71c", destacado: true, col: 0}
+  - {id: b, texto: "Mosquitto", col: 1}
+  - {id: pc, texto: "PC\nmosquitto_sub\nmosquitto_pub", col: 2}
+enlaces:
+  - [e, b, "WiFi/MQTT · temperatura, estado"]
+  - [b, e, "rele/set (QoS 1)"]
+  - [b, pc, "MQTT"]

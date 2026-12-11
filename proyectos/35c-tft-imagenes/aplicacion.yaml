@@ -1,0 +1,10 @@
+titulo: Imágenes desde la flash y desde una microSD
+nodos:
+  - {id: f, texto: "LittleFS", col: 0}
+  - {id: sd, texto: "microSD", col: 0}
+  - {id: e, texto: "ESP32", col: 1, destacado: true}
+  - {id: t, texto: "TFT", col: 2}
+enlaces:
+  - [f, e, JPEG y PNG]
+  - [sd, e, SPI]
+  - [e, t, SPI]

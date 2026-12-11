@@ -1,0 +1,6 @@
+titulo: "Caudal BLE: notificaciones de 244 B con DLE y PHY 2M"
+nodos:
+  - {id: e, texto: "ESP32\n46j", col: 0, destacado: true}
+  - {id: pc, texto: "PC\nble caudal", col: 1}
+enlaces:
+  - [e, pc, "GATT"]

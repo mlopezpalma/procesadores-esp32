@@ -1,0 +1,12 @@
+titulo: Puente discreto con tiempo muerto
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nMCPWM con\ntiempo muerto", col: 1, destacado: true}
+  - {id: al, texto: "Analizador\nlógico", col: 2, fila: -0.6}
+  - {id: x, texto: "Excitadores\nde medio puente", col: 2, fila: 0.6}
+  - {id: q, texto: "4 MOSFET\ny motor", col: 3, fila: 0.6}
+enlaces:
+  - [pc, e, órdenes]
+  - [e, al, "HIN/LIN"]
+  - [e, x, "HIN/LIN"]
+  - [x, q, puertas]

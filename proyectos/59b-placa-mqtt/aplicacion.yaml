@@ -1,0 +1,12 @@
+titulo: Una placa, tres pantallas y una base de datos
+nodos:
+  - {id: e, texto: "ESP32 59b\ntemperatura\nLED-relé", col: 0, destacado: true}
+  - {id: b, texto: "Mosquitto\n1883 · 9001", col: 1}
+  - {id: w, texto: "Navegador\npanel-mqtt", col: 2, fila: -2}
+  - {id: m, texto: "Móvil\nPWA", col: 2, fila: 0}
+  - {id: t, texto: "Telegraf →\nInfluxDB", col: 2, fila: 2}
+enlaces:
+  - [e, b, "WiFi · MQTT"]
+  - [b, w, "ws://"]
+  - [b, m, "wss://"]
+  - [b, t, "MQTT"]

@@ -1,0 +1,7 @@
+titulo: Pulsador para preguntar a la pasarela (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: P1, nombre: Pulsador, pines: ["1", "2"]}
+redes:
+  BOTON: [ESP32.GPIO27, P1.1]
+  GND: [ESP32.GND, P1.2]

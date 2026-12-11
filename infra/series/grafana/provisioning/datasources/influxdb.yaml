@@ -1,0 +1,16 @@
+# Fuente de datos de Grafana: InfluxDB 2 con Flux. El token llega
+# por una variable de entorno; en el archivo no hay secretos.
+apiVersion: 1
+datasources:
+  - name: InfluxDB libro
+    uid: influx-libro              # los paneles la citan por uid
+    type: influxdb
+    access: proxy                  # la consulta la hace Grafana
+    url: http://influxdb:8086
+    isDefault: true
+    jsonData:
+      version: Flux
+      organization: casa
+      defaultBucket: libro
+    secureJsonData:
+      token: ${INFLUX_TOKEN_GRAFANA}

@@ -1,0 +1,10 @@
+titulo: Doble búfer con DMA
+nodos:
+  - {id: cpu, texto: "CPU\ndibuja", col: 0, destacado: true}
+  - {id: s, texto: "2 sprites\nen RAM", col: 1}
+  - {id: d, texto: "DMA + SPI", col: 2}
+  - {id: t, texto: "TFT", col: 3}
+enlaces:
+  - [cpu, s, uno]
+  - [s, d, el otro]
+  - [d, t, SPI]

@@ -1,0 +1,10 @@
+titulo: La estación ESPHome y Home Assistant por la API nativa
+nodos:
+  - {id: s, texto: "BME280", col: 0}
+  - {id: e, texto: "ESP32\nESPHome", col: 1, destacado: true}
+  - {id: h, texto: "Home\nAssistant", col: 2}
+  - {id: i, texto: "InfluxDB\nGrafana", col: 3}
+enlaces:
+  - [s, e, "I2C"]
+  - [e, h, "API 6053\nNoise"]
+  - [h, i, "HTTP"]

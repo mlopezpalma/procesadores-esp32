@@ -1,0 +1,8 @@
+titulo: Escáner de canales WiFi y 802.15.4
+nodos:
+  - {id: w, texto: "Redes WiFi (solo C6),\nredes Zigbee y ruido", col: 0}
+  - {id: e, texto: "C6 o H2 48c", col: 1, destacado: true}
+  - {id: p, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [w, e, "balizas 802.11 y\n802.15.4; energía (ED)"]
+  - [e, p, "USB · tabla y canal"]

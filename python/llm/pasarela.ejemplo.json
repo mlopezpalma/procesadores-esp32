@@ -1,0 +1,13 @@
+{
+  "modelo": "claude-sonnet-5-5",
+  "max_tokens": 300,
+  "placas_mqtt": ["salon", "taller"],
+  "dispositivos": [
+    {"nombre": "pulsador-cocina", "token": "cambia-esto-1",
+     "por_minuto": 6, "rafaga": 3, "tokens_dia": 50000},
+    {"nombre": "camara-entrada", "token": "cambia-esto-2",
+     "por_minuto": 2, "rafaga": 2, "tokens_dia": 100000},
+    {"nombre": "asistente-voz", "token": "cambia-esto-3",
+     "por_minuto": 6, "rafaga": 3, "tokens_dia": 50000}
+  ]
+}

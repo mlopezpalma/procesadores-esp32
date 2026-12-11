@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Capítulo 59: Web Serial con el proyecto 59a. Sírvela desde
+     repo/web con «python -m http.server» y abre
+     http://localhost:8000/serie/ en Chrome o Edge. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placa por Web Serial</title>
+<link rel="stylesheet" href="../comun/estilo.css">
+<script type="module" src="serie.js"></script>
+</head>
+<body>
+<h1>Placa por USB</h1>
+<p><button id="abrir">Abrir puerto</button>
+   <button id="cerrar">Cerrar</button>
+   <span id="estado" role="status">Sin abrir.</span></p>
+<p id="info"></p>
+<p class="grande" id="mv">— V</p>
+<svg viewBox="0 0 400 100" aria-label="Tensión del potenciómetro">
+  <polyline id="traza"></polyline></svg>
+<p><label><input type="checkbox" id="led"> LED</label>
+   <label>Periodo (ms)
+     <input type="number" id="periodo" value="100" min="20"
+            max="5000" step="10"></label></p>
+<pre id="registro"></pre>
+</body>
+</html>

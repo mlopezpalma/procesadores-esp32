@@ -1,0 +1,8 @@
+titulo: El ESP32 como proxy Bluetooth de Home Assistant
+nodos:
+  - {id: b, texto: "Sensores\nBLE", col: 0}
+  - {id: e, texto: "ESP32\nproxy", col: 1, destacado: true}
+  - {id: h, texto: "Home\nAssistant", col: 2}
+enlaces:
+  - [b, e, "anuncios\nGATT"]
+  - [e, h, "API 6053"]

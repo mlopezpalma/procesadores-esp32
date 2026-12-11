@@ -1,0 +1,10 @@
+titulo: Una placa emite 64 identificadores y el filtro de la otra deja pasar 8
+nodos:
+  - {id: pa, texto: "PC\norden «e»", col: 0}
+  - {id: a, texto: "ESP32\nemisora\n0x100-0x13F", col: 1, destacado: true}
+  - {id: b, texto: "ESP32\nfiltro\n0x120-0x127", col: 2, destacado: true}
+  - {id: pb, texto: "PC\nmonitor", col: 3}
+enlaces:
+  - [pa, a, USB]
+  - [a, b, CAN]
+  - [b, pb, USB]

@@ -1,0 +1,55 @@
+# Capítulo 62 — Relés y persiana con ESPHome: luz y enchufe como
+# interruptores, y una persiana con dos relés (subir y bajar) que
+# nunca se activan a la vez, con la posición estimada por tiempo.
+substitutions:
+  nombre: reles-salon
+  nombre_visible: Relés salón
+
+packages:
+  base: !include comun/base.yaml
+
+api:
+  encryption:
+    key: !secret api_reles
+
+switch:
+  - platform: gpio
+    name: Luz
+    id: luz
+    pin: GPIO25
+    restore_mode: RESTORE_DEFAULT_OFF   # tras un corte, como estaba
+
+  - platform: gpio
+    name: Enchufe
+    id: enchufe
+    pin: GPIO26
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio                # los dos de la persiana no se ven
+    id: subir                     # en Home Assistant (sin «name»)
+    pin: GPIO27
+    interlock: [bajar]            # si se enciende uno, se apaga el otro
+    interlock_wait_time: 500ms    # pausa antes de invertir el motor
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    id: bajar
+    pin: GPIO33
+    interlock: [subir]
+    interlock_wait_time: 500ms
+    restore_mode: ALWAYS_OFF
+
+cover:
+  - platform: time_based
+    name: Persiana
+    device_class: shutter
+    has_built_in_endstop: true    # el motor para solo en los topes
+    open_action:
+      - switch.turn_on: subir
+    open_duration: 18s            # mídelo con un cronómetro
+    close_action:
+      - switch.turn_on: bajar
+    close_duration: 16s
+    stop_action:
+      - switch.turn_off: subir
+      - switch.turn_off: bajar

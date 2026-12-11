@@ -1,0 +1,6 @@
+titulo: "Sensor con pila: despierta, anuncia en formato pvvx (0x181A) y duerme"
+nodos:
+  - {id: e, texto: "ESP32\ndeep sleep", col: 0, destacado: true}
+  - {id: r, texto: "ESP32 46b\no móvil", col: 1}
+enlaces:
+  - [e, r, "0x181A"]

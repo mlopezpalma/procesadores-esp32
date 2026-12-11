@@ -1,0 +1,12 @@
+titulo: Del sensor a Grafana por HTTP, sin broker
+nodos:
+  - {id: s, texto: "BME280", col: 0, fila: 0}
+  - {id: e, texto: "ESP32 61a\nlotes de 6\nmarca NTP", col: 1, fila: 0, destacado: true}
+  - {id: f, texto: "LittleFS\npendientes.lp", col: 1, fila: 1.6}
+  - {id: i, texto: "InfluxDB 2\nbucket libro", col: 2, fila: 0}
+  - {id: g, texto: "Grafana\nPython/pandas", col: 3, fila: 0}
+enlaces:
+  - [s, e, "I2C"]
+  - [e, f, "sin red"]
+  - [e, i, "HTTP POST\n/api/v2/write"]
+  - [i, g, "Flux"]

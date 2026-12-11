@@ -1,0 +1,9 @@
+titulo: Contador 47g con contacto reed de un contador de agua (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: REED, nombre: Reed del contador, pines: [A, B]}
+componentes:
+  - {tipo: condensador, id: C1, valor: 100 nF, entre: [PULSO, GND]}
+redes:
+  PULSO: [C6.GPIO2, REED.A]
+  GND: [C6.GND, REED.B]

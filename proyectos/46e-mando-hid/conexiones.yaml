@@ -1,0 +1,10 @@
+titulo: Mando BLE con joystick analógico (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: JOY, nombre: Joystick, pines: [VRx, VRy, SW, +5V, GND]}
+redes:
+  VRX: [ESP32.GPIO34, JOY.VRx]
+  VRY: [ESP32.GPIO35, JOY.VRy]
+  SW: [ESP32.GPIO32, JOY.SW]
+  3V3: [ESP32.3V3, JOY.+5V]
+  GND: [ESP32.GND, JOY.GND]

@@ -1,0 +1,10 @@
+titulo: Cámara de fotos que duerme hasta que pulsas el botón
+nodos:
+  - {id: bt, texto: "Botón\n(pull-up 10 kΩ)", col: 0, fila: 0}
+  - {id: s, texto: "Sensor\n(PWDN al dormir)", col: 0, fila: 1}
+  - {id: e, texto: "ESP32\ndeep sleep · ext0", col: 1, destacado: true}
+  - {id: sd, texto: "microSD\n/img_NNNN.jpg", col: 2}
+enlaces:
+  - [bt, e, "GPIO13\n(despierta)"]
+  - [s, e, "DVP (JPEG XGA)"]
+  - [e, sd, SDMMC 1 bit]

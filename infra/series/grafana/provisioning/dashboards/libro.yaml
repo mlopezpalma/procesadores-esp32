@@ -1,0 +1,11 @@
+# Grafana carga los paneles JSON de /etc/grafana/paneles (montada
+# desde grafana/paneles del repositorio) y los vigila.
+apiVersion: 1
+providers:
+  - name: libro
+    folder: Libro ESP32
+    type: file
+    allowUiUpdates: false          # el repositorio manda
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/paneles

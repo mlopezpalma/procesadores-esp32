@@ -1,0 +1,7 @@
+# Capítulo 62 — lo que no se sube: claves y lo que crea Home Assistant
+secrets.yaml
+.storage/
+*.db
+*.db-*
+*.log*
+.HA_VERSION

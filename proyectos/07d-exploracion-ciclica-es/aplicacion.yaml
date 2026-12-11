@@ -1,0 +1,12 @@
+titulo: El ciclo de exploración de 07d
+nodos:
+  - {id: e, texto: "Pulsadores\npotenciómetro", col: 0}
+  - {id: t, texto: "Exploración\ncada 1 ms", col: 1, destacado: true, grupo: "ESP32"}
+  - {id: l, texto: "loop()\ninforme", col: 1, fila: 1, destacado: true, grupo: "ESP32"}
+  - {id: s, texto: "4 LED\ndiagnóstico", col: 2}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2, fila: 1}
+enlaces:
+  - [e, t, GPIO y ADC1]
+  - [t, s, GPIO]
+  - [t, l, portMUX]
+  - [l, pc, USB · 115 200 baudios]

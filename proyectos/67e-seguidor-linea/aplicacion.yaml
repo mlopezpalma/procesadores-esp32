@@ -1,0 +1,10 @@
+titulo: Seguidor de línea con cámara y control PD
+nodos:
+  - {id: s, texto: "Sensor\n(grises QQVGA)", col: 0}
+  - {id: e, texto: "ESP32\nOtsu · 3 bandas\n· PD", col: 1, destacado: true}
+  - {id: d, texto: "DRV8833", col: 2}
+  - {id: m, texto: "Dos motores", col: 3}
+enlaces:
+  - [s, e, DVP · DMA]
+  - [e, d, "4 × PWM\n20 kHz"]
+  - [d, m, "AOUT y BOUT"]

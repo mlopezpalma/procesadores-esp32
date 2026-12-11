@@ -1,0 +1,6 @@
+titulo: "Baliza con iBeacon y Eddystone UID, TLM y URL"
+nodos:
+  - {id: e, texto: "ESP32\nbaliza", col: 0, destacado: true}
+  - {id: m, texto: "Móvil o PC", col: 1}
+enlaces:
+  - [e, m, "anuncios"]

@@ -1,0 +1,28 @@
+titulo: Cuatro pulsadores, un potenciómetro, cuatro LED y la salida de diagnóstico (ESP32-S3-DevKitC-1)
+placa: {id: S3, nombre: ESP32-S3-DevKitC-1, variante: esp32s3}
+modulos:
+  - {id: PUL, nombre: 4 pulsadores, pines: [MARCHA, PARO, E3, E4, COM]}
+  - {id: POT, nombre: Potenciómetro 10 kΩ, pines: [A, CURSOR, B]}
+  - {id: OSC, nombre: Osciloscopio, pines: [CH1, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [S1, A1]}
+  - {tipo: led, id: D1, entre: [A1, GND]}
+  - {tipo: resistencia, id: R2, valor: 330 Ω, entre: [S2, A2]}
+  - {tipo: led, id: D2, entre: [A2, GND]}
+  - {tipo: resistencia, id: R3, valor: 330 Ω, entre: [S3, A3]}
+  - {tipo: led, id: D3, entre: [A3, GND]}
+  - {tipo: resistencia, id: R4, valor: 330 Ω, entre: [S4, A4]}
+  - {tipo: led, id: D4, entre: [A4, GND]}
+redes:
+  E1: [S3.GPIO4, PUL.MARCHA]
+  E2: [S3.GPIO5, PUL.PARO]
+  E3: [S3.GPIO6, PUL.E3]
+  E4: [S3.GPIO7, PUL.E4]
+  ADC: [S3.GPIO1, POT.CURSOR]
+  S1: [S3.GPIO15]
+  S2: [S3.GPIO16]
+  S3: [S3.GPIO17]
+  S4: [S3.GPIO18]
+  DIAG: [S3.GPIO8, OSC.CH1]
+  3V3: [S3.3V3, POT.A]
+  GND: [S3.GND, PUL.COM, POT.B, OSC.GND]

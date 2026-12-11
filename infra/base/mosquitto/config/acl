@@ -1,0 +1,37 @@
+# ACL de la base (capítulo 60). Mismo esquema que el capítulo 43.
+# El panel, la PWA y Telegraf leen todo y solo escriben órdenes.
+user panel
+topic read libro/#
+topic write libro/+/rele/set
+
+user movil
+topic read libro/#
+topic write libro/+/rele/set
+
+user telegraf
+topic read libro/#
+
+# Los programas de PC con esp32pc (capítulo de Python): leen las
+# placas esp32pc y solo escriben órdenes.
+user pc
+topic read esp32pc/#
+topic write esp32pc/+/orden
+
+# Node-RED (capítulo 63): lee las placas y la malla, manda órdenes,
+# republica las medidas del 63a y hace de pasarela Modbus.
+user nodered
+topic read libro/#
+topic write libro/+/rele/set
+topic write libro/+/temperatura
+topic write libro/sdm120/#
+topic read esp32pc/#
+topic read malla/#
+topic write malla/+/bateria
+topic write homeassistant/device/+/config
+
+# Cada placa entra con su identificador como usuario y solo
+# escribe en su rama; lee sus órdenes.
+pattern write libro/%u/#
+pattern read libro/%u/rele/set
+pattern write esp32pc/%u/#
+pattern read esp32pc/%u/orden

@@ -1,0 +1,8 @@
+titulo: Las dos salidas del MCPWM al osciloscopio (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: OSC, nombre: Osciloscopio, pines: [CH1, CH2, GND]}
+redes:
+  ALTO: [ESP32.GPIO18, OSC.CH1]
+  BAJO: [ESP32.GPIO19, OSC.CH2]
+  GND: [ESP32.GND, OSC.GND]

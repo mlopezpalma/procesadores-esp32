@@ -1,0 +1,8 @@
+titulo: Página web y WebSocket servidos por el cable
+nodos:
+  - {id: e, texto: "ESP32 con Ethernet\nAsyncWebServer", col: 0, destacado: true}
+  - {id: r, texto: "Conmutador", col: 1}
+  - {id: n, texto: "Navegador\n(PC o móvil)", col: 2}
+enlaces:
+  - [e, r, "↔ Ethernet"]
+  - [r, n, "↔ HTTP 80 y WebSocket /ws"]

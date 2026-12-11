@@ -1,0 +1,12 @@
+titulo: ESC mandado desde el PC por el monitor serie
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nlímite y plazo", col: 1, destacado: true}
+  - {id: esc, texto: "ESC", col: 2, fila: 0}
+  - {id: bat, texto: "Batería\no fuente", col: 2, fila: 1}
+  - {id: m, texto: "Motor\nBLDC", col: 3}
+enlaces:
+  - [pc, e, USB]
+  - [e, esc, PWM o DShot]
+  - [bat, esc, VBAT]
+  - [esc, m, 3 fases]

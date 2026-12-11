@@ -1,0 +1,12 @@
+titulo: Robot autónomo, salidas del TB6612FNG a los dos motores (XIAO ESP32S3 Sense)
+placa: {id: XIAO, nombre: XIAO ESP32S3 Sense, variante: esp32s3}
+modulos:
+  - {id: TB, nombre: TB6612FNG (salidas), pines: [GND, AO1, AO2, BO1, BO2]}
+  - {id: MI, nombre: Motor izquierdo, pines: [M+, M-]}
+  - {id: MD, nombre: Motor derecho, pines: [M+, M-]}
+redes:
+  AO1: [TB.AO1, MI.M+]
+  AO2: [TB.AO2, MI.M-]
+  BO1: [TB.BO1, MD.M+]
+  BO2: [TB.BO2, MD.M-]
+  GND: [XIAO.GND, TB.GND]

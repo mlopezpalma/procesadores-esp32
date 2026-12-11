@@ -1,0 +1,11 @@
+titulo: Interruptor de privacidad y LED de aviso (XIAO ESP32S3 Sense)
+placa: {id: XIAO, nombre: XIAO S3, variante: esp32s3}
+modulos:
+  - {id: S1, nombre: Interruptor de privacidad, pines: ["1", "2"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "330 Ω", entre: [AVISO, LED_A]}
+  - {tipo: led, id: D1, entre: [LED_A, GND]}
+redes:
+  PRIVADO: [XIAO.GPIO1, S1.1]
+  AVISO: [XIAO.GPIO2]
+  GND: [XIAO.GND, S1.2]

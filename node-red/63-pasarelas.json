@@ -1,0 +1,448 @@
+[
+ {
+  "id": "subflujo-float32",
+  "type": "subflow",
+  "name": "Palabras a float32",
+  "info": "Dos registros Modbus de 16 bits a un real de 32 bits. ORDEN: ABCD o CDAB.",
+  "category": "",
+  "in": [
+   {
+    "x": 60,
+    "y": 80,
+    "wires": [
+     {
+      "id": "fn-float32"
+     }
+    ]
+   }
+  ],
+  "out": [
+   {
+    "x": 360,
+    "y": 80,
+    "wires": [
+     {
+      "id": "fn-float32",
+      "port": 0
+     }
+    ]
+   }
+  ],
+  "env": [
+   {
+    "name": "ORDEN",
+    "type": "str",
+    "value": "ABCD"
+   }
+  ],
+  "meta": {},
+  "color": "#DDDDDD",
+  "icon": "font-awesome/fa-exchange"
+ },
+ {
+  "id": "fn-float32",
+  "type": "function",
+  "z": "subflujo-float32",
+  "name": "float32",
+  "func": "// Dos registros de 16 bits → un real IEEE 754 de 32 bits. ORDEN es\n// una propiedad del subflujo: «ABCD» si la palabra alta va primero\n// (SDM120, Modbus RTU) y «CDAB» si va al revés (otros equipos).\nconst [r0, r1] = msg.payload;\nconst alta = env.get(\"ORDEN\") === \"CDAB\" ? r1 : r0;\nconst baja = env.get(\"ORDEN\") === \"CDAB\" ? r0 : r1;\nconst b = Buffer.alloc(4);\nb.writeUInt16BE(alta, 0);\nb.writeUInt16BE(baja, 2);\nmsg.payload = b.readFloatBE(0);\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 210,
+  "y": 80,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "pestana-pasarelas",
+  "type": "tab",
+  "label": "Pasarelas",
+  "disabled": false,
+  "info": "Modbus RTU (SDM120) a MQTT y Meshtastic a Home Assistant.",
+  "env": [
+   {
+    "name": "MEDIDOR_ID",
+    "value": "sdm120_nodered",
+    "type": "str"
+   },
+   {
+    "name": "UNIDAD",
+    "value": "1",
+    "type": "num"
+   }
+  ]
+ },
+ {
+  "id": "broker-libro",
+  "type": "mqtt-broker",
+  "name": "Mosquitto del libro",
+  "broker": "${MQTT_HOST}",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": "",
+  "credentials": {
+   "user": "${MQTT_USUARIO}",
+   "password": "${MQTT_CLAVE}"
+  }
+ },
+ {
+  "id": "ha-casa",
+  "type": "server",
+  "name": "Home Assistant",
+  "version": 6,
+  "addon": false,
+  "rejectUnauthorizedCerts": true,
+  "ha_boolean": [
+   "y",
+   "yes",
+   "true",
+   "on",
+   "home",
+   "open"
+  ],
+  "connectionDelay": true,
+  "cacheJson": true,
+  "heartbeat": true,
+  "heartbeatInterval": "30",
+  "areaSelector": "friendlyName",
+  "deviceSelector": "friendlyName",
+  "entitySelector": "friendlyName",
+  "statusSeparator": ": ",
+  "statusYear": "hidden",
+  "statusMonth": "short",
+  "statusDay": "numeric",
+  "statusHourCycle": "h23",
+  "statusTimeFormat": "h:m",
+  "enableGlobalContextStore": false,
+  "credentials": {
+   "host": "${HA_URL}",
+   "access_token": "${HA_TOKEN}"
+  }
+ },
+ {
+  "id": "rtu-sdm120",
+  "type": "modbus-client",
+  "name": "SDM120 por RS-485",
+  "clienttype": "serial",
+  "bufferCommands": true,
+  "stateLogEnabled": false,
+  "queueLogEnabled": false,
+  "failureLogEnabled": true,
+  "tcpHost": "127.0.0.1",
+  "tcpPort": "502",
+  "tcpType": "DEFAULT",
+  "serialPort": "${PUERTO_RS485}",
+  "serialType": "RTU-BUFFERD",
+  "serialBaudrate": "2400",
+  "serialDatabits": "8",
+  "serialStopbits": "1",
+  "serialParity": "none",
+  "serialConnectionDelay": "100",
+  "serialAsciiResponseStartDelimiter": "0x3A",
+  "unit_id": "1",
+  "commandDelay": "1",
+  "clientTimeout": "1000",
+  "reconnectOnTimeout": true,
+  "reconnectTimeout": "2000",
+  "parallelUnitIdsAllowed": false,
+  "showErrors": true,
+  "showWarnings": true,
+  "showLogs": true
+ },
+ {
+  "id": "cada-10s",
+  "type": "inject",
+  "z": "pestana-pasarelas",
+  "name": "cada 10 s: registros",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "10",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "2",
+  "topic": "",
+  "payload": "{\"tension\":0,\"corriente\":6,\"potencia\":12,\"frecuencia\":70,\"energia\":72}",
+  "payloadType": "json",
+  "x": 170,
+  "y": 80,
+  "wires": [
+   [
+    "partir"
+   ]
+  ]
+ },
+ {
+  "id": "partir",
+  "type": "split",
+  "z": "pestana-pasarelas",
+  "name": "",
+  "splt": "\\n",
+  "spltType": "str",
+  "arraySplt": 1,
+  "arraySpltType": "len",
+  "stream": false,
+  "addname": "",
+  "property": "payload",
+  "x": 370,
+  "y": 80,
+  "wires": [
+   [
+    "fn-peticion"
+   ]
+  ]
+ },
+ {
+  "id": "fn-peticion",
+  "type": "function",
+  "z": "pestana-pasarelas",
+  "name": "peticion-sdm120",
+  "func": "// Pasarela Modbus: tras el split, msg.payload es la dirección de un\n// registro del SDM120 y msg.parts.key su nombre. El Flex Getter\n// pide 2 registros (un real de 32 bits) con la función 04.\nmsg.payload = {\n    fc: 4,                                 // leer registros de entrada\n    unitid: Number(env.get(\"UNIDAD\") || 1),\n    address: msg.payload,\n    quantity: 2,\n};\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 520,
+  "y": 80,
+  "wires": [
+   [
+    "lector"
+   ]
+  ]
+ },
+ {
+  "id": "lector",
+  "type": "modbus-flex-getter",
+  "z": "pestana-pasarelas",
+  "name": "",
+  "showStatusActivities": true,
+  "showErrors": true,
+  "showWarnings": true,
+  "logIOActivities": false,
+  "server": "rtu-sdm120",
+  "useIOFile": false,
+  "ioFile": "",
+  "useIOForPayload": false,
+  "emptyMsgOnFail": false,
+  "keepMsgProperties": true,
+  "delayOnStart": false,
+  "startDelayTime": "",
+  "x": 730,
+  "y": 80,
+  "wires": [
+   [
+    "a-float"
+   ],
+   []
+  ]
+ },
+ {
+  "id": "a-float",
+  "type": "subflow:subflujo-float32",
+  "z": "pestana-pasarelas",
+  "name": "",
+  "env": [
+   {
+    "name": "ORDEN",
+    "value": "ABCD",
+    "type": "str"
+   }
+  ],
+  "x": 200,
+  "y": 160,
+  "wires": [
+   [
+    "juntar"
+   ]
+  ]
+ },
+ {
+  "id": "juntar",
+  "type": "join",
+  "z": "pestana-pasarelas",
+  "name": "",
+  "mode": "auto",
+  "build": "object",
+  "property": "payload",
+  "propertyType": "msg",
+  "key": "topic",
+  "joiner": "\\n",
+  "joinerType": "str",
+  "useparts": true,
+  "accumulate": false,
+  "timeout": "5",
+  "count": "",
+  "reduceRight": false,
+  "reduceExp": "",
+  "reduceInit": "",
+  "reduceInitType": "",
+  "reduceFixup": "",
+  "x": 390,
+  "y": 160,
+  "wires": [
+   [
+    "fn-estado-sdm"
+   ]
+  ]
+ },
+ {
+  "id": "fn-estado-sdm",
+  "type": "function",
+  "z": "pestana-pasarelas",
+  "name": "estado-sdm120",
+  "func": "// Pasarela Modbus: el objeto que arma el join, {tension, corriente,\n// potencia, frecuencia, energia}, se publica igual que el 55d en\n// «libro/sdm120/<id>/estado». La primera vez sale también el\n// descubrimiento por dispositivo, retenido: el broker lo guarda.\nconst id = env.get(\"MEDIDOR_ID\") || \"sdm120_nodered\";\nconst base = `libro/sdm120/${id}`;\nconst estado = {};\nfor (const [clave, v] of Object.entries(msg.payload)) {\n    if (Number.isFinite(v)) estado[clave] = Math.round(v * 1000) / 1000;\n}\nconst medida = { topic: `${base}/estado`, payload: estado };\nif (context.get(\"anunciado\")) return [medida, null];\ncontext.set(\"anunciado\", true);\nconst UNIDADES = { tension: [\"V\", \"voltage\"],\n    corriente: [\"A\", \"current\"], potencia: [\"W\", \"power\"],\n    frecuencia: [\"Hz\", \"frequency\"], energia: [\"kWh\", \"energy\"] };\nconst comps = {};\nfor (const [clave, [unidad, clase]] of Object.entries(UNIDADES)) {\n    comps[clave] = { platform: \"sensor\", unique_id: `${id}_${clave}`,\n        name: clave, device_class: clase,\n        unit_of_measurement: unidad,\n        state_class: clave === \"energia\" ? \"total_increasing\"\n                                         : \"measurement\",\n        state_topic: `${base}/estado`,\n        value_template: `{{ value_json.${clave} }}` };\n}\nconst config = {\n    topic: `homeassistant/device/${id}/config`, retain: true,\n    payload: { device: { identifiers: [id], name: \"SDM120 (Node-RED)\",\n                         manufacturer: \"Eastron\" },\n               origin: { name: \"libro-esp32-nodered\" },\n               components: comps } };\nreturn [medida, config];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 580,
+  "y": 160,
+  "wires": [
+   [
+    "mqtt-sdm"
+   ],
+   [
+    "mqtt-sdm"
+   ]
+  ]
+ },
+ {
+  "id": "mqtt-sdm",
+  "type": "mqtt out",
+  "z": "pestana-pasarelas",
+  "name": "estado y descubrimiento",
+  "topic": "",
+  "qos": "1",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker-libro",
+  "x": 790,
+  "y": 160,
+  "wires": []
+ },
+ {
+  "id": "mqtt-malla",
+  "type": "mqtt in",
+  "z": "pestana-pasarelas",
+  "name": "De la malla",
+  "topic": "malla/+/+",
+  "qos": "1",
+  "datatype": "auto-detect",
+  "broker": "broker-libro",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 140,
+  "y": 260,
+  "wires": [
+   [
+    "fn-malla"
+   ]
+  ]
+ },
+ {
+  "id": "fn-malla",
+  "type": "function",
+  "z": "pestana-pasarelas",
+  "name": "malla-a-ha",
+  "func": "// Meshtastic → Home Assistant. Lee el JSON que deja la pasarela del\n// capítulo 52 en «malla/<!nodo>/<puerto>».\n// Salida 1: un texto de la malla, como notificación en Home\n//           Assistant (acción persistent_notification.create).\n// Salida 2: la batería del nodo como sensor MQTT: descubrimiento\n//           retenido la primera vez y luego el estado.\nconst [, nodo, puerto] = msg.topic.split(\"/\");\nconst d = msg.payload;\nif (puerto === \"TEXT_MESSAGE_APP\" && typeof d.texto === \"string\") {\n    return [{ payload: { title: `Meshtastic ${nodo}`,\n                         message: d.texto } }, null];\n}\nif (puerto !== \"TELEMETRY_APP\" || !Number.isFinite(d.bateria_pct)) {\n    return null;\n}\nconst uid = \"malla_\" + nodo.replace(\"!\", \"\");\nconst estado = `malla/${nodo}/bateria`;\nconst salida = [{ topic: estado, payload: String(d.bateria_pct) }];\nconst vistos = context.get(\"vistos\") || {};\nif (!vistos[uid]) {\n    vistos[uid] = true;\n    context.set(\"vistos\", vistos);\n    salida.unshift({ topic: `homeassistant/device/${uid}_bat/config`,\n        retain: true,\n        payload: { device: { identifiers: [uid] },   // mismo aparato\n            origin: { name: \"libro-esp32-nodered\" },\n            components: { bat: { platform: \"sensor\",\n                unique_id: `${uid}_bat`, name: \"Batería\",\n                device_class: \"battery\", unit_of_measurement: \"%\",\n                state_topic: estado } } } });\n}\nreturn [null, salida];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 330,
+  "y": 260,
+  "wires": [
+   [
+    "ha-aviso"
+   ],
+   [
+    "mqtt-malla-ha"
+   ]
+  ]
+ },
+ {
+  "id": "ha-aviso",
+  "type": "api-call-service",
+  "z": "pestana-pasarelas",
+  "name": "notificación",
+  "server": "ha-casa",
+  "version": 7,
+  "debugenabled": false,
+  "action": "persistent_notification.create",
+  "floorId": [],
+  "areaId": [],
+  "deviceId": [],
+  "entityId": [],
+  "labelId": [],
+  "data": "payload",
+  "dataType": "jsonata",
+  "mergeContext": "",
+  "mustacheAltTags": false,
+  "outputProperties": [],
+  "queue": "none",
+  "blockInputOverrides": true,
+  "x": 560,
+  "y": 240,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "mqtt-malla-ha",
+  "type": "mqtt out",
+  "z": "pestana-pasarelas",
+  "name": "batería a HA",
+  "topic": "",
+  "qos": "1",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker-libro",
+  "x": 560,
+  "y": 290,
+  "wires": []
+ }
+]

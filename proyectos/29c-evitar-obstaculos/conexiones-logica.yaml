@@ -1,0 +1,22 @@
+titulo: Robot que evita obstáculos, parte de lógica, con el VL53L0X, el HC-SR04 y las entradas del TB6612FNG (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TOF, nombre: Módulo VL53L0X, pines: [VIN, GND, SDA, SCL]}
+  - {id: US, nombre: HC-SR04, pines: [VCC, TRIG, ECHO, GND]}
+  - {id: TB, nombre: TB6612FNG (lógica), pines: [VCC, GND, STBY, PWMA, AIN1, AIN2, PWMB, BIN1, BIN2]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 1 kΩ, entre: [ECHO_5V, ECO]}
+  - {tipo: resistencia, id: R2, valor: 2 kΩ, entre: [ECO, GND]}
+redes:
+  5V: [ESP32.5V, US.VCC]
+  3V3: [ESP32.3V3, TOF.VIN, TB.VCC, TB.STBY, TB.PWMA, TB.PWMB]
+  AIN1: [ESP32.GPIO18, TB.AIN1]
+  AIN2: [ESP32.GPIO19, TB.AIN2]
+  SDA: [ESP32.GPIO21, TOF.SDA]
+  SCL: [ESP32.GPIO22, TOF.SCL]
+  BIN1: [ESP32.GPIO25, TB.BIN1]
+  BIN2: [ESP32.GPIO26, TB.BIN2]
+  TRIG: [ESP32.GPIO27, US.TRIG]
+  ECO: [ESP32.GPIO35]
+  ECHO_5V: [US.ECHO]
+  GND: [ESP32.GND, TOF.GND, US.GND, TB.GND]

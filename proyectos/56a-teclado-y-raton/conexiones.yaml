@@ -1,0 +1,18 @@
+titulo: Joystick, botón B1 y conector USB OTG (ESP32-S3 DevKitC-1)
+placa: {id: ESP32, nombre: ESP32-S3 DevKitC-1, variante: esp32s3}
+pines_fijos:
+  GPIO19: "USB D−, fijo en S2 y S3 (conector «USB» de la placa)"
+  GPIO20: "USB D+, fijo en S2 y S3 (conector «USB» de la placa)"
+modulos:
+  - {id: JOY, nombre: Joystick KY-023, pines: [VCC, GND, VRx, VRy, SW]}
+  - {id: B1, nombre: Pulsador B1, pines: ["1", "2"]}
+  - {id: PC, nombre: PC (cable USB), pines: [D-, D+, GND]}
+redes:
+  3V3: [ESP32.3V3, JOY.VCC]
+  JOY_X: [ESP32.GPIO1, JOY.VRx]
+  JOY_Y: [ESP32.GPIO2, JOY.VRy]
+  JOY_SW: [ESP32.GPIO4, JOY.SW]
+  BOTON: [ESP32.GPIO5, B1.1]
+  USB_DM: [ESP32.GPIO19, PC.D-]
+  USB_DP: [ESP32.GPIO20, PC.D+]
+  GND: [ESP32.GND, JOY.GND, B1.2, PC.GND]

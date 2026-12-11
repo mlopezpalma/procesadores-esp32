@@ -1,0 +1,10 @@
+titulo: Pasarela WiFi–Zigbee con coprocesador de radio
+nodos:
+  - {id: d, texto: "Dispositivos\nZigbee", col: 0}
+  - {id: h, texto: "H2 o C6\not_rcp (radio)", col: 1}
+  - {id: s, texto: "S3 48b\npila Zigbee\n(coordinador)", col: 2, destacado: true}
+  - {id: w, texto: "Router WiFi\nNTP", col: 3}
+enlaces:
+  - [d, h, "802.15.4"]
+  - [h, s, "Spinel por UART\n460 800 baudios"]
+  - [s, w, "WiFi · NTP"]

@@ -1,0 +1,23 @@
+# A quién avisa Grafana: Telegram y correo. Las claves llegan por
+# variables de entorno (.env); en el repositorio no hay ninguna.
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: avisos
+    receivers:
+      - uid: telegram-libro
+        type: telegram
+        settings:
+          bottoken: ${TELEGRAM_TOKEN}
+          chatid: ${TELEGRAM_CHAT}
+      - uid: correo-libro
+        type: email
+        settings:
+          addresses: ${CORREO_AVISOS}   # varias, separadas por ;
+# Ojo: aprovisionar la política sustituye la que hubiera entera.
+policies:
+  - orgId: 1
+    receiver: avisos
+    group_by: [alertname, placa]   # un aviso por regla y placa
+    group_wait: 30s
+    repeat_interval: 4h            # recuerda cada 4 h si sigue

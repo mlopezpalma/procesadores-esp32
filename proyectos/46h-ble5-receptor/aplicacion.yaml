@@ -1,0 +1,8 @@
+titulo: "Prueba de alcance BLE 5: el receptor cuenta las secuencias recibidas"
+nodos:
+  - {id: t, texto: "ESP32\nemisor 46g", col: 0}
+  - {id: e, texto: "ESP32\nreceptor 46h", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor", col: 2}
+enlaces:
+  - [t, e, "Coded"]
+  - [e, pc, "USB"]

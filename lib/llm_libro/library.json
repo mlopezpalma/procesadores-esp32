@@ -1,0 +1,8 @@
+{
+  "name": "llm_libro",
+  "version": "1.0.0",
+  "description": "Lector de eventos SSE, decodificador chunked, validación de órdenes y cabecera WAV del libro Procesadores digitales con ESP32 (capítulo 71)",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {"includeDir": "src", "srcDir": "src"}
+}

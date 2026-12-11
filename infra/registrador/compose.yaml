@@ -1,0 +1,24 @@
+# Capítulo 77 — Servidor del registrador con IA. Reutiliza la base
+# (Mosquitto, capítulo 60) y las series temporales (InfluxDB, Telegraf
+# y Grafana, capítulo 61) y añade un Telegraf que lee los eventos de
+# la pasarela 77b. Usa el mismo .env que infra/series:
+#   cp ../series/.env .env
+#   docker compose up -d
+# El panel (grafana/registrador.json) se importa desde Grafana:
+# Paneles → Nuevo → Importar.
+name: libro
+include:
+  - ../series/compose.yaml        # mosquitto, influxdb, telegraf, grafana
+
+services:
+  telegraf-registrador:
+    image: telegraf:1.40.4
+    restart: unless-stopped
+    depends_on:
+      influxdb: {condition: service_healthy}
+      mosquitto: {condition: service_healthy}
+    environment:
+      INFLUX_TOKEN: ${INFLUX_TOKEN_TELEGRAF}   # solo escritura
+      MQTT_CLAVE: ${MQTT_CLAVE_TELEGRAF}
+    volumes:
+      - ./telegraf.conf:/etc/telegraf/telegraf.conf:ro

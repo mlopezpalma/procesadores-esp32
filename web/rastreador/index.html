@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Capítulo 78 — Mapa en vivo del rastreador GPS por LoRa. Se suscribe
+     por WebSocket a rastreador/+/# (lo publica rastreador.servidor)
+     y dibuja las rutas sobre OpenStreetMap con Leaflet. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastreador 78a</title>
+<link rel="stylesheet" href="../comun/estilo.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+  crossorigin="anonymous">
+<style>#mapa { height: 70vh; margin: 1rem 0; }</style>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+  crossorigin="anonymous"></script>
+<script src="https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js"
+  integrity="sha384-lZUG9jmSBWAyKNozVczkWRUdfxVgKyhOKY1Do0G71s6q+DxHIsq+JAHZNGb9nFoO"
+  crossorigin="anonymous"></script>
+<script type="module" src="mapa.js"></script>
+</head>
+<body>
+<h1>Rastreador 78a</h1>
+<input id="broker" value="ws://localhost:9001" size="28">
+<button id="conectar">Conectar</button>
+<input id="valla" placeholder="geovalla: lat,lon,radio" size="28">
+<span id="estado">Sin conectar.</span>
+<div id="mapa"></div>
+<h2>Alarmas</h2>
+<ul id="alarmas"></ul>
+</body>
+</html>

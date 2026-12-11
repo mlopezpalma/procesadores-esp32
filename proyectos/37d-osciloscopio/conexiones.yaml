@@ -1,0 +1,9 @@
+titulo: Señal de prueba del osciloscopio en el CYD (ESP32-2432S028R)
+placa: {id: ESP32, nombre: CYD (ESP32-2432S028R), variante: esp32}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 10 kΩ, entre: [PWM, ENTRADA]}
+  - {tipo: condensador, id: C1, valor: 100 nF, entre: [ENTRADA, GND]}
+redes:
+  PWM: [ESP32.GPIO27]
+  ENTRADA: [ESP32.GPIO35]
+  GND: [ESP32.GND]

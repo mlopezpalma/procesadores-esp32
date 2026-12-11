@@ -1,0 +1,12 @@
+titulo: Medidor de ruido ambiental que separa la voz
+nodos:
+  - {id: m, texto: "INMP441\nmicrófono", col: 0}
+  - {id: e, texto: "VadSuelo\n+ tono 80–400 Hz\nLeq", col: 1, destacado: true}
+  - {id: b, texto: "Mosquitto\nbroker", col: 2}
+  - {id: g, texto: "Grafana\no Home Assistant", col: 3, fila: 0}
+  - {id: p, texto: "Python\nmosquitto_sub", col: 3, fila: 1}
+enlaces:
+  - [m, e, I2S · 16 kHz]
+  - [e, b, "MQTT · 10 s"]
+  - [b, g, MQTT]
+  - [b, p, MQTT]

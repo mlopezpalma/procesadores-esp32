@@ -1,0 +1,10 @@
+titulo: "Cliente HTTPS (Open-Meteo, raíz ISRG Root X1) y POST al servidor REST del PC"
+nodos:
+  - {id: e, texto: "ESP32\ncliente", col: 0, destacado: true}
+  - {id: r, texto: "Router", col: 1}
+  - {id: om, texto: "Open-Meteo", col: 2, fila: 0}
+  - {id: pc, texto: "PC\nREST", col: 2, fila: 1}
+enlaces:
+  - [e, r, WiFi]
+  - [r, om, HTTPS]
+  - [r, pc, HTTP]

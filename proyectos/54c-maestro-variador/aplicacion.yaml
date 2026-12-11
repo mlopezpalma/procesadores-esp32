@@ -1,0 +1,12 @@
+titulo: Lazo de ventilación por Modbus, con la seguridad fuera del bus
+nodos:
+  - {id: th, texto: "Sensor T/HR\nesclavo 2", col: 0}
+  - {id: e, texto: "ESP32 maestro\neModbus (cola)", col: 1, destacado: true}
+  - {id: vf, texto: "Variador\nesclavo 3", col: 2}
+  - {id: mo, texto: "Motor del\nventilador", col: 3}
+  - {id: pe, texto: "Paro de emergencia\n(cableado al variador)", col: 3}
+enlaces:
+  - [th, e, "↔ RS-485: lee 04"]
+  - [e, vf, "↔ RS-485: escribe 06"]
+  - [vf, mo, trifásica]
+  - [pe, vf, cable]

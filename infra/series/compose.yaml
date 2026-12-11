@@ -1,0 +1,67 @@
+# Capítulo 61 — Series temporales: Mosquitto (de la base), InfluxDB,
+# Telegraf y Grafana. Copia .env.ejemplo como .env, rellénalo y:
+#   ./preparar_influx.sh       (solo la primera vez: usuario, bucket
+#                               y tokens; copia los tokens al .env)
+#   docker compose up -d
+# Linux, Windows (Docker Desktop), macOS y Raspberry Pi OS 64 bits:
+# las cuatro imágenes publican amd64 y arm64.
+name: libro
+include:
+  - ../base/compose.yaml          # el servicio mosquitto
+
+services:
+  influxdb:
+    image: influxdb:2.10.1
+    restart: unless-stopped
+    ports:
+      - "8086:8086"                  # API HTTP e interfaz web
+    volumes:
+      - influx-datos:/var/lib/influxdb2
+      - influx-config:/etc/influxdb2
+      - ../copias/guardadas:/copias  # destino de influx backup
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s              # arranque: los fallos no cuentan
+
+  telegraf:
+    image: telegraf:1.40.4
+    restart: unless-stopped
+    depends_on:
+      influxdb: {condition: service_healthy}
+      mosquitto: {condition: service_healthy}
+    environment:
+      INFLUX_TOKEN: ${INFLUX_TOKEN_TELEGRAF}   # solo escritura
+      MQTT_CLAVE: ${MQTT_CLAVE_TELEGRAF}
+    volumes:
+      - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    restart: unless-stopped
+    depends_on:
+      influxdb: {condition: service_healthy}
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_CLAVE}
+      INFLUX_TOKEN_GRAFANA: ${INFLUX_TOKEN_GRAFANA}   # solo lectura
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN}
+      TELEGRAM_CHAT: ${TELEGRAM_CHAT}
+      CORREO_AVISOS: ${CORREO_AVISOS}
+      GF_SMTP_ENABLED: ${SMTP_ACTIVO}
+      GF_SMTP_HOST: ${SMTP_SERVIDOR}
+      GF_SMTP_USER: ${SMTP_USUARIO}
+      GF_SMTP_PASSWORD: ${SMTP_CLAVE}
+      GF_SMTP_FROM_ADDRESS: ${SMTP_REMITENTE}
+    volumes:
+      - grafana-datos:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/paneles:/etc/grafana/paneles:ro
+
+volumes:
+  influx-datos:
+  influx-config:
+  grafana-datos:

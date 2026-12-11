@@ -1,0 +1,7 @@
+titulo: Un cable entre los pines A y B (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: OSC, nombre: Osciloscopio, pines: [SONDA, GND]}
+redes:
+  PUENTE: [ESP32.GPIO25, ESP32.GPIO26, OSC.SONDA]
+  GND: [ESP32.GND, OSC.GND]

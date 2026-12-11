@@ -1,0 +1,12 @@
+titulo: Intercomunicador por WiFi con cancelación de eco
+nodos:
+  - {id: m1, texto: "Micrófono\ny altavoz A", col: 0}
+  - {id: a, texto: "ESP32 A\nNLMS 256\nGeigel", col: 1, destacado: true}
+  - {id: r, texto: "Router\nWiFi", col: 2}
+  - {id: b, texto: "ESP32 B\nNLMS 256\nGeigel", col: 3, destacado: true}
+  - {id: m2, texto: "Micrófono\ny altavoz B", col: 4}
+enlaces:
+  - [m1, a, I2S · 16 kHz]
+  - [a, r, "UDP · 32 KB/s"]
+  - [r, b, "UDP · 32 KB/s"]
+  - [b, m2, I2S · 16 kHz]

@@ -1,0 +1,12 @@
+titulo: Medidor en dos núcleos
+nodos:
+  - {id: n0, texto: "Núcleo 0\ndatos", col: 0, destacado: true}
+  - {id: q, texto: "Cola\n1 hueco", col: 1}
+  - {id: n1, texto: "Núcleo 1\ndibujo", col: 2, destacado: true}
+  - {id: t, texto: "TFT", col: 3}
+  - {id: fs, texto: "LittleFS\nVLW", col: 2, fila: 1}
+enlaces:
+  - [n0, q, escribe]
+  - [q, n1, lee]
+  - [fs, n1, glifos]
+  - [n1, t, SPI]

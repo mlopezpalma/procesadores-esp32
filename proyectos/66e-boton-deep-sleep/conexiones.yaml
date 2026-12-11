@@ -1,0 +1,11 @@
+titulo: Botón de disparo en el GPIO13 con pull-up y condensador (ESP32-CAM AI-Thinker)
+placa: {id: CAM, nombre: ESP32-CAM, variante: esp32}
+modulos:
+  - {id: P1, nombre: Pulsador, pines: ["1", "2"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "10 kΩ", entre: [3V3, BOTON]}
+  - {tipo: condensador, id: C1, valor: "100 nF", entre: [BOTON, GND]}
+redes:
+  BOTON: [CAM.GPIO13, P1.1]
+  3V3: [CAM.3V3]
+  GND: [CAM.GND, P1.2]

@@ -1,0 +1,8 @@
+titulo: "OTA empujada con ArduinoOTA y OTA por HTTP, con dos ranuras y vuelta atrás"
+nodos:
+  - {id: pio, texto: "PC\nPlatformIO", col: 0, fila: 0}
+  - {id: srv, texto: "PC\nservidor", col: 0, fila: 1}
+  - {id: e, texto: "ESP32\napp0 y app1", col: 1, destacado: true}
+enlaces:
+  - [pio, e, espota]
+  - [srv, e, HTTP]

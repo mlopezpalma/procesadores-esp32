@@ -1,0 +1,10 @@
+titulo: Distancia por ultrasonidos corregida con la temperatura
+nodos:
+  - {id: o, texto: "Objeto\n(eco)", col: 0}
+  - {id: hc, texto: "HC-SR04\n40 kHz", col: 1}
+  - {id: e, texto: "ESP32\ntiempo de vuelo\nc(T) y mediana", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [hc, o, sonido]
+  - [hc, e, pulsos]
+  - [e, pc, "USB ↔"]

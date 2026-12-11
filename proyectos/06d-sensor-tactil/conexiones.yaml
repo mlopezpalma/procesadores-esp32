@@ -1,0 +1,6 @@
+titulo: Electrodo táctil (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: EL, nombre: Electrodo, pines: [PLACA]}
+redes:
+  TACTIL: [ESP32.GPIO4, EL.PLACA]

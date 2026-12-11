@@ -1,0 +1,10 @@
+titulo: Osciloscopio con los dos núcleos
+nodos:
+  - {id: s, texto: "PWM 1 kHz\ny RC", col: 0}
+  - {id: a, texto: "Núcleo 0\nADC y disparo", col: 1, destacado: true}
+  - {id: l, texto: "Núcleo 1\nLVGL", col: 2, destacado: true}
+  - {id: p, texto: "Pantalla\ny táctil", col: 3}
+enlaces:
+  - [s, a, 20 kHz]
+  - [a, l, cola]
+  - [l, p, SPI]

@@ -1,0 +1,12 @@
+titulo: "Periférico 45b: servicio GATT e0e50001 con temperatura, LED y relé"
+nodos:
+  - {id: s, texto: "Sensor interno\nLED y relé", col: 0}
+  - {id: e, texto: "ESP32\nservidor GATT", col: 1, destacado: true}
+  - {id: m, texto: "Móvil\nnRF Connect", col: 2}
+  - {id: pc, texto: "PC\nbleak", col: 2}
+  - {id: w, texto: "Navegador\nWeb Bluetooth", col: 2}
+enlaces:
+  - [s, e, "GPIO"]
+  - [e, m, "GATT"]
+  - [e, pc, "GATT"]
+  - [e, w, "GATT"]

@@ -1,0 +1,18 @@
+titulo: Nodo rastreador, el SX1262 en el bus SPI (ESP32-S3-DevKitC)
+placa: {id: S3, nombre: ESP32-S3-DevKitC-1, variante: esp32s3}
+modulos:
+  - {id: LORA, nombre: Módulo SX1262, pines: [3.3V, GND, SCK, MISO, MOSI, NSS, RESET, DIO1, BUSY, ANT]}
+  - {id: ANT, nombre: Antena 868 MHz, pines: [SMA]}
+componentes:
+  - {tipo: condensador, id: C2, valor: "10 µF", entre: [3V3, GND]}
+redes:
+  3V3: [S3.3V3, LORA.3.3V]
+  SCK: [S3.GPIO12, LORA.SCK]
+  MISO: [S3.GPIO13, LORA.MISO]
+  MOSI: [S3.GPIO11, LORA.MOSI]
+  CS: [S3.GPIO10, LORA.NSS]
+  RST: [S3.GPIO4, LORA.RESET]
+  DIO1: [S3.GPIO5, LORA.DIO1]
+  BUSY: [S3.GPIO6, LORA.BUSY]
+  GND: [S3.GND, LORA.GND]
+  RF: [LORA.ANT, ANT.SMA]

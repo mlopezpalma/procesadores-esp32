@@ -1,0 +1,13 @@
+titulo: Ciclos por muestra de los filtros propios y de ESP-DSP
+nodos:
+  - {id: s, texto: "Señal de prueba\nen la RAM", col: 0}
+  - {id: p, texto: "dsp_libro.h\n(propio)", col: 1, fila: 0}
+  - {id: d, texto: "ESP-DSP 1.8.2\n(del núcleo)", col: 1, fila: 1}
+  - {id: e, texto: "ESP32\ncontador de ciclos", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [s, p, bloque de 1024]
+  - [s, d, bloque de 1024]
+  - [p, e, ciclos]
+  - [d, e, ciclos]
+  - [e, pc, USB]

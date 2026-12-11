@@ -1,0 +1,13 @@
+; Proyecto p18: estacion de tinta electronica con BME280 y deep sleep (ESP32-C3)
+[env:esp32-c3-devkitm-1]
+platform = https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip
+board = esp32-c3-devkitm-1
+framework = arduino
+monitor_speed = 115200
+build_flags =
+    -DARDUINO_USB_CDC_ON_BOOT=1
+    -DARDUINO_USB_MODE=1
+lib_deps =
+    zinggjm/GxEPD2@1.6.9
+    adafruit/Adafruit GFX Library@2.0.0
+    adafruit/Adafruit BME280 Library@2.3.0

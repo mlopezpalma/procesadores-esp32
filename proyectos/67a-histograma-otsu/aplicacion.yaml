@@ -1,0 +1,8 @@
+titulo: Histograma y umbral de Otsu calculados en la placa
+nodos:
+  - {id: s, texto: "Sensor\n(grises QVGA)", col: 0}
+  - {id: e, texto: "ESP32\nhistograma · Otsu\n· umbral", col: 1, destacado: true}
+  - {id: p, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [s, e, DVP · DMA]
+  - [e, p, "↔ USB serie\n(«h»: histograma)"]

@@ -1,0 +1,11 @@
+titulo: Dos servos de modelismo con fuente de 5 V aparte (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: S0, nombre: Servo 0 (SG90), pines: [Rojo, Señal, Marrón]}
+  - {id: S1, nombre: Servo 1 (SG90), pines: [Rojo, Señal, Marrón]}
+  - {id: FTE, nombre: Fuente de 5 V y 2 A, pines: [+, "-"]}
+redes:
+  SERVO0: [ESP32.GPIO25, S0.Señal]
+  SERVO1: [ESP32.GPIO26, S1.Señal]
+  +5V: [FTE.+, S0.Rojo, S1.Rojo]
+  GND: [ESP32.GND, S0.Marrón, S1.Marrón, FTE.-]

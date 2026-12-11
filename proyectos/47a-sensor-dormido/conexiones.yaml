@@ -1,0 +1,9 @@
+titulo: Sensor 47a con AHT20 por I2C (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: AHT20, nombre: Módulo AHT20, pines: [VIN, GND, SCL, SDA]}
+redes:
+  SDA: [C6.GPIO10, AHT20.SDA]
+  SCL: [C6.GPIO11, AHT20.SCL]
+  3V3: [C6.3V3, AHT20.VIN]
+  GND: [C6.GND, AHT20.GND]

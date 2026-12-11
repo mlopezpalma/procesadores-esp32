@@ -1,0 +1,23 @@
+# ACL de Mosquitto para el libro (capítulo 43).
+# Primero las reglas de usuario; después, los «pattern», que valen
+# para todos: %u es el usuario y %c el identificador de cliente.
+
+# El panel y Home Assistant leen todo y mandan órdenes.
+user panel
+topic read libro/#
+topic write libro/+/+/set
+topic read homeassistant/#
+topic write homeassistant/status
+
+user homeassistant
+topic readwrite homeassistant/#
+topic read libro/#
+topic write libro/+/+/set
+
+# Cada placa solo escribe en su propia rama y solo lee sus órdenes.
+# El usuario de la placa es su identificador: sensor1, rele1…
+pattern write libro/%u/#
+pattern read libro/%u/+/set
+pattern read libro/%u/ota/#
+pattern write homeassistant/device/%u/config
+pattern read homeassistant/status

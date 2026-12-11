@@ -1,0 +1,10 @@
+titulo: ADXL345 por I2C con la interrupción INT1 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: ADXL, nombre: ADXL345 (0x53), pines: [VCC, CS, SCL, SDA, INT1, INT2, SDO, GND]}
+redes:
+  INT1: [ESP32.GPIO4, ADXL.INT1]
+  SDA: [ESP32.GPIO21, ADXL.SDA]
+  SCL: [ESP32.GPIO22, ADXL.SCL]
+  3V3: [ESP32.3V3, ADXL.VCC, ADXL.CS]
+  GND: [ESP32.GND, ADXL.SDO, ADXL.GND]

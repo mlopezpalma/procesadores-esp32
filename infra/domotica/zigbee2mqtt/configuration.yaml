@@ -1,0 +1,25 @@
+# Capítulo 74 — Configuración de Zigbee2MQTT 2.x (la del capítulo 48
+# con lo de esta instalación). Compruébala en la documentación de tu
+# versión. Las claves de red se generan en el primer arranque y Z2M
+# las escribe aquí: no subas este archivo con ellas a un repositorio.
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mosquitto:1883     # el servicio del compose
+  user: zigbee2mqtt                 # ./crear_usuario.sh zigbee2mqtt
+  password: '!secret password'    # en secret.yaml, junto a este
+serial:
+  port: /dev/ttyACM0                # el del compose
+  adapter: zstack                   # o ember (Silicon Labs)
+advanced:
+  channel: 25                       # libre de los WiFi 1, 6 y 11
+  network_key: GENERATE
+  pan_id: GENERATE
+  ext_pan_id: GENERATE
+  last_seen: ISO_8601               # hora del último mensaje
+homeassistant:
+  enabled: true                     # descubrimiento MQTT
+frontend:
+  enabled: true
+  port: 8080
+availability:
+  enabled: true                     # avisa si un aparato no contesta

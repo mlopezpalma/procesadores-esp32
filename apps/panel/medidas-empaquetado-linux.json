@@ -1,0 +1,10 @@
+{
+  "sistema": "Linux x86_64",
+  "python": "3.10.12",
+  "segundos_empaquetado": 29.4,
+  "tamano_mb": 237.4,
+  "segundos_arranque_humo": 7.0,
+  "humo_ok": true,
+  "un_archivo": false,
+  "tk": false
+}

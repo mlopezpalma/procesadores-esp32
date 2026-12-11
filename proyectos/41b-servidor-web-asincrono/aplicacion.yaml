@@ -1,0 +1,10 @@
+titulo: "Servidor web asíncrono con páginas en LittleFS, API REST y WebSocket"
+nodos:
+  - {id: n, texto: "Navegador", col: 0, fila: 0}
+  - {id: py, texto: "PC\nPython", col: 0, fila: 1}
+  - {id: e, texto: "ESP32\nservidor", col: 1, destacado: true}
+  - {id: led, texto: "LED\nGPIO2", col: 2}
+enlaces:
+  - [n, e, HTTP/WS]
+  - [py, e, REST]
+  - [e, led, GPIO]

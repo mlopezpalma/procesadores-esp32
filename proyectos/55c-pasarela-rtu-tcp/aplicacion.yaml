@@ -1,0 +1,10 @@
+titulo: La pasarela hace visibles en la red los esclavos del bus RS-485
+nodos:
+  - {id: c, texto: "Clientes Modbus TCP\nSCADA, HA, Python", col: 0}
+  - {id: e, texto: "WT32-ETH01\npasarela 55c", col: 1, destacado: true}
+  - {id: s1, texto: "SDM120\nesclavo 1", col: 2}
+  - {id: s2, texto: "ESP32 54b\nesclavo 10", col: 2}
+enlaces:
+  - [c, e, "↔ Ethernet, TCP 502"]
+  - [e, s1, "↔ RS-485"]
+  - [e, s2, "↔ RS-485"]

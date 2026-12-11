@@ -1,0 +1,8 @@
+titulo: "Mando BLE con ESP32-BLE-Gamepad: HID sobre GATT (servicio 0x1812)"
+nodos:
+  - {id: j, texto: "Joystick", col: 0}
+  - {id: e, texto: "ESP32\nmando", col: 1, destacado: true}
+  - {id: h, texto: "Anfitrión\nPC o móvil", col: 2}
+enlaces:
+  - [j, e, "ADC1"]
+  - [e, h, "HOGP"]

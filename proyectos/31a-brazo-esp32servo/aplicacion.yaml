@@ -1,0 +1,8 @@
+titulo: Brazo mandado desde el PC con tres servos en el LEDC
+nodos:
+  - {id: pc, texto: "PC\nPython", col: 0}
+  - {id: e, texto: "ESP32\ninversa y\ntrayectorias", col: 1, destacado: true}
+  - {id: s, texto: "Tres\nservos", col: 2}
+enlaces:
+  - [pc, e, ↔ USB]
+  - [e, s, PWM]

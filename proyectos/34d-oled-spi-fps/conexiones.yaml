@@ -1,0 +1,12 @@
+titulo: OLED por SPI de 4 hilos (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: OLED, nombre: OLED 128x64 SPI, pines: [VCC, GND, D0, D1, RES, DC, CS]}
+redes:
+  SCK: [ESP32.GPIO18, OLED.D0]
+  MOSI: [ESP32.GPIO23, OLED.D1]
+  CS: [ESP32.GPIO4, OLED.CS]
+  DC: [ESP32.GPIO27, OLED.DC]
+  RES: [ESP32.GPIO33, OLED.RES]
+  3V3: [ESP32.3V3, OLED.VCC]
+  GND: [ESP32.GND, OLED.GND]

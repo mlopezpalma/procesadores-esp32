@@ -1,0 +1,10 @@
+titulo: El medidor de energía en Home Assistant
+nodos:
+  - {id: m, texto: "SDM120", col: 0}
+  - {id: e, texto: "ESP32\nESPHome", col: 1, destacado: true}
+  - {id: h, texto: "Home\nAssistant", col: 2}
+  - {id: p, texto: "Panel de\nenergía", col: 3}
+enlaces:
+  - [m, e, "RS-485\n2400 Bd"]
+  - [e, h, "API 6053"]
+  - [h, p, "kWh"]

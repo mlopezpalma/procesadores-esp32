@@ -1,0 +1,13 @@
+titulo: TFT por SPI (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TFT, nombre: TFT 240x320 SPI, pines: [VCC, GND, SCK, MOSI, CS, DC, RST, BL]}
+redes:
+  SCK: [ESP32.GPIO18, TFT.SCK]
+  MOSI: [ESP32.GPIO23, TFT.MOSI]
+  CS_TFT: [ESP32.GPIO4, TFT.CS]
+  DC: [ESP32.GPIO27, TFT.DC]
+  RST: [ESP32.GPIO33, TFT.RST]
+  BL: [ESP32.GPIO32, TFT.BL]
+  3V3: [ESP32.3V3, TFT.VCC]
+  GND: [ESP32.GND, TFT.GND]

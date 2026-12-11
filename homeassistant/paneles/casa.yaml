@@ -1,0 +1,74 @@
+# Capítulo 62 — Panel (dashboard) en YAML: estado actual, gráficas
+# con el historial y estadísticas largas. Lo carga configuration.yaml
+# en lovelace → dashboards → panel-libro.
+title: Casa del libro
+views:
+  - title: Salón
+    path: salon
+    icon: mdi:sofa
+    cards:
+      - type: tile
+        entity: sensor.confort_salon
+        name: Confort
+      - type: gauge
+        entity: sensor.estacion_salon_temperatura
+        name: Temperatura
+        min: 10
+        max: 35
+        severity:
+          green: 19
+          yellow: 26
+          red: 30
+      - type: entities
+        title: Salón
+        entities:
+          - switch.reles_salon_luz
+          - switch.reles_salon_enchufe
+          - cover.reles_salon_persiana
+          - binary_sensor.presencia_salon_presencia
+          - script.buenas_noches
+          - scene.cine
+      - type: history-graph
+        title: Últimas 24 horas
+        hours_to_show: 24
+        entities:
+          - entity: sensor.estacion_salon_temperatura
+          - entity: sensor.estacion_salon_punto_de_rocio
+          - entity: sensor.estacion_salon_humedad
+      - type: history-graph
+        title: Presencia y luz
+        hours_to_show: 12
+        entities:
+          - binary_sensor.presencia_salon_presencia
+          - switch.reles_salon_luz
+  - title: Energía
+    path: energia
+    icon: mdi:flash
+    cards:
+      - type: gauge
+        entity: sensor.medidor_casa_potencia
+        name: Potencia
+        min: 0
+        max: 5750                 # 25 A a 230 V
+        severity:
+          green: 0
+          yellow: 3000
+          red: 4600
+      - type: statistics-graph
+        title: Energía por día
+        entities:
+          - sensor.medidor_casa_energia
+        stat_types:
+          - change
+        chart_type: bar
+        period: day
+        days_to_show: 30
+      - type: statistics-graph
+        title: Potencia media por hora
+        entities:
+          - sensor.medidor_casa_potencia
+        stat_types:
+          - mean
+          - max
+        period: hour
+        days_to_show: 7

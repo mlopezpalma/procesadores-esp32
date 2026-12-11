@@ -1,0 +1,8 @@
+titulo: "Termómetros Xiaomi con firmware pvvx escuchados sin conexión (datos del servicio 0x181A)"
+nodos:
+  - {id: x, texto: "LYWSD03MMC\npvvx", col: 0}
+  - {id: e, texto: "ESP32\nescáner", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor", col: 2}
+enlaces:
+  - [x, e, "0x181A"]
+  - [e, pc, "USB"]

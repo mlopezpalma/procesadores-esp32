@@ -1,0 +1,11 @@
+titulo: Primera prueba del puente discreto, sin potencia (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: AL, nombre: Analizador lógico, pines: [CH0, CH1, CH2, CH3, CH4, GND]}
+redes:
+  HIN_A: [ESP32.GPIO18, AL.CH0]
+  LIN_A: [ESP32.GPIO19, AL.CH1]
+  HIN_B: [ESP32.GPIO21, AL.CH2]
+  LIN_B: [ESP32.GPIO22, AL.CH3]
+  EN: [ESP32.GPIO23, AL.CH4]
+  GND: [ESP32.GND, AL.GND]

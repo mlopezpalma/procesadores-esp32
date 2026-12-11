@@ -1,0 +1,8 @@
+titulo: Sonómetro, DTMF, afinador y detector de voz
+nodos:
+  - {id: mic, texto: "INMP441\n48 kHz", col: 0}
+  - {id: e, texto: "ESP32\nponderación A,\nGoertzel,\nautocorrelación", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [mic, e, I2S]
+  - [e, pc, "USB\nmodo s, d, a, v"]

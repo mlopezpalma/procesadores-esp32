@@ -1,0 +1,8 @@
+titulo: El ESP32 como servidor Modbus TCP, por cable o por WiFi
+nodos:
+  - {id: c, texto: "Clientes: pymodbus,\nNode-RED, HA", col: 0}
+  - {id: e, texto: "ESP32 servidor\neModbus, mapa.h", col: 1, destacado: true}
+  - {id: io, texto: "imagen de proceso:\nbobinas y registros", col: 2}
+enlaces:
+  - [c, e, "↔ TCP 502 (ETH o WiFi)"]
+  - [e, io, memoria]

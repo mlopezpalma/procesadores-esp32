@@ -1,0 +1,13 @@
+titulo: Estación 73a, panel de tinta electrónica (ESP32-C3 DevKitM-1)
+placa: {id: C3, nombre: ESP32-C3 DevKitM-1, variante: esp32c3}
+modulos:
+  - {id: EPD, nombre: "E-paper GDEY029T94", pines: [VCC, DIN, CLK, CS, DC, RST, BUSY, GND]}
+redes:
+  3V3: [C3.3V3, EPD.VCC]
+  GND: [C3.GND, EPD.GND]
+  MOSI: [C3.GPIO6, EPD.DIN]
+  SCK: [C3.GPIO4, EPD.CLK]
+  CS: [C3.GPIO7, EPD.CS]
+  DC: [C3.GPIO5, EPD.DC]
+  RST: [C3.GPIO10, EPD.RST]
+  BUSY: [C3.GPIO20, EPD.BUSY]

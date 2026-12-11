@@ -1,0 +1,8 @@
+titulo: Ampliador de alcance entre el coordinador y un nodo lejano
+nodos:
+  - {id: f, texto: "Sensor 47a\nen el jardín", col: 0}
+  - {id: r, texto: "C6 o H2 48d\nrouter", col: 1, destacado: true}
+  - {id: c, texto: "Coordinador\n48a o Z2M", col: 2}
+enlaces:
+  - [f, r, "Zigbee (hijo)"]
+  - [r, c, "Zigbee (salto)"]

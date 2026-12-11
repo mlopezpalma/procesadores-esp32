@@ -1,0 +1,10 @@
+titulo: Reed de la puerta y PIR HC-SR501 del proyecto 50e (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: REED, nombre: Interruptor reed, pines: ["1", "2"]}
+  - {id: PIR, nombre: PIR HC-SR501, pines: [VCC, OUT, GND]}
+redes:
+  REED_1: [C6.GPIO18, REED.1]
+  PIR_OUT: [C6.GPIO19, PIR.OUT]
+  5V: [C6.5V, PIR.VCC]
+  GND: [C6.GND, REED.2, PIR.GND]

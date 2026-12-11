@@ -1,0 +1,8 @@
+titulo: "Red en el núcleo 0 y lazo de control a 1 kHz en el núcleo 1"
+nodos:
+  - {id: c1, texto: "Núcleo 1\ncontrol", col: 0}
+  - {id: c0, texto: "Núcleo 0\nWiFi, lwIP", col: 1, destacado: true}
+  - {id: r, texto: "Router", col: 2}
+enlaces:
+  - [c1, c0, memoria]
+  - [c0, r, UDP]

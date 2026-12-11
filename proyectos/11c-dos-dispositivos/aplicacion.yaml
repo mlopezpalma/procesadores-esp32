@@ -1,0 +1,10 @@
+titulo: Dos sensores en un bus I2C leídos desde el PC
+nodos:
+  - {id: b, texto: "BME280\n0x76", col: 0}
+  - {id: m, texto: "MPU6050\n0x68", col: 0}
+  - {id: e, texto: "ESP32\nmaestro I2C", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [b, e, I2C]
+  - [m, e, I2C]
+  - [e, pc, USB]

@@ -1,0 +1,12 @@
+titulo: El ESP32 como nodo de ROS 2 a través del agente micro-ROS
+nodos:
+  - {id: e, texto: "ESP32\nnodo\nrobot_esp32", col: 0, destacado: true}
+  - {id: ag, texto: "PC\nagente\nmicro-ROS", col: 1}
+  - {id: ros, texto: "ROS 2\n/odom /imu\n/cmd_vel", col: 2, fila: 0}
+  - {id: rv, texto: "RViz", col: 3, fila: 0}
+  - {id: tk, texto: "Teclado\n(teleop)", col: 2, fila: 1}
+enlaces:
+  - [e, ag, ↔ WiFi/UDP]
+  - [ag, ros, ↔ DDS]
+  - [ros, rv, /odom]
+  - [tk, ros, /cmd_vel]

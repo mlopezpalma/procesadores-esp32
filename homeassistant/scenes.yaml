@@ -1,0 +1,9 @@
+# Capítulo 62 — Escenas: un conjunto de estados que se aplica de
+# una vez.
+- id: libro_escena_cine
+  name: Cine
+  icon: mdi:movie-open
+  entities:
+    cover.reles_salon_persiana: closed
+    switch.reles_salon_luz: "off"
+    switch.reles_salon_enchufe: "on"

@@ -1,0 +1,12 @@
+titulo: Evitar obstáculos con un láser y un ultrasonido
+nodos:
+  - {id: tof, texto: "VL53L0X\nláser", col: 0, fila: 0}
+  - {id: us, texto: "HC-SR04\nultrasonido", col: 1, fila: 1}
+  - {id: e, texto: "ESP32\nestados", col: 1, fila: 0, destacado: true}
+  - {id: tb, texto: "TB6612FNG", col: 2}
+  - {id: m, texto: "Dos\nmotores", col: 3}
+enlaces:
+  - [tof, e, I2C]
+  - [us, e, eco]
+  - [e, tb, LEDC]
+  - [tb, m, M+ y M-]

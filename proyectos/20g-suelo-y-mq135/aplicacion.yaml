@@ -1,0 +1,10 @@
+titulo: Dos sensores analógicos en el ADC1, con calibración guardada en NVS
+nodos:
+  - {id: s, texto: "Sensor\nde suelo", col: 0}
+  - {id: m, texto: "MQ-135\n(divisor)", col: 0}
+  - {id: e, texto: "ESP32\nADC1 + NVS", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [s, e, analógica]
+  - [m, e, analógica]
+  - [e, pc, ↔ USB]

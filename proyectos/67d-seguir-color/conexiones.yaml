@@ -1,0 +1,11 @@
+titulo: Servo de giro en el GPIO14 con su propia fuente de 5 V (ESP32-CAM AI-Thinker)
+placa: {id: CAM, nombre: ESP32-CAM, variante: esp32}
+modulos:
+  - {id: SV, nombre: Servo SG90, pines: [SEÑAL, V+, GND]}
+  - {id: F5, nombre: Fuente 5 V 2 A, pines: ["+", "-"]}
+componentes:
+  - {tipo: condensador, id: C1, valor: "470 µF", entre: [5V, GND]}
+redes:
+  SERVO: [CAM.GPIO14, SV.SEÑAL]
+  5V: [F5.+, SV.V+, CAM.5V]
+  GND: [F5.-, SV.GND, CAM.GND]

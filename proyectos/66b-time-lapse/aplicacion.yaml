@@ -1,0 +1,10 @@
+titulo: Time-lapse con deep sleep y vídeo montado en el PC
+nodos:
+  - {id: s, texto: "Sensor\n(apagado al dormir)", col: 0}
+  - {id: e, texto: "ESP32\nfoto y deep sleep", col: 1, destacado: true}
+  - {id: sd, texto: "microSD\n/lapso", col: 2}
+  - {id: pc, texto: "PC\ntimelapse.py", col: 3}
+enlaces:
+  - [s, e, "DVP\n(JPEG VGA)"]
+  - [e, sd, "SDMMC\n1 foto/min"]
+  - [sd, pc, "lector de\ntarjetas"]

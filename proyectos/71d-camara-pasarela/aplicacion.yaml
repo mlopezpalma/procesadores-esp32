@@ -1,0 +1,10 @@
+titulo: "La foto va a la pasarela y el modelo dice qué ve"
+nodos:
+  - {id: cam, texto: "Cámara\nOV2640", col: 0}
+  - {id: e, texto: "ESP32-CAM o\nXIAO S3 Sense\n70d", destacado: true, col: 1}
+  - {id: p, texto: "Pasarela Python\nJPEG → base64", col: 2}
+  - {id: api, texto: "API de Claude\nbloque image", col: 3}
+enlaces:
+  - [cam, e, "DVP · JPEG VGA"]
+  - [e, p, "WiFi/HTTP · image/jpeg"]
+  - [p, api, "HTTPS · JSON"]

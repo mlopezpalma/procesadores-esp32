@@ -1,0 +1,8 @@
+titulo: Tres filtros sobre el mismo acelerómetro
+nodos:
+  - {id: m, texto: "MPU6050\neje Z a 1 kHz", col: 0}
+  - {id: e, texto: "ESP32\nmedia, FIR, IIR", col: 1, destacado: true}
+  - {id: pc, texto: "PC\ntrazador serie", col: 2}
+enlaces:
+  - [m, e, I2C a 400 kHz]
+  - [e, pc, "USB · 100 líneas/s"]

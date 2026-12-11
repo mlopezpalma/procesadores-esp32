@@ -1,0 +1,10 @@
+titulo: Respuesta en frecuencia medida con el DAC y el ADC de la placa
+nodos:
+  - {id: dac, texto: "DAC\nseno a 8 kHz", col: 0}
+  - {id: rc, texto: "RC\n159 Hz", col: 1}
+  - {id: e, texto: "ESP32\nADC a 1 kHz,\nFIR, IIR, lock-in", col: 2, destacado: true}
+  - {id: pc, texto: "PC\ntabla CSV", col: 3}
+enlaces:
+  - [dac, rc, analógico]
+  - [rc, e, analógico]
+  - [e, pc, USB]

@@ -1,0 +1,19 @@
+titulo: Brazo de tres servos en un PCA9685 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: PCA, nombre: Módulo PCA9685, pines: [VCC, GND, SDA, SCL, V+, PWM0, PWM1, PWM2, OE]}
+  - {id: F, nombre: Fuente de 5–6 V, pines: ["+", "-"]}
+  - {id: S1, nombre: Servo base, pines: [SEÑAL, "+", "-"]}
+  - {id: S2, nombre: Servo hombro, pines: [SEÑAL, "+", "-"]}
+  - {id: S3, nombre: Servo codo, pines: [SEÑAL, "+", "-"]}
+componentes:
+  - {tipo: condensador, id: C1, valor: 470 µF, entre: [6V, GND]}
+redes:
+  SDA: [ESP32.GPIO21, PCA.SDA]
+  SCL: [ESP32.GPIO22, PCA.SCL]
+  3V3: [ESP32.3V3, PCA.VCC]
+  CANAL0: [PCA.PWM0, S1.SEÑAL]
+  CANAL1: [PCA.PWM1, S2.SEÑAL]
+  CANAL2: [PCA.PWM2, S3.SEÑAL]
+  6V: [F.+, PCA.V+, S1.+, S2.+, S3.+]
+  GND: [ESP32.GND, PCA.GND, F.-, S1.-, S2.-, S3.-]

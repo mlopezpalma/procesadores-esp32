@@ -1,0 +1,17 @@
+titulo: Lector RFID RC522 por SPI (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: RC, nombre: Módulo RC522, pines: [3.3V, RST, SDA, SCK, MISO, MOSI, GND, IRQ]}
+redes:
+  3V3: [ESP32.3V3, RC.3.3V]
+  RST: [ESP32.GPIO4, RC.RST]
+  CS: [ESP32.GPIO5 (SS), RC.SDA]
+  SCK: [ESP32.GPIO18 (SCK), RC.SCK]
+  MISO: [ESP32.GPIO19 (MISO), RC.MISO]
+  MOSI: [ESP32.GPIO23 (MOSI), RC.MOSI]
+  GND: [ESP32.GND, RC.GND]
+pines_fijos:
+  GPIO5: SS por defecto (pins_arduino.h)
+  GPIO18: SCK por defecto del ESP32 DevKit (variants/esp32/pins_arduino.h)
+  GPIO19: MISO por defecto (pins_arduino.h)
+  GPIO23: MOSI por defecto (pins_arduino.h)

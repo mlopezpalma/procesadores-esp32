@@ -1,0 +1,13 @@
+titulo: Medida de corriente en el lado alto con el INA219 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: INA, nombre: "INA219 (0,1 Ω)", pines: [VCC, SDA, SCL, VIN+, VIN-, GND]}
+componentes:
+  - {tipo: resistencia, id: RL, valor: 47 Ω, entre: [CARGA, GND]}
+redes:
+  3V3: [ESP32.3V3, INA.VCC]
+  SDA: [ESP32.GPIO21, INA.SDA]
+  SCL: [ESP32.GPIO22, INA.SCL]
+  5V: [INA.VIN+]
+  CARGA: [INA.VIN-]
+  GND: [ESP32.GND, INA.GND]

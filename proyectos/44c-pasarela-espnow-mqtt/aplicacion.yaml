@@ -1,0 +1,12 @@
+titulo: Pasarela de ESP-NOW a MQTT
+nodos:
+  - {id: s1, texto: "Nodo sensor\n44d", col: 0}
+  - {id: s2, texto: "Nodo sensor\n44d", col: 0}
+  - {id: g, texto: "Pasarela\nESP32 44c", col: 1, destacado: true}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 2}
+  - {id: h, texto: "Home Assistant\nNode-RED", col: 3}
+enlaces:
+  - [s1, g, "ESP-NOW\n12 B"]
+  - [s2, g, "ESP-NOW\n12 B"]
+  - [g, b, "WiFi/MQTT\nQoS 0"]
+  - [b, h, "MQTT"]

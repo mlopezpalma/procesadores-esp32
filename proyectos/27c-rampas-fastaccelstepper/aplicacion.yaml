@@ -1,0 +1,10 @@
+titulo: Rampas trapezoidal y en S con FastAccelStepper
+nodos:
+  - {id: pc, texto: "PC\nCSV y gráfica", col: 0}
+  - {id: e, texto: "ESP32\nFastAccelStepper", col: 1, destacado: true}
+  - {id: d, texto: "Controlador\nSTEP/DIR", col: 2}
+  - {id: m, texto: "Motor\nNEMA 17", col: 3}
+enlaces:
+  - [e, pc, "USB ↔"]
+  - [e, d, STEP/DIR]
+  - [d, m, bobinas]

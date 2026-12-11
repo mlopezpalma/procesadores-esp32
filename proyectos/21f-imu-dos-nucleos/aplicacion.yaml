@@ -1,0 +1,10 @@
+titulo: Muestreo a 1 kHz en un núcleo y fusión en el otro
+nodos:
+  - {id: m, texto: "MPU6050\n(o simulada)", col: 0}
+  - {id: a, texto: "ESP32 núcleo 1\nmuestreo", col: 1, destacado: true}
+  - {id: b, texto: "ESP32 núcleo 0\nfusión", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [m, a, I2C]
+  - [a, b, cola]
+  - [b, pc, USB]

@@ -1,0 +1,12 @@
+titulo: El ESP32 descarga una página web por Ethernet con un W5500
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nlwIP + HTTP", col: 1, destacado: true}
+  - {id: w, texto: "W5500\nMAC + PHY", col: 2}
+  - {id: r, texto: "Enrutador\nDHCP", col: 3}
+  - {id: i, texto: "example.com", col: 4}
+enlaces:
+  - [e, pc, USB]
+  - [e, w, ↔ SPI]
+  - [w, r, ↔ Ethernet]
+  - [r, i, ↔ HTTP]

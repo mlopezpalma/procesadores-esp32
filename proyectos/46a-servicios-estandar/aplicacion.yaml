@@ -1,0 +1,8 @@
+titulo: "Servicios estándar del SIG: Battery 0x180F, Heart Rate 0x180D y Environmental Sensing 0x181A"
+nodos:
+  - {id: e, texto: "ESP32\n46a", col: 0, destacado: true}
+  - {id: m, texto: "Móvil\nnRF Toolbox", col: 1}
+  - {id: r, texto: "Reloj o app\ndeportiva", col: 1}
+enlaces:
+  - [e, m, "GATT"]
+  - [e, r, "0x180D"]

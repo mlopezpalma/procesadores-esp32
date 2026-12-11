@@ -1,0 +1,12 @@
+titulo: "Lámpara por voz: el AFE de ESP-SR por dentro"
+nodos:
+  - {id: m, texto: "Dos INMP441\nentrada «MM»", col: 0}
+  - {id: f, texto: "AFE\nBSS · NS · VAD", col: 1, destacado: true}
+  - {id: w, texto: "WakeNet9\n«Hi, ESP»", col: 2, destacado: true}
+  - {id: c, texto: "MultiNet7\nórdenes (inglés)", col: 3, destacado: true}
+  - {id: l, texto: "Lámpara\nLED o MOSFET", col: 4}
+enlaces:
+  - [m, f, "I2S · 2 canales"]
+  - [f, w, "fetch(): un canal"]
+  - [w, c, palabra detectada]
+  - [c, l, PWM · GPIO4]

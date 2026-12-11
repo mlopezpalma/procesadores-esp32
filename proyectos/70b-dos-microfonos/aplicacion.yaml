@@ -1,0 +1,12 @@
+titulo: Dos micrófonos, un haz y un cancelador
+nodos:
+  - {id: m1, texto: "INMP441 1\nizquierdo", col: 0, fila: 0}
+  - {id: m2, texto: "INMP441 2\nderecho", col: 0, fila: 1}
+  - {id: h, texto: "Retardo y suma\n13 haces\nNLMS 64", col: 1, destacado: true}
+  - {id: a, texto: "MAX98357\naltavoz", col: 2, fila: 0}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2, fila: 1}
+enlaces:
+  - [m1, h, ranura L]
+  - [m2, h, ranura R]
+  - [h, a, I2S]
+  - [h, pc, USB]

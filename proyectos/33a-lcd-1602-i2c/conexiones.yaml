@@ -1,0 +1,13 @@
+titulo: LCD 1602 de 5 V por I2C con traductor de nivel (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TRAD, nombre: Traductor BSS138, pines: [LV, LV1, LV2, GND, HV, HV1, HV2]}
+  - {id: LCD, nombre: LCD 1602 I2C, pines: [VCC, GND, SDA, SCL]}
+redes:
+  SDA_3V3: [ESP32.GPIO21, TRAD.LV1]
+  SCL_3V3: [ESP32.GPIO22, TRAD.LV2]
+  SDA_5V: [TRAD.HV1, LCD.SDA]
+  SCL_5V: [TRAD.HV2, LCD.SCL]
+  3V3: [ESP32.3V3, TRAD.LV]
+  5V: [ESP32.5V, TRAD.HV, LCD.VCC]
+  GND: [ESP32.GND, TRAD.GND, LCD.GND]

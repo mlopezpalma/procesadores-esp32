@@ -1,0 +1,8 @@
+titulo: Media 3x3 y Sobel en la placa, vistos en el navegador
+nodos:
+  - {id: s, texto: "Sensor\n(grises QVGA)", col: 0}
+  - {id: e, texto: "ESP32\nmedia · Sobel\n· fmt2jpg", col: 1, destacado: true}
+  - {id: n, texto: "Navegador o\nver_stream.py", col: 2}
+enlaces:
+  - [s, e, DVP · DMA]
+  - [e, n, "WiFi · MJPEG\n/stream?vista=…"]

@@ -1,0 +1,8 @@
+titulo: "El ESP32 como router con NAPT entre 192.168.4.0/24 y la red de casa"
+nodos:
+  - {id: p, texto: "Portátil", col: 0}
+  - {id: e, texto: "ESP32\nNAPT", col: 1, destacado: true}
+  - {id: r, texto: "Router\nde casa", col: 2}
+enlaces:
+  - [p, e, WiFi AP]
+  - [e, r, WiFi STA]

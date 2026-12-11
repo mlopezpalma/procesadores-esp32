@@ -1,0 +1,17 @@
+{
+  "name": "libro-esp32-node-red",
+  "description": "Nodos que usan los flujos del capítulo 63 (versiones fijas)",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "1.38.0",
+    "node-red-contrib-home-assistant-websocket": "0.83.0",
+    "node-red-contrib-influxdb": "0.7.0",
+    "node-red-contrib-modbus": "5.62.1",
+    "node-red-contrib-telegrambot": "19.0.5",
+    "node-red-node-email": "5.2.5",
+    "node-red-node-serialport": "2.1.0",
+    "node-red-node-sqlite": "2.0.1"
+  }
+}

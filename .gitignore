@@ -1,0 +1,11 @@
+# compilación y cachés: se regeneran
+.pio/
+build/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+# credenciales: cada proyecto trae secretos.ejemplo.h; el secretos.h de verdad no se sube
+secretos.h
+.env
+*.key

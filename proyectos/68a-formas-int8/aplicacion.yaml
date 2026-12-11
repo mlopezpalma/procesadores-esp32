@@ -1,0 +1,10 @@
+titulo: Del PC a la placa, el mismo modelo int8 con dos motores
+nodos:
+  - {id: py, texto: "PC · Python\nKeras → TFLite int8", col: 0}
+  - {id: h, texto: "modelo_formas.h\n.tflite + red + pruebas", col: 1}
+  - {id: e, texto: "ESP32\nTFLite Micro\ny red_int8", destacado: true, col: 2}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [py, h, exportar.py]
+  - [h, e, compilación]
+  - [e, pc, USB · autoprueba y clases]

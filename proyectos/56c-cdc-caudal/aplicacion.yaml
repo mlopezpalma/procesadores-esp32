@@ -1,0 +1,8 @@
+titulo: "Puerto CDC de TinyUSB medido desde Python"
+nodos:
+  - {id: e, texto: "ESP32-S3\nUSBCDC", destacado: true, col: 0}
+  - {id: pc, texto: "PC\nttyACM / COMx\ncaudal_cdc.py", col: 1}
+  - {id: m, texto: "Monitor serie\n(UART0)\neventos", col: 1}
+enlaces:
+  - [e, pc, "USB bulk\n64 B/paquete"]
+  - [e, m, "UART0"]

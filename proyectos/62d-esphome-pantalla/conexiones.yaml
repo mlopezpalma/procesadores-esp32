@@ -1,0 +1,12 @@
+titulo: Pantalla OLED SSD1306 en el I2C y pulsador en el GPIO4 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+codigo: [../../esphome/pantalla-entrada.yaml]
+modulos:
+  - {id: OLED, nombre: OLED SSD1306 128 × 64, pines: [VCC, GND, SCL, SDA]}
+  - {id: PUL, nombre: Pulsador, pines: ["1", "2"]}
+redes:
+  3V3: [ESP32.3V3, OLED.VCC]
+  GND: [ESP32.GND, OLED.GND, PUL.2]
+  SDA: [ESP32.GPIO21, OLED.SDA]
+  SCL: [ESP32.GPIO22, OLED.SCL]
+  PULSADOR: [ESP32.GPIO4, PUL.1]

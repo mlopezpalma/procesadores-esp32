@@ -1,0 +1,10 @@
+titulo: Presencia con el LD2410 en Home Assistant
+nodos:
+  - {id: r, texto: "LD2410\n24 GHz", col: 0}
+  - {id: e, texto: "ESP32\nESPHome", col: 1, destacado: true}
+  - {id: h, texto: "Home\nAssistant", col: 2}
+  - {id: l, texto: "Luz del\nsalón", col: 3}
+enlaces:
+  - [r, e, "UART\n256 000"]
+  - [e, h, "API 6053"]
+  - [h, l, "automatización"]

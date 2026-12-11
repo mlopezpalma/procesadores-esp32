@@ -1,0 +1,11 @@
+titulo: LED y pulsador (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: PUL, nombre: Pulsador, pines: [P1, P2]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [LED, ANODO]}
+  - {tipo: led, id: D1, entre: [ANODO, GND]}
+redes:
+  LED: [ESP32.GPIO18]
+  BOTON: [ESP32.GPIO23, PUL.P1]
+  GND: [ESP32.GND, PUL.P2]

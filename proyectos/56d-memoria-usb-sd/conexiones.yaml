@@ -1,0 +1,17 @@
+titulo: Módulo microSD por SPI y conector USB OTG (ESP32-S3 DevKitC-1)
+placa: {id: ESP32, nombre: ESP32-S3 DevKitC-1, variante: esp32s3}
+pines_fijos:
+  GPIO19: "USB D−, fijo en S2 y S3 (conector «USB» de la placa)"
+  GPIO20: "USB D+, fijo en S2 y S3 (conector «USB» de la placa)"
+modulos:
+  - {id: SD, nombre: Módulo microSD, pines: [CS, SCK, MISO, MOSI, VCC, GND]}
+  - {id: PC, nombre: PC (cable USB), pines: [D-, D+, GND]}
+redes:
+  3V3: [ESP32.3V3, SD.VCC]
+  CS: [ESP32.GPIO10, SD.CS]
+  MOSI: [ESP32.GPIO11, SD.MOSI]
+  SCK: [ESP32.GPIO12, SD.SCK]
+  MISO: [ESP32.GPIO13, SD.MISO]
+  USB_DM: [ESP32.GPIO19, PC.D-]
+  USB_DP: [ESP32.GPIO20, PC.D+]
+  GND: [ESP32.GND, SD.GND, PC.GND]

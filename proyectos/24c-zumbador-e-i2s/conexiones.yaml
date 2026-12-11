@@ -1,0 +1,19 @@
+titulo: Zumbador pasivo y amplificador I2S MAX98357A (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: AMP, nombre: MAX98357A, pines: [VIN, LRC, BCLK, DIN, GND, OUT+, OUT-, SD, GAIN]}
+  - {id: ALT, nombre: Altavoz 8 Ω, pines: [+, "-"]}
+  - {id: ZUM, nombre: Zumbador pasivo, pines: [+, "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 1 kΩ, entre: [GPIO18_R, BASE]}
+  - {tipo: npn, id: Q1, pines: {C: ZUM-, B: BASE, E: GND}}
+redes:
+  5V: [ESP32.5V, AMP.VIN, ZUM.+]
+  GPIO18_R: [ESP32.GPIO18]
+  LRC: [ESP32.GPIO25, AMP.LRC]
+  BCLK: [ESP32.GPIO26, AMP.BCLK]
+  DIN: [ESP32.GPIO22, AMP.DIN]
+  ALT+: [AMP.OUT+, ALT.+]
+  ALT-: [AMP.OUT-, ALT.-]
+  ZUM-: [ZUM.-]
+  GND: [ESP32.GND, AMP.GND]

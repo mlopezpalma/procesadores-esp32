@@ -1,0 +1,10 @@
+titulo: Rótulo desplazable en una matriz de LED
+nodos:
+  - {id: e, texto: "ESP32", col: 0, destacado: true}
+  - {id: m, texto: "4 × MAX7219", col: 1}
+  - {id: l, texto: "32 × 8 LED", col: 2}
+  - {id: pc, texto: "PC\nmonitor serie", col: 1, fila: 1}
+enlaces:
+  - [e, m, SPI 8 MHz]
+  - [m, l, 800 Hz]
+  - [e, pc, USB]

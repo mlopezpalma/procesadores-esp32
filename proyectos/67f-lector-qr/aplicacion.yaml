@@ -1,0 +1,10 @@
+titulo: Lector de códigos QR con quirc
+nodos:
+  - {id: q, texto: "Código QR\n(papel o pantalla)", col: 0}
+  - {id: s, texto: "Sensor\n(grises QVGA)", col: 1}
+  - {id: e, texto: "ESP32\nquirc 1.2", col: 2, destacado: true}
+  - {id: p, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [q, s, luz]
+  - [s, e, DVP · DMA]
+  - [e, p, "USB serie\n(texto del QR)"]

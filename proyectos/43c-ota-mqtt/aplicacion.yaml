@@ -1,0 +1,10 @@
+titulo: Actualización OTA ordenada por MQTT
+nodos:
+  - {id: p, texto: "PC\nmosquitto_pub\nota/set", col: 0}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 1}
+  - {id: e, texto: "ESP32\nespMqttClient\nHTTPUpdate", col: 2, destacado: true}
+  - {id: s, texto: "Servidor\nde firmware\n(.bin)", col: 3}
+enlaces:
+  - [p, b, "↔ MQTT"]
+  - [b, e, "↔ WiFi/MQTT\nQoS 1"]
+  - [s, e, "HTTP(S)\nimagen"]

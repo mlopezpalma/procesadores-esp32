@@ -1,0 +1,58 @@
+# Capítulo 63 — Node-RED con los nodos del libro, sobre la base del
+# capítulo 60 (Mosquitto). Copia .env.ejemplo como .env, rellénalo y:
+#   docker compose up -d
+#   ./instalar_nodos.sh          (solo la primera vez)
+# Linux, Windows (Docker Desktop), macOS y Raspberry Pi OS 64 bits:
+# la imagen publica amd64, arm64 y arm/v7.
+name: libro
+include:
+  - ../base/compose.yaml          # el servicio mosquitto
+
+services:
+  nodered:
+    image: nodered/node-red:5.0.10
+    restart: unless-stopped
+    ports:
+      - "1880:1880"                  # editor, API HTTP y panel
+      - "4210:4210/udp"              # el 57b por UDP (ver el texto)
+    volumes:
+      - nodered-datos:/data          # flujos, nodos, SQLite
+      - ../../node-red/settings.js:/data/settings.js:ro
+      - ../../node-red/package.json:/data/package.json:ro
+    environment:
+      TZ: Europe/Madrid
+      NODE_RED_CLAVE_CREDENCIALES: ${NODE_RED_CLAVE_CREDENCIALES}
+      NODE_RED_HASH_ADMIN: ${NODE_RED_HASH_ADMIN}
+      MQTT_HOST: mosquitto           # el nombre del servicio
+      MQTT_USUARIO: nodered
+      MQTT_CLAVE: ${MQTT_CLAVE_NODERED}
+      INFLUX_URL: http://influxdb:8086
+      INFLUX_TOKEN_NODERED: ${INFLUX_TOKEN_NODERED}
+      HA_URL: ${HA_URL}
+      HA_TOKEN: ${HA_TOKEN}
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN}
+      TELEGRAM_CHAT: ${TELEGRAM_CHAT}
+      SMTP_SERVIDOR: ${SMTP_SERVIDOR}
+      SMTP_PUERTO: ${SMTP_PUERTO}
+      SMTP_USUARIO: ${SMTP_USUARIO}
+      SMTP_CLAVE: ${SMTP_CLAVE}
+      CORREO_AVISOS: ${CORREO_AVISOS}
+      PUERTO_SERIE: /dev/ttyUSB0
+      PUERTO_RS485: /dev/ttyUSB1
+    # Para el puerto serie y el RS-485, en Linux:
+    # devices: ["/dev/ttyUSB0", "/dev/ttyUSB1"]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:1880/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+volumes:
+  nodered-datos:

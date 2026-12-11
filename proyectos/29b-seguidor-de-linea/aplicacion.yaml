@@ -1,0 +1,12 @@
+titulo: Seguidor de línea con PID a 500 Hz
+nodos:
+  - {id: ir, texto: "Regleta IR\n5 sensores", col: 0, fila: 0}
+  - {id: pc, texto: "PC\nmonitor serie", col: 1, fila: 1}
+  - {id: e, texto: "ESP32\nPID 500 Hz", col: 1, fila: 0, destacado: true}
+  - {id: tb, texto: "TB6612FNG", col: 2}
+  - {id: m, texto: "Dos\nmotores", col: 3}
+enlaces:
+  - [ir, e, ADC1]
+  - [pc, e, USB]
+  - [e, tb, LEDC]
+  - [tb, m, M+ y M-]

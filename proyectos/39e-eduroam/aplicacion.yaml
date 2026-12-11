@@ -1,0 +1,8 @@
+titulo: "WPA2-Enterprise con eduroam: EAP (PEAP o TTLS) dentro de un túnel TLS hasta el RADIUS"
+nodos:
+  - {id: e, texto: "ESP32\nsuplicante", col: 0, destacado: true}
+  - {id: ap, texto: "AP\neduroam", col: 1}
+  - {id: rad, texto: "Servidor\nRADIUS", col: 2}
+enlaces:
+  - [e, ap, EAP/TLS]
+  - [ap, rad, RADIUS]

@@ -1,0 +1,15 @@
+; Proyecto p26: mando USB HID con dos ejes y 4 botones + CDC (ESP32-S3)
+[env:esp32-s3-devkitc-1]
+platform = https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip
+board = esp32-s3-devkitc-1
+framework = arduino
+monitor_speed = 115200
+build_flags =
+    -DARDUINO_USB_MODE=0
+    -DARDUINO_USB_CDC_ON_BOOT=0
+build_unflags =
+    -DARDUINO_USB_MODE=1
+lib_deps =
+    FS
+    USB
+lib_ldf_mode = off

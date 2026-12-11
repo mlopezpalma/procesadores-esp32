@@ -1,0 +1,26 @@
+# Capítulo 74 — Servidor de la domótica Zigbee: Mosquitto (capítulo
+# 60), Home Assistant (capítulo 62) y Zigbee2MQTT con un adaptador
+# USB coordinador (capítulo 48). Solo Linux, como el de Home
+# Assistant. Desde esta carpeta:
+#   docker compose up -d
+# La web de Zigbee2MQTT queda en http://<servidor>:8080.
+name: libro
+include:
+  - ../homeassistant/compose.yaml   # homeassistant y mosquitto
+
+services:
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt:2.14.4   # la de las redes Zigbee
+    restart: unless-stopped
+    depends_on:
+      mosquitto: {condition: service_healthy}
+    ports:
+      - "8080:8080"                   # interfaz web
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - ./zigbee2mqtt:/app/data       # configuration.yaml y la red
+      - /run/udev:/run/udev:ro
+    devices:
+      # El adaptador por su nombre estable: ls -l /dev/serial/by-id/
+      - /dev/serial/by-id/usb-adaptador-zigbee:/dev/ttyACM0

@@ -1,0 +1,13 @@
+titulo: Medidor de distancia por ultrasonidos HC-SR04 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: HC, nombre: HC-SR04, pines: [VCC, TRIG, ECHO, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 1 kΩ, entre: [ECHO, ECHO_D]}
+  - {tipo: resistencia, id: R2, valor: 2 kΩ, entre: [ECHO_D, GND]}
+redes:
+  5V: [ESP32.5V, HC.VCC]
+  TRIG: [ESP32.GPIO25, HC.TRIG]
+  ECHO_D: [ESP32.GPIO26]
+  ECHO: [HC.ECHO]
+  GND: [ESP32.GND, HC.GND]

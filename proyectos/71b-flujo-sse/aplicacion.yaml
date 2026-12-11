@@ -1,0 +1,9 @@
+titulo: "Banco de pruebas: la respuesta llega en flujo SSE"
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32 71b\nFragmentado\nLectorSse", destacado: true, col: 1}
+  - {id: api, texto: "API de Claude\nstream: true", col: 2}
+enlaces:
+  - [pc, e, "USB · pregunta"]
+  - [e, api, "HTTPS · POST"]
+  - [api, e, "eventos SSE (chunked)"]

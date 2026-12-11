@@ -1,0 +1,10 @@
+titulo: Relé y tira LED gobernados desde el monitor serie
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nfundido con\ngamma 2,2", col: 1, destacado: true}
+  - {id: q1, texto: "2N2222A\ny relé de 5 V", col: 2}
+  - {id: q2, texto: "AO3400A y\ntira de 12 V", col: 2}
+enlaces:
+  - [pc, e, órdenes]
+  - [e, q1, GPIO]
+  - [e, q2, PWM]

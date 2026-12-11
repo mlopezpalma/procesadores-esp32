@@ -1,0 +1,15 @@
+# ACL del Mosquitto endurecido (Seguridad). Con TLS mutuo, el
+# usuario (%u) es el CN del certificado de cada placa.
+
+# El panel y Home Assistant (en el servidor, por el 1883 local)
+user homeassistant
+topic readwrite #
+
+user panel
+topic read #
+topic write zigbee2mqtt/+/+/set
+topic write casa/+/+/set
+
+# Cada placa: escribe solo en su rama y lee sus órdenes.
+pattern write casa/%u/#
+pattern read casa/%u/+/set

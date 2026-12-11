@@ -1,0 +1,13 @@
+titulo: Encoder en cuadratura contado por el PCNT
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0, fila: 0}
+  - {id: e, texto: "ESP32\nPCNT x4 y\ndos velocidades", col: 1, fila: 0, destacado: true}
+  - {id: tb, texto: "Puente H\nTB6612FNG", col: 2, fila: 0}
+  - {id: m, texto: "Motor con\nencoder Hall", col: 3, fila: 0}
+  - {id: enc, texto: "Canales\nA y B", col: 2, fila: 1}
+enlaces:
+  - [e, pc, "USB ↔"]
+  - [e, tb, MCPWM]
+  - [tb, m, AO1/2]
+  - [m, enc, eje]
+  - [enc, e, PCNT]

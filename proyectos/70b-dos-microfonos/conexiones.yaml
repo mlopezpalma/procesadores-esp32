@@ -1,0 +1,19 @@
+titulo: Dos INMP441 en un bus I2S y MAX98357 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: M1, nombre: INMP441 1 (izquierdo), pines: [VDD, SCK, WS, SD, L/R, GND]}
+  - {id: M2, nombre: INMP441 2 (derecho), pines: [VDD, SCK, WS, SD, L/R, GND]}
+  - {id: AMP, nombre: Módulo MAX98357, pines: [VIN, DIN, BCLK, LRC, SD, GAIN, GND, OUT+, OUT-]}
+  - {id: ALT, nombre: Altavoz de 4 u 8 Ω, pines: [+, "-"]}
+redes:
+  BCLK: [ESP32.GPIO26, M1.SCK, M2.SCK]
+  WS: [ESP32.GPIO25, M1.WS, M2.WS]
+  SD: [ESP32.GPIO33, M1.SD, M2.SD]
+  AMP_BCLK: [ESP32.GPIO27, AMP.BCLK]
+  AMP_WS: [ESP32.GPIO13, AMP.LRC]
+  AMP_DIN: [ESP32.GPIO22, AMP.DIN]
+  3V3: [ESP32.3V3, M1.VDD, M2.VDD, M2.L/R]
+  5V: [ESP32.5V, AMP.VIN]
+  GND: [ESP32.GND, M1.GND, M1.L/R, M2.GND, AMP.GND]
+  ALT+: [AMP.OUT+, ALT.+]
+  ALT-: [AMP.OUT-, ALT.-]

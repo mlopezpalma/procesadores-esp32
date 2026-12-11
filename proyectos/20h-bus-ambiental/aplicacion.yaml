@@ -1,0 +1,12 @@
+titulo: Una estación ambiental con siete sensores en dos hilos
+nodos:
+  - {id: a, texto: "BME280\nBME680", col: 0}
+  - {id: b, texto: "SHT31\nAHT20", col: 0}
+  - {id: c, texto: "SCD40\nBH1750\nVEML7700", col: 0}
+  - {id: e, texto: "ESP32\nmaestro I2C", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [a, e, I2C]
+  - [b, e, I2C]
+  - [c, e, I2C]
+  - [e, pc, USB]

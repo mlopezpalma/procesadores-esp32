@@ -1,0 +1,8 @@
+titulo: Interruptor enlazado a la bombilla sin centralita
+nodos:
+  - {id: b, texto: "Botón BOOT", col: 0}
+  - {id: s, texto: "C6 o H2 47c\ncoordinador +\ninterruptor", col: 1, destacado: true}
+  - {id: l, texto: "Bombilla 47b\ndispositivo final", col: 2}
+enlaces:
+  - [b, s, "GPIO9"]
+  - [s, l, "Zigbee: Toggle por\nla tabla de enlaces"]

@@ -1,0 +1,14 @@
+titulo: La luz router en la malla
+nodos:
+  - {id: b, texto: "Botón\nBOOT", col: 0}
+  - {id: s, texto: "Sensor 74a", col: 0, fila: 1}
+  - {id: e, texto: "ESP32-C6 74b\nrouter", col: 1, destacado: true}
+  - {id: i, texto: "Interruptor\n73c", col: 1, fila: 1}
+  - {id: c, texto: "Coordinador\nZigbee2MQTT", col: 2, fila: 1}
+  - {id: t, texto: "MOSFET\ntira LED", col: 2}
+enlaces:
+  - [b, e, GPIO]
+  - [i, e, "Toggle"]
+  - [s, e, "hijo"]
+  - [e, c, "↔ ZCL"]
+  - [e, t, "PWM 20 kHz"]

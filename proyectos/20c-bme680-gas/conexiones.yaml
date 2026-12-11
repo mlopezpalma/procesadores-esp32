@@ -1,0 +1,9 @@
+titulo: BME680 en el bus I2C, con SDO a 3V3 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: BME680, nombre: BME680 (0x77), pines: [VCC, SDO, SDA, SCL, GND]}
+redes:
+  SDA: [ESP32.GPIO21, BME680.SDA]
+  SCL: [ESP32.GPIO22, BME680.SCL]
+  3V3: [ESP32.3V3, BME680.VCC, BME680.SDO]
+  GND: [ESP32.GND, BME680.GND]

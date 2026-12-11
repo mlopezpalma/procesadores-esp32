@@ -1,0 +1,12 @@
+titulo: Palabra clave y órdenes de voz en el S3
+nodos:
+  - {id: m, texto: "INMP441\nmicrófono", col: 0}
+  - {id: w, texto: "WakeNet9\n«Hi, ESP»", col: 1, fila: 0, destacado: true, grupo: "ESP32-S3"}
+  - {id: c, texto: "MultiNet7\nórdenes", col: 1, fila: 1, destacado: true, grupo: "ESP32-S3"}
+  - {id: l, texto: "LED", col: 2, fila: 1}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2, fila: 0}
+enlaces:
+  - [m, w, I2S 16 kHz · 16 bits]
+  - [w, c, palabra detectada]
+  - [c, l, GPIO4]
+  - [w, pc, USB]

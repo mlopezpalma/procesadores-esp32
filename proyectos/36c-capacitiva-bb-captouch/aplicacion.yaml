@@ -1,0 +1,8 @@
+titulo: Táctil capacitivo leído por interrupción
+nodos:
+  - {id: t, texto: "Táctil\ncapacitivo", col: 0}
+  - {id: e, texto: "ESP32\ngestos", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [t, e, I2C + INT]
+  - [e, pc, USB]

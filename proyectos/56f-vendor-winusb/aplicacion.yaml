@@ -1,0 +1,8 @@
+titulo: "Clase vendor: WinUSB sin Zadig y pyusb en los tres sistemas"
+nodos:
+  - {id: e, texto: "ESP32-S3\nUSBVendor\nMS OS 2.0", destacado: true, col: 0}
+  - {id: os, texto: "Windows: WinUSB\nLinux: regla udev\nmacOS: nada", col: 1}
+  - {id: py, texto: "Python\npyusb + libusb\nvendor.py", col: 2}
+enlaces:
+  - [e, os, "USB\ncontrol y bulk"]
+  - [os, py, "libusb"]

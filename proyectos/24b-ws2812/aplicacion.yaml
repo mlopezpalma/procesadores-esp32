@@ -1,0 +1,10 @@
+titulo: Tira WS2812 con limitador de corriente
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nlimitador\nde corriente", col: 1, destacado: true}
+  - {id: t, texto: "Tira WS2812B\n60 LED", col: 2}
+  - {id: f, texto: "Fuente\n5 V, 2 A", col: 3}
+enlaces:
+  - [pc, e, órdenes]
+  - [e, t, RMT]
+  - [f, t, 5 V]

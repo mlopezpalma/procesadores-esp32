@@ -1,0 +1,8 @@
+titulo: Termómetros DS18B20 leídos por 1-Wire y mostrados en el PC
+nodos:
+  - {id: s, texto: "DS18B20\n(2 a 4, en paralelo)", col: 0}
+  - {id: e, texto: "ESP32\nmaestro 1-Wire\n(GPIO4)", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [s, e, 1-Wire]
+  - [e, pc, USB]

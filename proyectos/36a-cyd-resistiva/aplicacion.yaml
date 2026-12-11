@@ -1,0 +1,10 @@
+titulo: Calibración del táctil resistivo entre el ESP32 y el PC
+nodos:
+  - {id: p, texto: "Panel resistivo\nXPT2046", col: 0}
+  - {id: e, texto: "ESP32\nafín y gestos", col: 1, destacado: true}
+  - {id: l, texto: "ILI9341\n320 × 240", col: 2, fila: 0}
+  - {id: pc, texto: "PC\nPython", col: 2, fila: 1}
+enlaces:
+  - [p, e, SPI]
+  - [e, l, SPI DMA]
+  - [e, pc, USB]

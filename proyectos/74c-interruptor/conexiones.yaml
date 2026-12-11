@@ -1,0 +1,14 @@
+titulo: Interruptor 74c con pila (ESP32-H2 DevKitM-1)
+placa: {id: H2, nombre: ESP32-H2 DevKitM-1, variante: esp32h2}
+modulos:
+  - {id: BAT, nombre: Celda LiPo, pines: [VBAT, GND]}
+  - {id: LDO, nombre: "Regulador 3,3 V", pines: [VIN, GND, VOUT]}
+  - {id: P, nombre: Pulsador de pared, pines: [A, B]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "100 kΩ", entre: [3V3, PULSADOR]}
+  - {tipo: condensador, id: C1, valor: "100 nF", entre: [PULSADOR, GND]}
+redes:
+  VBAT: [BAT.VBAT, LDO.VIN]
+  3V3: [LDO.VOUT, H2.3V3]
+  GND: [BAT.GND, LDO.GND, H2.GND, P.B]
+  PULSADOR: [H2.GPIO12, P.A]

@@ -1,0 +1,11 @@
+titulo: Matriz de 4 MAX7219 por SPI con fuente propia (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: MAT, nombre: Matriz MAX7219 x4, pines: [VCC, GND, DIN, CS, CLK]}
+  - {id: FUENTE, nombre: Fuente de 5 V y 1 A, pines: [+5V, GND]}
+redes:
+  DIN: [ESP32.GPIO23, MAT.DIN]
+  CLK: [ESP32.GPIO18, MAT.CLK]
+  CS: [ESP32.GPIO4, MAT.CS]
+  5V: [FUENTE.+5V, MAT.VCC]
+  GND: [ESP32.GND, MAT.GND, FUENTE.GND]

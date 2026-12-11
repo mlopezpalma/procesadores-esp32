@@ -1,0 +1,10 @@
+titulo: Foto JPEG a la microSD y avisos por el monitor serie
+nodos:
+  - {id: s, texto: "Sensor\nOV2640", col: 0}
+  - {id: e, texto: "ESP32\nesp32-camera", col: 1, destacado: true}
+  - {id: sd, texto: "microSD\n/foto_NNNN.jpg", col: 2, fila: 0}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2, fila: 1}
+enlaces:
+  - [s, e, "DVP 8 bits\n(JPEG)"]
+  - [e, sd, SDMMC 1 bit]
+  - [e, pc, "↔ USB serie"]

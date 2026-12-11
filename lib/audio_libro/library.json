@@ -1,0 +1,8 @@
+{
+  "name": "audio_libro",
+  "version": "1.0.0",
+  "description": "Entrada INMP441 y salida MAX98357 por I2S con el controlador de ESP-IDF, por bloques en float (capítulo 65)",
+  "frameworks": "arduino",
+  "platforms": "espressif32",
+  "build": {"includeDir": "src", "srcDir": "src"}
+}

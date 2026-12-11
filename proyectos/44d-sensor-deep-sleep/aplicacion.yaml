@@ -1,0 +1,8 @@
+titulo: Sensor con deep sleep que envía por ESP-NOW a la pasarela
+nodos:
+  - {id: s, texto: "ESP32 sensor\ndeep sleep\nsensor interno", col: 0, destacado: true}
+  - {id: g, texto: "Pasarela\nESP32 44c", col: 1}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 2}
+enlaces:
+  - [s, g, "ESP-NOW\n12 B"]
+  - [g, b, "WiFi/MQTT\nQoS 0"]

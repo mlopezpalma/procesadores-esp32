@@ -1,0 +1,8 @@
+titulo: "Puerto serie Bluetooth clásico (perfil SPP sobre RFCOMM)"
+nodos:
+  - {id: m, texto: "Móvil o PC\nterminal", col: 0}
+  - {id: e, texto: "ESP32\nSPP", col: 1, destacado: true}
+  - {id: l, texto: "LED", col: 2}
+enlaces:
+  - [m, e, "SPP"]
+  - [e, l, "GPIO"]

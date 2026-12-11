@@ -1,0 +1,20 @@
+titulo: Enchufe 47f de 12 V con INA219 y MOSFET (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: INA219, nombre: Módulo INA219, pines: [VCC, GND, SCL, SDA, VIN+, VIN-]}
+  - {id: F12, nombre: Fuente de 12 V, pines: [+, "-"]}
+  - {id: CARGA, nombre: Carga de 12 V, pines: [+, "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 100 Ω, entre: [P22, PUERTA]}
+  - {tipo: resistencia, id: R2, valor: 100 kΩ, entre: [PUERTA, GND]}
+  - {tipo: nmos, id: Q1, valor: IRLZ44N, pines: {G: PUERTA, D: DRENADOR, S: GND}}
+  - {tipo: diodo, id: D1, valor: 1N5819, entre: [DRENADOR, CARGA_P]}
+redes:
+  SDA: [C6.GPIO10, INA219.SDA]
+  SCL: [C6.GPIO11, INA219.SCL]
+  P22: [C6.GPIO22]
+  3V3: [C6.3V3, INA219.VCC]
+  12V: [F12.+, INA219.VIN+]
+  CARGA_P: [INA219.VIN-, CARGA.+]
+  DRENADOR: [CARGA.-]
+  GND: [C6.GND, INA219.GND, F12.-]

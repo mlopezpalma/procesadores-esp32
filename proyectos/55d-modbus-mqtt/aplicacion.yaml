@@ -1,0 +1,12 @@
+titulo: Del medidor Modbus a Home Assistant por MQTT
+nodos:
+  - {id: m, texto: "SDM120\nesclavo 1", col: 0}
+  - {id: e, texto: "WT32-ETH01\nModbusMaster +\nespMqttClient", col: 1, destacado: true}
+  - {id: b, texto: "Broker\nMosquitto", col: 2}
+  - {id: ha, texto: "Home Assistant\n(descubrimiento)", col: 3}
+  - {id: nr, texto: "Node-RED,\nInfluxDB", col: 3}
+enlaces:
+  - [m, e, "↔ RS-485, 2400 8N1"]
+  - [e, b, "MQTT por cable"]
+  - [b, ha, MQTT]
+  - [b, nr, MQTT]

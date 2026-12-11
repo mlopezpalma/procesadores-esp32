@@ -1,0 +1,32 @@
+# Reglas udev para placas ESP32 (capítulo 17).
+# Instalación:
+#   sudo cp 99-esp32.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Los VID:PID y sus fuentes están en python/buscar_esp32.py.
+
+# --- Puertos serie (ttyUSBn y ttyACMn)
+SUBSYSTEM!="tty", GOTO="esp32_tty_fin"
+# conversores USB-serie externos
+ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ENV{ESP32}="cp210x"
+ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", ENV{ESP32}="ch340"
+ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", ENV{ESP32}="ch9102"
+ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ENV{ESP32}="ftdi"
+# USB nativo de Espressif: USB-Serial/JTAG (1001), TinyUSB (0002)...
+ATTRS{idVendor}=="303a", ENV{ESP32}="nativo"
+ENV{ESP32}=="", GOTO="esp32_tty_fin"
+# lectura y escritura para el grupo dialout (uucp en Arch)
+MODE="0660", GROUP="dialout"
+# ModemManager no debe abrir el puerto para buscar un módem
+ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+# enlace con el tipo de chip: /dev/esp32-cp210x-0, esp32-nativo-0...
+SYMLINK+="esp32-$env{ESP32}-%n"
+LABEL="esp32_tty_fin"
+
+# --- JTAG: OpenOCD abre el dispositivo USB, no el tty. TAG+="uaccess"
+# no sirve en un archivo 99-: se aplica en 73-seat-late.rules. Por eso
+# se usa el grupo plugdev (añade tu usuario a él).
+SUBSYSTEM!="usb", GOTO="esp32_usb_fin"
+ATTR{idVendor}=="303a", ATTR{idProduct}=="1001", ENV{ESP32_JTAG}="1"
+ATTR{idVendor}=="0403", ATTR{idProduct}=="6010", ENV{ESP32_JTAG}="1"
+ENV{ESP32_JTAG}=="1", MODE="0660", GROUP="plugdev"
+LABEL="esp32_usb_fin"

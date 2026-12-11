@@ -1,0 +1,9 @@
+titulo: Servo con fuente de 5 V aparte y masa común (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: SERVO, nombre: Servo SG90, pines: [V+, SEÑAL, GND]}
+  - {id: FTE, nombre: Fuente de 5 V, pines: [+5V, GND]}
+redes:
+  SERVO: [ESP32.GPIO18, SERVO.SEÑAL]
+  5V: [SERVO.V+, FTE.+5V]
+  GND: [ESP32.GND, SERVO.GND, FTE.GND]

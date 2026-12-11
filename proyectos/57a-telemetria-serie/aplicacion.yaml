@@ -1,0 +1,8 @@
+titulo: "Telemetría por el puerto serie: tramas con CRC-16 en los dos sentidos"
+nodos:
+  - {id: e, texto: "ESP32\n57a\ntemp. interna", destacado: true, col: 0}
+  - {id: pc, texto: "PC\nesp32pc\n(serie.py)", col: 1}
+  - {id: s, texto: "CSV, gráfica\nPanel ESP32\n(cap. 58)", col: 2}
+enlaces:
+  - [e, pc, "↔ USB · 115 200 bd\ntramas con CRC"]
+  - [pc, s, "Medida"]

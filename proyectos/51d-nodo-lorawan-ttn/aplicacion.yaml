@@ -1,0 +1,12 @@
+titulo: Nodo LoRaWAN de clase A en The Things Network, hasta Python y Grafana
+nodos:
+  - {id: n, texto: "Nodo 51d\nOTAA, 5 B", col: 0, destacado: true}
+  - {id: g, texto: "Pasarelas\n8 canales", col: 1}
+  - {id: ns, texto: "TTN: servidor\nde red y de\naplicación", col: 2}
+  - {id: py, texto: "Python\nlora.ttn", col: 3}
+  - {id: gr, texto: "InfluxDB\ny Grafana", col: 4}
+enlaces:
+  - [n, g, "LoRa EU868\nSF7–SF12"]
+  - [g, ns, "Internet\n(paquetes)"]
+  - [ns, py, "MQTT TLS 8883\nJSON"]
+  - [py, gr, "protocolo\nde líneas"]

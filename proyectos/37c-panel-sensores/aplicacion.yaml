@@ -1,0 +1,10 @@
+titulo: Panel de sensores repartido entre los dos núcleos
+nodos:
+  - {id: s, texto: "Sensores\n(simulados)", col: 0}
+  - {id: a, texto: "Núcleo 0\nfiltro", col: 1, destacado: true}
+  - {id: l, texto: "Núcleo 1\nLVGL", col: 2, destacado: true}
+  - {id: p, texto: "Pantalla\ny táctil", col: 3}
+enlaces:
+  - [s, a, lectura]
+  - [a, l, cola]
+  - [l, p, SPI]

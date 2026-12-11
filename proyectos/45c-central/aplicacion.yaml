@@ -1,0 +1,8 @@
+titulo: "Central 45c: lee y notifica la temperatura de 45b y escribe su LED"
+nodos:
+  - {id: p, texto: "ESP32 45b\nperiférico", col: 0}
+  - {id: e, texto: "ESP32\ncentral 45c", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor", col: 2}
+enlaces:
+  - [p, e, "GATT"]
+  - [e, pc, "USB"]

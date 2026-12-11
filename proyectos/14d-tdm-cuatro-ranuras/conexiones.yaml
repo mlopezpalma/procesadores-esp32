@@ -1,0 +1,9 @@
+titulo: Trama TDM observada con el analizador lógico (ESP32-S3 DevKitC)
+placa: {id: ESP32, nombre: ESP32-S3 DevKitC, variante: esp32s3}
+modulos:
+  - {id: LA, nombre: Analizador lógico, pines: [D0, D1, D2, GND]}
+redes:
+  BCLK: [ESP32.GPIO5, LA.D0]
+  WS: [ESP32.GPIO6, LA.D1]
+  DOUT: [ESP32.GPIO7, LA.D2]
+  GND: [ESP32.GND, LA.GND]

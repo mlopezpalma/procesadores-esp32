@@ -1,0 +1,20 @@
+titulo: Motor paso a paso NEMA 17 con A4988 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: DRV, nombre: Módulo A4988, pines: [VMOT, VDD, MS1, MS2, MS3, STEP, DIR, EN, RST, SLP, 1A, 1B, 2A, 2B, GND]}
+  - {id: MOT, nombre: Motor NEMA 17, pines: [1A, 1B, 2A, 2B]}
+  - {id: FTE, nombre: Fuente 12-24 V, pines: [+, "-"]}
+componentes:
+  - {tipo: condensador, id: C1, valor: 100 µF 35 V, entre: [VMOT, GND]}
+redes:
+  3V3: [ESP32.3V3, DRV.VDD, DRV.MS1, DRV.MS2, DRV.MS3]
+  STEP: [ESP32.GPIO25, DRV.STEP]
+  DIR: [ESP32.GPIO26, DRV.DIR]
+  EN: [ESP32.GPIO27, DRV.EN]
+  RST_SLP: [DRV.RST, DRV.SLP]
+  VMOT: [FTE.+, DRV.VMOT]
+  BOB_1A: [DRV.1A, MOT.1A]
+  BOB_1B: [DRV.1B, MOT.1B]
+  BOB_2A: [DRV.2A, MOT.2A]
+  BOB_2B: [DRV.2B, MOT.2B]
+  GND: [ESP32.GND, DRV.GND, FTE.-]

@@ -1,0 +1,13 @@
+titulo: Pulsador con antirrebote RC (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: PUL, nombre: Pulsador, pines: [P1, P2]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 10 kΩ, entre: [3V3, A]}
+  - {tipo: resistencia, id: R2, valor: 10 kΩ, entre: [A, BOTON]}
+  - {tipo: condensador, id: C1, valor: 1 µF, entre: [BOTON, GND]}
+redes:
+  3V3: [ESP32.3V3]
+  BOTON: [ESP32.GPIO23]
+  A: [PUL.P2]
+  GND: [ESP32.GND, PUL.P1]

@@ -1,0 +1,17 @@
+titulo: Transceptor RS-485 en la WT32-ETH01 (en la ESP32-POE, RX 36, TX 4 y DE 33)
+placa: {id: WT32, nombre: WT32-ETH01, variante: esp32}
+modulos:
+  - {id: TRX, nombre: Transceptor MAX3485, pines: [VCC, GND, RO, /RE, DE, DI, A, B]}
+  - {id: BUS, nombre: Al bus RS-485, pines: [A, B, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "120 Ω", entre: [A, B]}
+  - {tipo: resistencia, id: R2, valor: "390 Ω", entre: [3V3, A]}
+  - {tipo: resistencia, id: R3, valor: "390 Ω", entre: [B, GND]}
+redes:
+  3V3: [WT32.3V3, TRX.VCC]
+  GND: [WT32.GND, TRX.GND, BUS.GND]
+  RO: [WT32.GPIO5, TRX.RO]
+  DI: [WT32.GPIO17, TRX.DI]
+  DE: [WT32.GPIO33, TRX.DE, TRX./RE]
+  A: [TRX.A, BUS.A]
+  B: [TRX.B, BUS.B]

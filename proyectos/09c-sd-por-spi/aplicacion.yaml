@@ -1,0 +1,8 @@
+titulo: La tarjeta guarda el registro CSV que luego se lee en el PC
+nodos:
+  - {id: sd, texto: "Tarjeta\nmicroSD\nFAT32", col: 0}
+  - {id: e, texto: "ESP32\nSPI 20 MHz", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [e, sd, ↔ SPI]
+  - [e, pc, USB]

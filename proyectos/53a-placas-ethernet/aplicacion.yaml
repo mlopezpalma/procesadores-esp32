@@ -1,0 +1,10 @@
+titulo: Una placa con Ethernet integrada en la red local
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32 + PHY\n(WT32-ETH01, POE,\nT-ETH-Lite)", col: 1, destacado: true}
+  - {id: r, texto: "Conmutador y\nenrutador", col: 2}
+  - {id: s, texto: "DHCP, DNS,\nNTP, mDNS", col: 3}
+enlaces:
+  - [e, pc, USB]
+  - [e, r, "↔ Ethernet 100 Mbit/s"]
+  - [r, s, "↔ UDP 67/53/123/5353"]

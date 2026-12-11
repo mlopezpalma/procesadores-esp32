@@ -1,0 +1,23 @@
+titulo: TMC2209 con UART y DIAG (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TMC, nombre: Módulo TMC2209, pines: [VM, VIO, PDN_UART, STEP, DIR, EN, DIAG, MS1, MS2, A1, A2, B1, B2, GND]}
+  - {id: MOT, nombre: Motor NEMA 17, pines: [A1, A2, B1, B2]}
+  - {id: FTE, nombre: Fuente 12-24 V, pines: [+, "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 1 kΩ, entre: [U1TX, PDN]}
+  - {tipo: condensador, id: C1, valor: 100 µF 35 V, entre: [VMOT, GND]}
+redes:
+  3V3: [ESP32.3V3, TMC.VIO]
+  PDN: [ESP32.GPIO18, TMC.PDN_UART]
+  U1TX: [ESP32.GPIO19]
+  STEP: [ESP32.GPIO25, TMC.STEP]
+  DIR: [ESP32.GPIO26, TMC.DIR]
+  EN: [ESP32.GPIO27, TMC.EN]
+  DIAG: [ESP32.GPIO34, TMC.DIAG]
+  VMOT: [FTE.+, TMC.VM]
+  BOB_A1: [TMC.A1, MOT.A1]
+  BOB_A2: [TMC.A2, MOT.A2]
+  BOB_B1: [TMC.B1, MOT.B1]
+  BOB_B2: [TMC.B2, MOT.B2]
+  GND: [ESP32.GND, TMC.MS1, TMC.MS2, TMC.GND, FTE.-]

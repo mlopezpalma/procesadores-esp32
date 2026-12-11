@@ -1,0 +1,12 @@
+titulo: Distancia, rumbo y geovalla
+nodos:
+  - {id: s, texto: "Satélites\nGPS", col: 0}
+  - {id: g, texto: "Antena\ny módulo GPS", col: 1}
+  - {id: e, texto: "ESP32\nhaversine\ny geovalla", col: 2, destacado: true}
+  - {id: led, texto: "LED\nde alarma", col: 3}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [s, g, L1]
+  - [g, e, NMEA]
+  - [e, led, GPIO]
+  - [e, pc, USB]

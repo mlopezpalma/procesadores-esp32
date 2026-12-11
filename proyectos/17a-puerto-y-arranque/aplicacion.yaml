@@ -1,0 +1,11 @@
+titulo: Dos caminos del monitor serie al PC
+nodos:
+  - {id: e, texto: "ESP32\nSerial", col: 0, destacado: true}
+  - {id: u, texto: "Conversor\nUSB-serie\n(«UART»)", col: 1}
+  - {id: n, texto: "USB nativo\n(«USB», -cdc)", col: 1}
+  - {id: pc, texto: "PC\nttyUSB0 o\nttyACM0", col: 2}
+enlaces:
+  - [e, u, ↔ UART0]
+  - [e, n, ↔ USB]
+  - [u, pc, ↔ USB]
+  - [n, pc, ↔ USB]

@@ -1,0 +1,12 @@
+titulo: Prueba de alcance con GPS, registro en la SD y mapa en Python
+nodos:
+  - {id: b, texto: "Baliza fija\nproyecto 51a", col: 0}
+  - {id: g, texto: "GPS\nNEO-6M/M8N", col: 1, fila: 1}
+  - {id: m, texto: "Receptor móvil\nT-Beam 51c", col: 1, destacado: true}
+  - {id: sd, texto: "microSD\nALCANCE.CSV", col: 2}
+  - {id: py, texto: "Python\nmapa y ajuste", col: 3}
+enlaces:
+  - [b, m, "LoRa «XXXX #n»"]
+  - [g, m, "UART NMEA\n9600 baudios"]
+  - [m, sd, "SPI (HSPI)"]
+  - [sd, py, "tarjeta en el PC"]

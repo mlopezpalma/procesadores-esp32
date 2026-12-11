@@ -1,0 +1,10 @@
+titulo: Bus semidúplex de servos serie STS
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nUART RS485\nsemidúplex", col: 1, destacado: true}
+  - {id: b, texto: "74HC126\ny 74HC125", col: 2}
+  - {id: s, texto: "Servos STS\nID 1…12", col: 3}
+enlaces:
+  - [pc, e, órdenes]
+  - [e, b, "TX/RX/RTS"]
+  - [b, s, "bus ↔"]

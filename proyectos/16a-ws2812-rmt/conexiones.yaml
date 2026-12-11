@@ -1,0 +1,12 @@
+titulo: Tira WS2812B movida por el RMT (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TIRA, nombre: Tira WS2812B, pines: [5V, DIN, GND]}
+  - {id: F, nombre: Fuente de 5 V, pines: [+5V, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [DATO, DIN]}
+redes:
+  DATO: [ESP32.GPIO4]
+  DIN: [TIRA.DIN]
+  5V: [F.+5V, TIRA.5V]
+  GND: [ESP32.GND, TIRA.GND, F.GND]

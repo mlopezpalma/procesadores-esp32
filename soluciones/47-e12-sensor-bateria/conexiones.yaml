@@ -1,0 +1,16 @@
+titulo: Sensor con AHT20 y divisor de la batería (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: AHT20, nombre: Módulo AHT20, pines: [VIN, GND, SCL, SDA]}
+  - {id: BAT, nombre: LiPo 1 celda, pines: [+, "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 1 MΩ, entre: [VBAT, MEDIO]}
+  - {tipo: resistencia, id: R2, valor: 1 MΩ, entre: [MEDIO, GND]}
+  - {tipo: condensador, id: C1, valor: 100 nF, entre: [MEDIO, GND]}
+redes:
+  SDA: [C6.GPIO10, AHT20.SDA]
+  SCL: [C6.GPIO11, AHT20.SCL]
+  MEDIO: [C6.GPIO1]
+  VBAT: [BAT.+]
+  3V3: [C6.3V3, AHT20.VIN]
+  GND: [C6.GND, AHT20.GND, BAT.-]

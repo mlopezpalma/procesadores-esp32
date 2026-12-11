@@ -1,0 +1,10 @@
+titulo: Banco de filtros en la placa, diseñado y comprobado en el PC
+nodos:
+  - {id: py, texto: "Python + SciPy\ndiseño de filtros", col: 0}
+  - {id: h, texto: "coef_filtros.h\nfloat, Q15 y Q14", col: 1}
+  - {id: e, texto: "ESP32\nFIR e IIR", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [py, h, genera]
+  - [h, e, compila]
+  - [e, pc, "USB\nimpulso, escalón\ny barrido"]

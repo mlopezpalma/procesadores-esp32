@@ -1,0 +1,10 @@
+titulo: Potenciómetro en el ADC con condensador de 100 nF (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: POT, nombre: Potenciómetro, pines: [EXT1, CURSOR, EXT2]}
+componentes:
+  - {tipo: condensador, id: C1, valor: 100 nF, entre: [ADC, GND]}
+redes:
+  3V3: [ESP32.3V3, POT.EXT1]
+  ADC: [ESP32.GPIO34, POT.CURSOR]
+  GND: [ESP32.GND, POT.EXT2]

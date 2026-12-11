@@ -1,0 +1,29 @@
+# Capítulo 62 — Sensores de plantilla: valores que se calculan con
+# otros. Prueba cada plantilla antes en Ajustes → Herramientas →
+# Plantilla, o con python -m ha.rest plantilla.
+template:
+  - sensor:
+      - name: Confort salón
+        unique_id: libro_confort_salon
+        icon: mdi:sofa
+        state: >-
+          {% set t = states('sensor.estacion_salon_temperatura')
+                     | float(none) %}
+          {% set d = states('sensor.estacion_salon_dpv') | float(none) %}
+          {% if t is none or d is none %}desconocido
+          {% elif t < 19 %}frío
+          {% elif t > 26 %}calor
+          {% elif d > 1.6 %}seco
+          {% elif d < 0.4 %}húmedo
+          {% else %}bien{% endif %}
+        availability: >-
+          {{ has_value('sensor.estacion_salon_temperatura') }}
+
+  - binary_sensor:
+      - name: Casa consumiendo mucho
+        unique_id: libro_consumo_alto
+        device_class: power
+        state: >-
+          {{ states('sensor.medidor_casa_potencia') | float(0) > 3000 }}
+        delay_off:
+          minutes: 1              # no parpadea en torno al umbral

@@ -1,0 +1,17 @@
+titulo: Nodo rastreador, el NEO-M8N en la UART1, el regulador y el divisor de la batería (ESP32-S3-DevKitC)
+placa: {id: S3, nombre: ESP32-S3-DevKitC-1, variante: esp32s3}
+modulos:
+  - {id: GPS, nombre: NEO-M8N, pines: [VCC, GND, TX, RX, PPS]}
+  - {id: REG, nombre: "LDO de 3,3 V", pines: [VIN, GND, VOUT]}
+  - {id: BAT, nombre: Batería LiPo 1S, pines: ["+", "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "1 MΩ", entre: [VBAT, ADC_BAT]}
+  - {tipo: resistencia, id: R2, valor: "1 MΩ", entre: [ADC_BAT, GND]}
+  - {tipo: condensador, id: C1, valor: "100 nF", entre: [ADC_BAT, GND]}
+redes:
+  VBAT: [BAT.+, REG.VIN]
+  3V3: [REG.VOUT, S3.3V3, GPS.VCC]
+  GPS_TX: [S3.GPIO17, GPS.TX]
+  GPS_RX: [S3.GPIO18, GPS.RX]
+  ADC_BAT: [S3.GPIO1]
+  GND: [S3.GND, GPS.GND, REG.GND, BAT.-]

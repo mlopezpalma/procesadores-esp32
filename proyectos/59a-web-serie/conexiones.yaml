@@ -1,0 +1,12 @@
+titulo: Potenciómetro y LED para Web Serial (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: POT, nombre: Potenciómetro 10 kΩ, pines: [EXTREMO_A, CURSOR, EXTREMO_B]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [GPIO18_R, LED_A]}
+  - {tipo: led, id: D1, entre: [LED_A, GND]}
+redes:
+  GPIO18_R: [ESP32.GPIO18]
+  CURSOR: [ESP32.GPIO34, POT.CURSOR]
+  3V3: [ESP32.3V3, POT.EXTREMO_A]
+  GND: [ESP32.GND, POT.EXTREMO_B]

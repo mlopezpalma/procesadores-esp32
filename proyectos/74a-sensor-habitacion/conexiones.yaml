@@ -1,0 +1,21 @@
+titulo: Sensor de habitación 74a (ESP32-H2 DevKitM-1)
+placa: {id: H2, nombre: ESP32-H2 DevKitM-1, variante: esp32h2}
+modulos:
+  - {id: BAT, nombre: Celda LiPo, pines: [VBAT, GND]}
+  - {id: LDO, nombre: "Regulador 3,3 V", pines: [VIN, GND, VOUT]}
+  - {id: AHT, nombre: Módulo AHT20, pines: [VIN, GND, SCL, SDA]}
+  - {id: REED, nombre: Contacto reed de la ventana, pines: [A, B]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "1 MΩ", entre: [3V3, CONTACTO]}
+  - {tipo: condensador, id: C1, valor: "100 nF", entre: [CONTACTO, GND]}
+  - {tipo: resistencia, id: R2, valor: "1 MΩ", entre: [VBAT, ADC_BAT]}
+  - {tipo: resistencia, id: R3, valor: "1 MΩ", entre: [ADC_BAT, GND]}
+  - {tipo: condensador, id: C2, valor: "100 nF", entre: [ADC_BAT, GND]}
+redes:
+  VBAT: [BAT.VBAT, LDO.VIN]
+  3V3: [LDO.VOUT, H2.3V3, AHT.VIN]
+  GND: [BAT.GND, LDO.GND, H2.GND, AHT.GND, REED.B]
+  SDA: [H2.GPIO10, AHT.SDA]
+  SCL: [H2.GPIO11, AHT.SCL]
+  CONTACTO: [H2.GPIO12, REED.A]
+  ADC_BAT: [H2.GPIO1]

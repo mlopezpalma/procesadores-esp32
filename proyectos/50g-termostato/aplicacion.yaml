@@ -1,0 +1,10 @@
+titulo: "Termostato Matter 50g: mide, informa y manda la caldera"
+nodos:
+  - {id: h, texto: "BME280\nrelé de caldera", col: 0}
+  - {id: e, texto: "ESP32 50g\nThermostat", col: 1, destacado: true}
+  - {id: r, texto: "Router WiFi o\nborder router Thread", col: 2}
+  - {id: c, texto: "Controlador\nHome Assistant, Google,\nApple, Alexa, chip-tool", col: 3}
+enlaces:
+  - [h, e, "I2C y\nGPIO"]
+  - [e, r, "WiFi o Thread\nIPv6"]
+  - [r, c, "Matter (CASE)\nUDP 5540"]

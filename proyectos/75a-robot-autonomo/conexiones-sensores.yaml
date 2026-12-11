@@ -1,0 +1,14 @@
+titulo: Robot autónomo, parte de sensores, con el bus I2C (IMU, láser e INA219) y el radar por UART (XIAO ESP32S3 Sense)
+placa: {id: XIAO, nombre: XIAO ESP32S3 Sense, variante: esp32s3}
+modulos:
+  - {id: IMU, nombre: MPU-6050 (0x68), pines: [VCC, GND, SCL, SDA, AD0]}
+  - {id: TOF, nombre: VL53L0X (0x29), pines: [VIN, GND, SCL, SDA, XSHUT]}
+  - {id: INA, nombre: INA219 (0x40), pines: [VCC, GND, SCL, SDA]}
+  - {id: RAD, nombre: HLK-LD2450, pines: [5V, GND, TX, RX]}
+redes:
+  3V3: [XIAO.3V3, IMU.VCC, TOF.VIN, INA.VCC]
+  5V: [XIAO.5V, RAD.5V]
+  SDA: [XIAO.GPIO5, IMU.SDA, TOF.SDA, INA.SDA]
+  SCL: [XIAO.GPIO6, IMU.SCL, TOF.SCL, INA.SCL]
+  RADAR_TX: [XIAO.GPIO44, RAD.TX]
+  GND: [XIAO.GND, IMU.GND, IMU.AD0, TOF.GND, INA.GND, RAD.GND]

@@ -1,0 +1,8 @@
+titulo: "Banco de pruebas: la placa pregunta a la API por HTTPS"
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\n70a\n(clave en flash)", destacado: true, col: 1}
+  - {id: api, texto: "API de Claude\napi.anthropic.com", col: 2}
+enlaces:
+  - [pc, e, "USB · pregunta"]
+  - [e, api, "WiFi/HTTPS · JSON"]

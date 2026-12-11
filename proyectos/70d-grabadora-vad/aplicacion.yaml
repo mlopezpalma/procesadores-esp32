@@ -1,0 +1,10 @@
+titulo: Grabadora que solo guarda cuando hay voz
+nodos:
+  - {id: m, texto: "INMP441\nmicrófono", col: 0}
+  - {id: v, texto: "VadSuelo\nanillo de 0,5 s", col: 1, destacado: true}
+  - {id: sd, texto: "microSD\n/voz/NNNN.wav", col: 2, fila: 0}
+  - {id: pc, texto: "PC\nAudacity o Python", col: 3, fila: 0}
+enlaces:
+  - [m, v, I2S · 16 kHz]
+  - [v, sd, SPI]
+  - [sd, pc, tarjeta]

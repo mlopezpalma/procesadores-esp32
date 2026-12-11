@@ -1,0 +1,10 @@
+titulo: Cronómetro en siete segmentos
+nodos:
+  - {id: e, texto: "ESP32", col: 0, destacado: true}
+  - {id: t, texto: "TM1637", col: 1}
+  - {id: d, texto: "4 dígitos\n7 segmentos", col: 2}
+  - {id: a, texto: "Analizador\n+ Python", col: 1, fila: 1}
+enlaces:
+  - [e, t, CLK/DIO]
+  - [t, d, barrido]
+  - [e, a, CSV]

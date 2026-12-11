@@ -1,0 +1,10 @@
+titulo: Dos ESP32 unidos por SPI, maestro y esclavo (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: B, nombre: ESP32 esclavo, pines: [CS·4, SCK·18, MISO·19, MOSI·23, GND]}
+redes:
+  CS: [ESP32.GPIO4, B.CS·4]
+  SCK: [ESP32.GPIO18, B.SCK·18]
+  MISO: [ESP32.GPIO19, B.MISO·19]
+  MOSI: [ESP32.GPIO23, B.MOSI·23]
+  GND: [ESP32.GND, B.GND]

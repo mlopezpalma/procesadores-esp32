@@ -1,0 +1,13 @@
+titulo: Los dos canales del DAC, el canal 0 con filtro RC (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+pines_fijos: {GPIO25: "DAC canal 0, fijo en el ESP32", GPIO26: "DAC canal 1, fijo en el ESP32"}
+modulos:
+  - {id: OSC, nombre: Osciloscopio, pines: [CH1, CH2, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 1 kΩ, entre: [DAC0, FILTRO]}
+  - {tipo: condensador, id: C1, valor: 47 nF, entre: [FILTRO, GND]}
+redes:
+  DAC0: [ESP32.GPIO25]
+  DAC1: [ESP32.GPIO26, OSC.CH2]
+  FILTRO: [OSC.CH1]
+  GND: [ESP32.GND, OSC.GND]

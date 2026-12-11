@@ -1,0 +1,6 @@
+titulo: La placa le dice al PC qué chip es
+nodos:
+  - {id: e, texto: "ESP32\ncualquier\nvariante", col: 0, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie\n115 200 Bd", col: 1}
+enlaces:
+  - [e, pc, USB]

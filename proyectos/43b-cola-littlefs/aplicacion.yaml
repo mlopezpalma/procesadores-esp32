@@ -1,0 +1,14 @@
+titulo: Medidas encoladas en LittleFS y consumidas por varios clientes
+nodos:
+  - {id: e, texto: "ESP32\nsensor interno\nespMqttClient", col: 0, fila: 0, destacado: true}
+  - {id: f, texto: "Cola en\nLittleFS\n(flash)", col: 0, fila: 1}
+  - {id: b, texto: "Mosquitto\n1883 · 9001", col: 1, fila: 0}
+  - {id: w, texto: "Navegador\npanel.html", col: 2, fila: -1.3}
+  - {id: n, texto: "Node-RED\nInfluxDB", col: 2, fila: 0}
+  - {id: p, texto: "Python\npaho-mqtt", col: 2, fila: 1.3}
+enlaces:
+  - [e, f, "↔ guarda / confirma"]
+  - [e, b, "WiFi/MQTT\nQoS 1"]
+  - [b, w, "WebSocket"]
+  - [b, n, "MQTT"]
+  - [b, p, "MQTT"]

@@ -1,0 +1,8 @@
+titulo: Tramas del PMS5003 leídas a mano
+nodos:
+  - {id: p, texto: "PMS5003\nláser", col: 0}
+  - {id: e, texto: "ESP32\nUART1", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [p, e, ↔ UART]
+  - [e, pc, ↔ USB]

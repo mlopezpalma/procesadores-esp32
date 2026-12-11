@@ -1,0 +1,8 @@
+titulo: Detección de personas en la propia placa
+nodos:
+  - {id: c, texto: "Cámara\n96×96 gris", col: 0}
+  - {id: e, texto: "ESP32 / S3\nTFLite Micro\n+ ESP-NN", destacado: true, col: 1}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [c, e, DVP]
+  - [e, pc, USB · % de persona]

@@ -1,0 +1,293 @@
+[
+ {
+  "id": "pestana-api",
+  "type": "tab",
+  "label": "API de las placas",
+  "disabled": false,
+  "info": "HTTP para el 63a, UDP del 57b, puerto serie del 57a y WebSocket para los navegadores.",
+  "env": []
+ },
+ {
+  "id": "broker-libro",
+  "type": "mqtt-broker",
+  "name": "Mosquitto del libro",
+  "broker": "${MQTT_HOST}",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": "",
+  "credentials": {
+   "user": "${MQTT_USUARIO}",
+   "password": "${MQTT_CLAVE}"
+  }
+ },
+ {
+  "id": "ws-medidas",
+  "type": "websocket-listener",
+  "path": "/ws/medidas",
+  "wholemsg": "false"
+ },
+ {
+  "id": "serie-57a",
+  "type": "serial-port",
+  "name": "57a por USB",
+  "serialport": "${PUERTO_SERIE}",
+  "serialbaud": "115200",
+  "databits": 8,
+  "parity": "none",
+  "stopbits": 1,
+  "waitfor": "",
+  "dtr": "none",
+  "rts": "none",
+  "cts": "none",
+  "dsr": "none",
+  "newline": "50",
+  "bin": "bin",
+  "out": "interbyte",
+  "addchar": "",
+  "responsetimeout": 10000
+ },
+ {
+  "id": "http-medida",
+  "type": "http in",
+  "z": "pestana-api",
+  "name": "",
+  "url": "/api/medida",
+  "method": "post",
+  "upload": false,
+  "skipBodyParsing": false,
+  "swaggerDoc": "",
+  "x": 140,
+  "y": 80,
+  "wires": [
+   [
+    "fn-validar"
+   ]
+  ]
+ },
+ {
+  "id": "fn-validar",
+  "type": "function",
+  "z": "pestana-api",
+  "name": "validar-medida",
+  "func": "// API para el ESP32 (63a): POST /api/medida con el cuerpo\n// {\"placa\":\"a1b2c3\",\"temp\":21.5,\"n\":17,\"rssi\":-61}.\n// Salida 1: la respuesta HTTP (204, o 400 con el motivo).\n// Salida 2: la medida, publicada en MQTT como la del 59b.\nconst m = msg.payload;              // http in ya analizó el JSON\nconst fallo = (motivo) => {\n    msg.statusCode = 400;\n    msg.payload = { error: motivo };\n    return [msg, null];\n};\nif (m === null || typeof m !== \"object\") return fallo(\"no es JSON\");\nif (!/^[0-9a-f]{6}$/.test(m.placa)) return fallo(\"placa\");\nif (!Number.isFinite(m.temp) || m.temp < -40 || m.temp > 125) {\n    return fallo(\"temp fuera de -40…125 °C\");\n}\nif (!Number.isInteger(m.n) || m.n < 0) return fallo(\"n\");\nconst rssi = Number.isInteger(m.rssi) ? m.rssi : null;\nconst aMqtt = {\n    topic: `libro/${m.placa}/temperatura`,\n    payload: { temp: m.temp, n: m.n, rssi: rssi },\n};\nmsg.statusCode = 204;               // aceptado, sin cuerpo\nmsg.payload = \"\";\nreturn [msg, aMqtt];\n",
+  "outputs": 2,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 360,
+  "y": 80,
+  "wires": [
+   [
+    "http-respuesta-medida"
+   ],
+   [
+    "mqtt-republica"
+   ]
+  ]
+ },
+ {
+  "id": "http-respuesta-medida",
+  "type": "http response",
+  "z": "pestana-api",
+  "name": "",
+  "statusCode": "",
+  "headers": {},
+  "x": 600,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "mqtt-republica",
+  "type": "mqtt out",
+  "z": "pestana-api",
+  "name": "como un 59b",
+  "topic": "",
+  "qos": "1",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker-libro",
+  "x": 610,
+  "y": 100,
+  "wires": []
+ },
+ {
+  "id": "http-orden",
+  "type": "http in",
+  "z": "pestana-api",
+  "name": "",
+  "url": "/api/orden/:placa",
+  "method": "get",
+  "upload": false,
+  "skipBodyParsing": false,
+  "swaggerDoc": "",
+  "x": 150,
+  "y": 180,
+  "wires": [
+   [
+    "fn-dar-orden"
+   ]
+  ]
+ },
+ {
+  "id": "fn-dar-orden",
+  "type": "function",
+  "z": "pestana-api",
+  "name": "dar-orden",
+  "func": "// API para el ESP32 (63a): GET /api/orden/<placa> devuelve «ON» u\n// «OFF», la última orden del panel para esa placa. msg.req.params\n// trae lo que casa con «:placa» en la URL del nodo http in.\nconst placa = msg.req.params.placa;\nconst ordenes = global.get(\"ordenes\", \"file\") || {};\nmsg.headers = { \"Content-Type\": \"text/plain\" };\nif (Object.prototype.hasOwnProperty.call(ordenes, placa)) {\n    msg.statusCode = 200;\n    msg.payload = ordenes[placa];\n} else {\n    msg.statusCode = 404;           // aún no hay orden para ella\n    msg.payload = \"\";\n}\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 370,
+  "y": 180,
+  "wires": [
+   [
+    "http-respuesta-orden"
+   ]
+  ]
+ },
+ {
+  "id": "http-respuesta-orden",
+  "type": "http response",
+  "z": "pestana-api",
+  "name": "",
+  "statusCode": "",
+  "headers": {},
+  "x": 580,
+  "y": 180,
+  "wires": []
+ },
+ {
+  "id": "udp-4210",
+  "type": "udp in",
+  "z": "pestana-api",
+  "name": "57b por UDP",
+  "iface": "",
+  "port": "4210",
+  "ipv": "udp4",
+  "multicast": "false",
+  "group": "",
+  "datatype": "utf8",
+  "x": 140,
+  "y": 280,
+  "wires": [
+   [
+    "fn-udp"
+   ]
+  ]
+ },
+ {
+  "id": "fn-udp",
+  "type": "function",
+  "z": "pestana-api",
+  "name": "udp-57b",
+  "func": "// UDP: el JSON que difunde el 57b al puerto 4210,\n// {\"id\":\"a1b2c3\",\"t_ms\":12345,\"temp\":21.53,\"led\":0}.\n// Descarta lo repetido o desordenado con t_ms, como\n// python/esp32pc/udp.py, y lo pasa a los navegadores.\nlet d;\ntry {\n    d = JSON.parse(msg.payload);    // el nodo udp in entrega texto\n} catch (e) {\n    node.warn(\"datagrama que no es JSON\");\n    return null;\n}\nif (typeof d.id !== \"string\" || !Number.isFinite(d.temp)) {\n    return null;\n}\nconst ultimos = context.get(\"ultimos\") || {};\nif (d.id in ultimos && d.t_ms <= ultimos[d.id]) {\n    const n = (context.get(\"desordenados\") || 0) + 1;\n    context.set(\"desordenados\", n);\n    node.status({ text: `${n} desordenados` });\n    return null;                    // viejo o repetido\n}\nultimos[d.id] = d.t_ms;\ncontext.set(\"ultimos\", ultimos);\nmsg.topic = d.id;\nmsg.payload = { id: d.id, temp: d.temp, led: d.led === 1,\n                t: Date.now(), origen: \"udp\" };\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 330,
+  "y": 280,
+  "wires": [
+   [
+    "ws-salida",
+    "debug-medidas"
+   ]
+  ]
+ },
+ {
+  "id": "serie-entrada",
+  "type": "serial in",
+  "z": "pestana-api",
+  "name": "",
+  "serial": "serie-57a",
+  "x": 130,
+  "y": 360,
+  "wires": [
+   [
+    "fn-trama"
+   ]
+  ]
+ },
+ {
+  "id": "fn-trama",
+  "type": "function",
+  "z": "pestana-api",
+  "name": "trama-57a",
+  "func": "// Serie: tramas del 57a, 0x7E | largo | sec | datos | CRC-16.\n// El nodo serial entrega trozos de bytes que no respetan las\n// tramas: se juntan en el contexto del nodo y se sacan las\n// completas con el CRC bueno, igual que tramas.Desentramador.\nconst INICIO = 0x7e, MAX_DATOS = 32, T_MEDIDA = 0x01;\nfunction crc16(bytes) {             // CRC-16/CCITT-FALSE\n    let crc = 0xffff;\n    for (const b of bytes) {\n        crc ^= b << 8;\n        for (let i = 0; i < 8; i++) {\n            crc = crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1;\n            crc &= 0xffff;\n        }\n    }\n    return crc;\n}\nlet buf = Buffer.concat([context.get(\"buf\") || Buffer.alloc(0),\n                         msg.payload]);\nconst salida = [];\nfor (;;) {\n    const i = buf.indexOf(INICIO);\n    if (i < 0) { buf = Buffer.alloc(0); break; }\n    buf = buf.subarray(i);                 // basura antes del inicio\n    if (buf.length < 2) break;\n    const largo = buf[1];\n    if (largo > MAX_DATOS) { buf = buf.subarray(1); continue; }\n    if (buf.length < largo + 5) break;     // falta el resto\n    const cuerpo = buf.subarray(1, largo + 3);\n    if (crc16(cuerpo) !== buf.readUInt16BE(largo + 3)) {\n        buf = buf.subarray(1);             // 0x7E falso\n        continue;\n    }\n    const datos = cuerpo.subarray(2);\n    if (datos[0] === T_MEDIDA && datos.length === 8) {\n        salida.push({ topic: \"57a\", payload: {\n            sec: cuerpo[1],\n            t_ms: datos.readUInt32LE(1),\n            temp: datos.readInt16LE(5) / 100,     // 0,01 °C\n            led: datos[7] === 1 } });\n    }\n    buf = buf.subarray(largo + 5);\n}\ncontext.set(\"buf\", Buffer.from(buf));      // lo que queda, a medias\nreturn [salida];                           // varios mensajes\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 330,
+  "y": 360,
+  "wires": [
+   [
+    "ws-salida",
+    "debug-medidas"
+   ]
+  ]
+ },
+ {
+  "id": "ws-salida",
+  "type": "websocket out",
+  "z": "pestana-api",
+  "name": "a los navegadores",
+  "server": "ws-medidas",
+  "client": "",
+  "x": 580,
+  "y": 300,
+  "wires": []
+ },
+ {
+  "id": "debug-medidas",
+  "type": "debug",
+  "z": "pestana-api",
+  "name": "medidas",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto",
+  "x": 560,
+  "y": 360,
+  "wires": []
+ }
+]

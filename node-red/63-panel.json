@@ -1,0 +1,562 @@
+[
+ {
+  "id": "pestana-panel",
+  "type": "tab",
+  "label": "Panel",
+  "disabled": false,
+  "info": "Panel de Dashboard 2.0 con las placas del 59b y del 63a. PLACA: la placa cuyo relé gobiernan el interruptor y el botón.",
+  "env": [
+   {
+    "name": "PLACA",
+    "value": "a1b2c3",
+    "type": "str"
+   }
+  ]
+ },
+ {
+  "id": "broker-libro",
+  "type": "mqtt-broker",
+  "name": "Mosquitto del libro",
+  "broker": "${MQTT_HOST}",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": "",
+  "credentials": {
+   "user": "${MQTT_USUARIO}",
+   "password": "${MQTT_CLAVE}"
+  }
+ },
+ {
+  "id": "ui-base-libro",
+  "type": "ui-base",
+  "name": "Libro ESP32",
+  "path": "/dashboard",
+  "appIcon": "",
+  "includeClientData": true,
+  "acceptsClientConfig": [
+   "ui-notification",
+   "ui-control"
+  ],
+  "showPathInSidebar": false,
+  "headerContent": "page",
+  "navigationStyle": "default",
+  "titleBarStyle": "default",
+  "showReconnectNotification": true,
+  "notificationDisplayTime": 1,
+  "showDisconnectNotification": true,
+  "allowInstall": false
+ },
+ {
+  "id": "ui-tema-gris",
+  "type": "ui-theme",
+  "name": "Grises",
+  "colors": {
+   "surface": "#303030",
+   "primary": "#505050",
+   "bgPage": "#f2f2f2",
+   "groupBg": "#ffffff",
+   "groupOutline": "#c0c0c0"
+  },
+  "sizes": {
+   "density": "default",
+   "pagePadding": "12px",
+   "groupGap": "12px",
+   "groupBorderRadius": "4px",
+   "widgetGap": "12px"
+  }
+ },
+ {
+  "id": "ui-pagina-placas",
+  "type": "ui-page",
+  "name": "Placas",
+  "ui": "ui-base-libro",
+  "path": "/placas",
+  "icon": "chip",
+  "layout": "grid",
+  "theme": "ui-tema-gris",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": 0,
+    "cols": 3
+   },
+   {
+    "name": "Tablet",
+    "px": 576,
+    "cols": 6
+   },
+   {
+    "name": "Small Desktop",
+    "px": 768,
+    "cols": 9
+   },
+   {
+    "name": "Desktop",
+    "px": 1024,
+    "cols": 12
+   }
+  ],
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "grupo-placas",
+  "type": "ui-group",
+  "name": "Temperatura",
+  "page": "ui-pagina-placas",
+  "width": "6",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "grupo-rele",
+  "type": "ui-group",
+  "name": "Relé",
+  "page": "ui-pagina-placas",
+  "width": "3",
+  "height": "1",
+  "order": 2,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "mqtt-temperatura",
+  "type": "mqtt in",
+  "z": "pestana-panel",
+  "name": "Temperaturas",
+  "topic": "libro/+/temperatura",
+  "qos": "1",
+  "datatype": "auto-detect",
+  "broker": "broker-libro",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 80,
+  "wires": [
+   [
+    "fn-extraer"
+   ]
+  ]
+ },
+ {
+  "id": "fn-extraer",
+  "type": "function",
+  "z": "pestana-panel",
+  "name": "extraer-placa",
+  "func": "// Panel: de «libro/<id>/temperatura» con {\"temp\",\"n\",\"rssi\"} saca la\n// placa y deja en msg.payload solo la temperatura, que es lo que\n// esperan el indicador y la gráfica. msg.topic = placa: la gráfica\n// dibuja una serie por cada topic distinto.\nconst partes = msg.topic.split(\"/\");      // libro, id, temperatura\nif (partes.length !== 3 || partes[0] !== \"libro\") {\n    return null;                           // no es de una placa\n}\nconst placa = partes[1];\nconst d = msg.payload;                     // objeto: el nodo MQTT\nif (d === null || typeof d !== \"object\"    // ya analizó el JSON\n        || !Number.isFinite(d.temp)) {\n    node.warn(`carga no válida de ${placa}: ${JSON.stringify(d)}`);\n    return null;\n}\n// La última medida de cada placa, en el contexto de la pestaña\nconst vistas = flow.get(\"placas\") || {};\nvistas[placa] = { temp: d.temp, rssi: d.rssi, t: Date.now() };\nflow.set(\"placas\", vistas);\nnode.status({ text: `${placa}: ${d.temp} °C` });\nmsg.placa = placa;\nmsg.topic = placa;\nmsg.payload = d.temp;\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 370,
+  "y": 80,
+  "wires": [
+   [
+    "filtro-banda"
+   ]
+  ]
+ },
+ {
+  "id": "filtro-banda",
+  "type": "rbe",
+  "z": "pestana-panel",
+  "name": "Solo cambios de 0,2 °C",
+  "func": "deadbandEq",
+  "gap": "0.2",
+  "start": "",
+  "inout": "out",
+  "septopics": true,
+  "property": "payload",
+  "topi": "topic",
+  "x": 590,
+  "y": 80,
+  "wires": [
+   [
+    "ui-indicador",
+    "ui-grafica"
+   ]
+  ]
+ },
+ {
+  "id": "ui-indicador",
+  "type": "ui-gauge",
+  "z": "pestana-panel",
+  "name": "",
+  "group": "grupo-placas",
+  "order": 1,
+  "value": "payload",
+  "valueType": "msg",
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Última",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "°C",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#a0a0a0"
+   },
+   {
+    "from": "18",
+    "color": "#606060"
+   },
+   {
+    "from": "30",
+    "color": "#202020"
+   }
+  ],
+  "min": 0,
+  "max": 40,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 820,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "ui-grafica",
+  "type": "ui-chart",
+  "z": "pestana-panel",
+  "group": "grupo-placas",
+  "name": "",
+  "label": "Temperatura por placa",
+  "order": 2,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "",
+  "xAxisPropertyType": "timestamp",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "auto",
+  "xmin": "",
+  "xmax": "",
+  "yAxisLabel": "°C",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "",
+  "ymax": "",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "circle",
+  "pointRadius": 2,
+  "showLegend": true,
+  "removeOlder": "6",
+  "removeOlderUnit": "3600",
+  "removeOlderPoints": "",
+  "colors": [
+   "#000000",
+   "#555555",
+   "#999999",
+   "#333333",
+   "#777777",
+   "#bbbbbb",
+   "#111111",
+   "#666666",
+   "#aaaaaa"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 6,
+  "height": 6,
+  "className": "",
+  "interpolation": "linear",
+  "x": 830,
+  "y": 100,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "mqtt-rele",
+  "type": "mqtt in",
+  "z": "pestana-panel",
+  "name": "Estado del relé",
+  "topic": "libro/+/rele",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker-libro",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 130,
+  "y": 200,
+  "wires": [
+   [
+    "fn-estado-rele"
+   ]
+  ]
+ },
+ {
+  "id": "fn-estado-rele",
+  "type": "function",
+  "z": "pestana-panel",
+  "name": "estado-rele",
+  "func": "// Panel: «libro/<id>/rele» (ON | OFF, retenido) → true | false para\n// que el interruptor muestre el estado real de la placa de PLACA.\nconst placa = msg.topic.split(\"/\")[1];\nif (placa !== env.get(\"PLACA\")) return null;\nmsg.payload = msg.payload === \"ON\";\nreturn msg;\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 350,
+  "y": 200,
+  "wires": [
+   [
+    "ui-interruptor"
+   ]
+  ]
+ },
+ {
+  "id": "ui-interruptor",
+  "type": "ui-switch",
+  "z": "pestana-panel",
+  "name": "",
+  "label": "Relé",
+  "group": "grupo-rele",
+  "order": 1,
+  "width": 0,
+  "height": 0,
+  "passthru": false,
+  "decouple": true,
+  "topic": "topic",
+  "topicType": "msg",
+  "style": "",
+  "className": "",
+  "layout": "row-spread",
+  "clickableArea": "switch",
+  "onvalue": "true",
+  "onvalueType": "bool",
+  "onicon": "",
+  "oncolor": "",
+  "offvalue": "false",
+  "offvalueType": "bool",
+  "officon": "",
+  "offcolor": "",
+  "x": 560,
+  "y": 200,
+  "wires": [
+   [
+    "fn-orden"
+   ]
+  ]
+ },
+ {
+  "id": "ui-boton",
+  "type": "ui-button",
+  "z": "pestana-panel",
+  "group": "grupo-rele",
+  "name": "",
+  "label": "Cambiar",
+  "order": 2,
+  "width": 0,
+  "height": 0,
+  "emulateClick": false,
+  "tooltip": "",
+  "color": "",
+  "bgcolor": "",
+  "className": "",
+  "icon": "swap-horizontal",
+  "iconPosition": "left",
+  "payload": "TOGGLE",
+  "payloadType": "str",
+  "topic": "topic",
+  "topicType": "msg",
+  "buttonColor": "",
+  "textColor": "",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 560,
+  "y": 240,
+  "wires": [
+   [
+    "fn-orden"
+   ]
+  ]
+ },
+ {
+  "id": "fn-orden",
+  "type": "function",
+  "z": "pestana-panel",
+  "name": "orden-rele",
+  "func": "// Panel: convierte el interruptor (true/false) o el botón («TOGGLE»)\n// en la orden MQTT de la placa. La placa sale de la variable de\n// entorno PLACA de esta pestaña (propiedades del flujo).\nconst placa = env.get(\"PLACA\");\nif (!/^[0-9a-f]{6}$/.test(placa || \"\")) {\n    node.error(`PLACA no definida o mal escrita: ${placa}`, msg);\n    return null;\n}\nlet orden;\nif (msg.payload === true) orden = \"ON\";\nelse if (msg.payload === false) orden = \"OFF\";\nelse if (msg.payload === \"TOGGLE\") orden = \"TOGGLE\";\nelse return null;\n// La misma orden, guardada para las placas que preguntan por HTTP\n// (63a). Contexto global (lo ven todas las pestañas) en el almacén\n// «file» de settings.js: sobrevive a un reinicio de Node-RED.\nconst ordenes = global.get(\"ordenes\", \"file\") || {};\nif (orden === \"TOGGLE\") {\n    ordenes[placa] = ordenes[placa] === \"ON\" ? \"OFF\" : \"ON\";\n} else {\n    ordenes[placa] = orden;\n}\nglobal.set(\"ordenes\", ordenes, \"file\");\nreturn { topic: `libro/${placa}/rele/set`, payload: orden };\n",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 760,
+  "y": 220,
+  "wires": [
+   [
+    "mqtt-orden"
+   ]
+  ]
+ },
+ {
+  "id": "mqtt-orden",
+  "type": "mqtt out",
+  "z": "pestana-panel",
+  "name": "Orden al relé",
+  "topic": "",
+  "qos": "1",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker-libro",
+  "x": 960,
+  "y": 220,
+  "wires": []
+ },
+ {
+  "id": "mqtt-estado",
+  "type": "mqtt in",
+  "z": "pestana-panel",
+  "name": "En línea",
+  "topic": "libro/+/estado",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker-libro",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 130,
+  "y": 320,
+  "wires": [
+   [
+    "cambio-placa"
+   ]
+  ]
+ },
+ {
+  "id": "cambio-placa",
+  "type": "change",
+  "z": "pestana-panel",
+  "name": "placa del tema",
+  "rules": [
+   {
+    "t": "set",
+    "p": "placa",
+    "pt": "msg",
+    "to": "$split(topic, '/')[1]",
+    "tot": "jsonata"
+   }
+  ],
+  "x": 330,
+  "y": 320,
+  "wires": [
+   [
+    "plantilla-estado"
+   ]
+  ]
+ },
+ {
+  "id": "plantilla-estado",
+  "type": "template",
+  "z": "pestana-panel",
+  "name": "texto",
+  "field": "payload",
+  "fieldType": "msg",
+  "format": "handlebars",
+  "syntax": "mustache",
+  "template": "{{placa}}: {{payload}}",
+  "output": "str",
+  "x": 510,
+  "y": 320,
+  "wires": [
+   [
+    "ui-texto-estado"
+   ]
+  ]
+ },
+ {
+  "id": "ui-texto-estado",
+  "type": "ui-text",
+  "z": "pestana-panel",
+  "group": "grupo-rele",
+  "order": 3,
+  "width": 0,
+  "height": 0,
+  "name": "",
+  "label": "Placa",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "font": "",
+  "fontSize": 16,
+  "color": "#303030",
+  "wrapText": false,
+  "className": "",
+  "value": "payload",
+  "valueType": "msg",
+  "x": 690,
+  "y": 320,
+  "wires": []
+ }
+]

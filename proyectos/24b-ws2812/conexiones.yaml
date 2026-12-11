@@ -1,0 +1,13 @@
+titulo: Tira WS2812B con fuente de 5 V aparte (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: TIRA, nombre: Tira WS2812B, pines: [+5V, DIN, GND, DOUT]}
+  - {id: FTE, nombre: Fuente de 5 V y 2 A, pines: [+5V, "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 330 Ω, entre: [GPIO18_R, DIN]}
+  - {tipo: condensador, id: C1, valor: 1000 µF, entre: [+5V, GND]}
+redes:
+  GPIO18_R: [ESP32.GPIO18]
+  DIN: [TIRA.DIN]
+  +5V: [FTE.+5V, TIRA.+5V]
+  GND: [ESP32.GND, TIRA.GND, FTE.-]

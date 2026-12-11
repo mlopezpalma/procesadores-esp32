@@ -1,0 +1,10 @@
+titulo: "Enchufe Matter 50c con relé"
+nodos:
+  - {id: h, texto: "Módulo de relé\ny carga", col: 0}
+  - {id: e, texto: "ESP32 50c\nOn/Off Plug-in", col: 1, destacado: true}
+  - {id: r, texto: "Router WiFi o\nborder router Thread", col: 2}
+  - {id: c, texto: "Controlador\nHome Assistant, Google,\nApple, Alexa, chip-tool", col: 3}
+enlaces:
+  - [h, e, "GPIO"]
+  - [e, r, "WiFi o Thread\nIPv6"]
+  - [r, c, "Matter (CASE)\nUDP 5540"]

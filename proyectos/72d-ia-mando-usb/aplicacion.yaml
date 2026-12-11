@@ -1,0 +1,8 @@
+titulo: "p26 corregido: mando HID y puerto CDC por el mismo USB"
+nodos:
+  - {id: j, texto: "Palanca y\n4 botones", col: 0}
+  - {id: e, texto: "ESP32-S3\n71d\nUSB OTG", destacado: true, col: 1}
+  - {id: pc, texto: "PC\njoy.cpl · jstest\nterminal serie", col: 2}
+enlaces:
+  - [j, e, "ADC1 · GPIO"]
+  - [e, pc, "USB · HID + CDC"]

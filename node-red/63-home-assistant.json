@@ -1,0 +1,434 @@
+[
+ {
+  "id": "pestana-ha",
+  "type": "tab",
+  "label": "Home Assistant",
+  "disabled": false,
+  "info": "Automatizaciones con los nodos de Home Assistant y las entidades del capítulo 62.",
+  "env": []
+ },
+ {
+  "id": "ha-casa",
+  "type": "server",
+  "name": "Home Assistant",
+  "version": 6,
+  "addon": false,
+  "rejectUnauthorizedCerts": true,
+  "ha_boolean": [
+   "y",
+   "yes",
+   "true",
+   "on",
+   "home",
+   "open"
+  ],
+  "connectionDelay": true,
+  "cacheJson": true,
+  "heartbeat": true,
+  "heartbeatInterval": "30",
+  "areaSelector": "friendlyName",
+  "deviceSelector": "friendlyName",
+  "entitySelector": "friendlyName",
+  "statusSeparator": ": ",
+  "statusYear": "hidden",
+  "statusMonth": "short",
+  "statusDay": "numeric",
+  "statusHourCycle": "h23",
+  "statusTimeFormat": "h:m",
+  "enableGlobalContextStore": false,
+  "credentials": {
+   "host": "${HA_URL}",
+   "access_token": "${HA_TOKEN}"
+  }
+ },
+ {
+  "id": "ha-presencia",
+  "type": "server-state-changed",
+  "z": "pestana-ha",
+  "name": "",
+  "server": "ha-casa",
+  "version": 6,
+  "outputs": 1,
+  "exposeAsEntityConfig": "",
+  "entities": {
+   "entity": [
+    "binary_sensor.presencia_salon_presencia"
+   ],
+   "substring": [],
+   "regex": []
+  },
+  "outputInitially": false,
+  "stateType": "str",
+  "ifState": "",
+  "ifStateType": "str",
+  "ifStateOperator": "is",
+  "outputOnlyOnStateChange": true,
+  "for": "0",
+  "forType": "num",
+  "forUnits": "minutes",
+  "ignorePrevStateNull": false,
+  "ignorePrevStateUnknown": false,
+  "ignorePrevStateUnavailable": false,
+  "ignoreCurrentStateUnknown": true,
+  "ignoreCurrentStateUnavailable": true,
+  "outputProperties": [
+   {
+    "property": "payload",
+    "propertyType": "msg",
+    "value": "",
+    "valueType": "entityState"
+   },
+   {
+    "property": "data",
+    "propertyType": "msg",
+    "value": "",
+    "valueType": "eventData"
+   }
+  ],
+  "x": 190,
+  "y": 80,
+  "wires": [
+   [
+    "si-hay-alguien"
+   ]
+  ]
+ },
+ {
+  "id": "si-hay-alguien",
+  "type": "switch",
+  "z": "pestana-ha",
+  "name": "on / off",
+  "property": "payload",
+  "propertyType": "msg",
+  "rules": [
+   {
+    "t": "eq",
+    "v": "on",
+    "vt": "str"
+   },
+   {
+    "t": "eq",
+    "v": "off",
+    "vt": "str"
+   }
+  ],
+  "checkall": "true",
+  "repair": false,
+  "outputs": 2,
+  "x": 410,
+  "y": 80,
+  "wires": [
+   [
+    "luz-on",
+    "espera-5min"
+   ],
+   [
+    "espera-5min"
+   ]
+  ]
+ },
+ {
+  "id": "luz-on",
+  "type": "api-call-service",
+  "z": "pestana-ha",
+  "name": "encender luz",
+  "server": "ha-casa",
+  "version": 7,
+  "debugenabled": false,
+  "action": "switch.turn_on",
+  "floorId": [],
+  "areaId": [],
+  "deviceId": [],
+  "entityId": [
+   "switch.reles_salon_luz"
+  ],
+  "labelId": [],
+  "data": "",
+  "dataType": "jsonata",
+  "mergeContext": "",
+  "mustacheAltTags": false,
+  "outputProperties": [],
+  "queue": "none",
+  "blockInputOverrides": true,
+  "x": 640,
+  "y": 60,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "espera-5min",
+  "type": "trigger",
+  "z": "pestana-ha",
+  "name": "5 min sin nadie",
+  "op1": "",
+  "op2": "off",
+  "op1type": "nul",
+  "op2type": "str",
+  "duration": "5",
+  "extend": true,
+  "overrideDelay": false,
+  "units": "min",
+  "reset": "on",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1,
+  "x": 640,
+  "y": 110,
+  "wires": [
+   [
+    "luz-off"
+   ]
+  ]
+ },
+ {
+  "id": "luz-off",
+  "type": "api-call-service",
+  "z": "pestana-ha",
+  "name": "apagar luz",
+  "server": "ha-casa",
+  "version": 7,
+  "debugenabled": false,
+  "action": "switch.turn_off",
+  "floorId": [],
+  "areaId": [],
+  "deviceId": [],
+  "entityId": [
+   "switch.reles_salon_luz"
+  ],
+  "labelId": [],
+  "data": "",
+  "dataType": "jsonata",
+  "mergeContext": "",
+  "mustacheAltTags": false,
+  "outputProperties": [],
+  "queue": "none",
+  "blockInputOverrides": true,
+  "x": 850,
+  "y": 110,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "ha-potencia",
+  "type": "server-state-changed",
+  "z": "pestana-ha",
+  "name": "",
+  "server": "ha-casa",
+  "version": 6,
+  "outputs": 2,
+  "exposeAsEntityConfig": "",
+  "entities": {
+   "entity": [
+    "sensor.medidor_casa_potencia"
+   ],
+   "substring": [],
+   "regex": []
+  },
+  "outputInitially": false,
+  "stateType": "num",
+  "ifState": "3000",
+  "ifStateType": "num",
+  "ifStateOperator": "gt",
+  "outputOnlyOnStateChange": true,
+  "for": "1",
+  "forType": "num",
+  "forUnits": "minutes",
+  "ignorePrevStateNull": false,
+  "ignorePrevStateUnknown": false,
+  "ignorePrevStateUnavailable": false,
+  "ignoreCurrentStateUnknown": true,
+  "ignoreCurrentStateUnavailable": true,
+  "outputProperties": [
+   {
+    "property": "payload",
+    "propertyType": "msg",
+    "value": "",
+    "valueType": "entityState"
+   },
+   {
+    "property": "data",
+    "propertyType": "msg",
+    "value": "",
+    "valueType": "eventData"
+   }
+  ],
+  "x": 190,
+  "y": 200,
+  "wires": [
+   [
+    "enchufe-off"
+   ],
+   []
+  ]
+ },
+ {
+  "id": "enchufe-off",
+  "type": "api-call-service",
+  "z": "pestana-ha",
+  "name": "cortar el enchufe",
+  "server": "ha-casa",
+  "version": 7,
+  "debugenabled": false,
+  "action": "switch.turn_off",
+  "floorId": [],
+  "areaId": [],
+  "deviceId": [],
+  "entityId": [
+   "switch.reles_salon_enchufe"
+  ],
+  "labelId": [],
+  "data": "",
+  "dataType": "jsonata",
+  "mergeContext": "",
+  "mustacheAltTags": false,
+  "outputProperties": [],
+  "queue": "none",
+  "blockInputOverrides": true,
+  "x": 450,
+  "y": 190,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "noche",
+  "type": "inject",
+  "z": "pestana-ha",
+  "name": "21:30 cada día",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "",
+  "crontab": "30 21 * * *",
+  "once": false,
+  "onceDelay": 0.1,
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 170,
+  "y": 280,
+  "wires": [
+   [
+    "persiana"
+   ]
+  ]
+ },
+ {
+  "id": "persiana",
+  "type": "api-call-service",
+  "z": "pestana-ha",
+  "name": "bajar persiana",
+  "server": "ha-casa",
+  "version": 7,
+  "debugenabled": false,
+  "action": "cover.close_cover",
+  "floorId": [],
+  "areaId": [],
+  "deviceId": [],
+  "entityId": [
+   "cover.reles_salon_persiana"
+  ],
+  "labelId": [],
+  "data": "",
+  "dataType": "jsonata",
+  "mergeContext": "",
+  "mustacheAltTags": false,
+  "outputProperties": [],
+  "queue": "none",
+  "blockInputOverrides": true,
+  "x": 420,
+  "y": 280,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "cada-10min",
+  "type": "inject",
+  "z": "pestana-ha",
+  "name": "cada 10 min",
+  "props": [],
+  "repeat": "600",
+  "crontab": "",
+  "once": true,
+  "onceDelay": 5,
+  "topic": "",
+  "x": 160,
+  "y": 360,
+  "wires": [
+   [
+    "dpv-actual"
+   ]
+  ]
+ },
+ {
+  "id": "dpv-actual",
+  "type": "api-current-state",
+  "z": "pestana-ha",
+  "name": "DPV del salón",
+  "server": "ha-casa",
+  "version": 3,
+  "outputs": 2,
+  "halt_if": "1.6",
+  "halt_if_type": "num",
+  "halt_if_compare": "gt",
+  "entity_id": "sensor.estacion_salon_dpv",
+  "state_type": "num",
+  "blockInputOverrides": true,
+  "outputProperties": [
+   {
+    "property": "payload",
+    "propertyType": "msg",
+    "value": "",
+    "valueType": "entityState"
+   }
+  ],
+  "for": "0",
+  "forType": "num",
+  "forUnits": "minutes",
+  "override_topic": false,
+  "state_location": "payload",
+  "override_payload": "msg",
+  "entity_location": "data",
+  "override_data": "msg",
+  "x": 370,
+  "y": 360,
+  "wires": [
+   [
+    "aviso-dpv"
+   ],
+   []
+  ]
+ },
+ {
+  "id": "aviso-dpv",
+  "type": "api-call-service",
+  "z": "pestana-ha",
+  "name": "aviso de aire seco",
+  "server": "ha-casa",
+  "version": 7,
+  "debugenabled": false,
+  "action": "persistent_notification.create",
+  "floorId": [],
+  "areaId": [],
+  "deviceId": [],
+  "entityId": [],
+  "labelId": [],
+  "data": "{\"title\": \"Salón\", \"message\": \"Aire seco: DPV de \" & payload & \" kPa\"}",
+  "dataType": "jsonata",
+  "mergeContext": "",
+  "mustacheAltTags": false,
+  "outputProperties": [],
+  "queue": "none",
+  "blockInputOverrides": true,
+  "x": 620,
+  "y": 350,
+  "wires": [
+   []
+  ]
+ }
+]

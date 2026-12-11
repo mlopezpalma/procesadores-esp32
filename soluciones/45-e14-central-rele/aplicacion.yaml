@@ -1,0 +1,8 @@
+titulo: "Central que manda el LED y el relé de 45b con escrituras con respuesta"
+nodos:
+  - {id: b, texto: "Botón BOOT", col: 0}
+  - {id: e, texto: "ESP32\ncentral", col: 1, destacado: true}
+  - {id: p, texto: "ESP32 45b", col: 2}
+enlaces:
+  - [b, e, "GPIO"]
+  - [e, p, "GATT"]

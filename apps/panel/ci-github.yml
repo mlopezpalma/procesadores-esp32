@@ -1,0 +1,38 @@
+# Empaqueta el Panel ESP32 en Linux, Windows y macOS con GitHub
+# Actions (capítulo 58). Cópialo a .github/workflows/panel.yml en la
+# raíz del repositorio. PyInstaller no compila en cruzado: cada
+# sistema construye su propio ejecutable en su propia máquina.
+name: panel-esp32
+on:
+  push:
+    tags: ["panel-v*"]
+  workflow_dispatch:
+jobs:
+  empaquetar:
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, windows-2022, macos-14]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/panel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Dependencias
+        run: >
+          pip install PySide6-Essentials==6.12.1 pyinstaller==6.22.3
+          matplotlib==3.10.9 pyserial==3.5 paho-mqtt==2.2.0
+          bleak==3.1.0 requests==2.34.2 websockets==16.1.1
+          aiocoap==0.4.17
+      - name: Bibliotecas de Qt para «offscreen» (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y libegl1 libxkbcommon0
+      - name: Empaquetar y prueba de humo
+        run: python empaquetar.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PanelESP32-${{ runner.os }}
+          path: ~/.cache/panel-esp32/dist/

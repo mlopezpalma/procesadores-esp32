@@ -1,0 +1,8 @@
+titulo: "Emparejamiento con passkey: el ESP32 la muestra y el móvil la teclea"
+nodos:
+  - {id: m, texto: "Móvil", col: 0}
+  - {id: e, texto: "ESP32\n45d", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor", col: 2}
+enlaces:
+  - [m, e, "SMP"]
+  - [e, pc, "passkey"]

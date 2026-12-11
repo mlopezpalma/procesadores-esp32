@@ -1,0 +1,8 @@
+titulo: "Altavoz Bluetooth: A2DP (SBC) y AVRCP de entrada, I2S de salida"
+nodos:
+  - {id: m, texto: "Móvil o PC", col: 0}
+  - {id: e, texto: "ESP32\nA2DP sink", col: 1, destacado: true}
+  - {id: a, texto: "MAX98357A\naltavoz", col: 2}
+enlaces:
+  - [m, e, "A2DP"]
+  - [e, a, "I2S"]

@@ -1,0 +1,11 @@
+titulo: Dos caminos al mismo broker; la ruta por defecto elige uno
+nodos:
+  - {id: e, texto: "ESP32\nETH + WiFi", col: 0, destacado: true}
+  - {id: c, texto: "Conmutador\n(cable)", col: 1}
+  - {id: w, texto: "Punto de\nacceso WiFi", col: 1}
+  - {id: b, texto: "Broker MQTT", col: 2}
+enlaces:
+  - [e, c, "↔ Ethernet (preferida)"]
+  - [e, w, "↔ WiFi (reserva)"]
+  - [c, b, "↔ TCP 1883"]
+  - [w, b, "↔ TCP 1883"]

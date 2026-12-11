@@ -1,0 +1,8 @@
+titulo: "Ocupación del canal en modo promiscuo, sin guardar direcciones MAC"
+nodos:
+  - {id: x, texto: "Aparatos\ncercanos", col: 0}
+  - {id: e, texto: "ESP32\npromiscuo", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nrecuentos", col: 2}
+enlaces:
+  - [x, e, "802.11"]
+  - [e, pc, USB]

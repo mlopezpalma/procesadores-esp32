@@ -1,0 +1,12 @@
+titulo: Termostato 50g, BME280 y relé de la caldera (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: BME280, nombre: BME280 (0x76), pines: [VCC, SDA, SCL, SDO, GND]}
+  - {id: RELE, nombre: Módulo de relé de 5 V, pines: [IN, VCC, GND]}
+redes:
+  SDA: [C6.GPIO6, BME280.SDA]
+  SCL: [C6.GPIO7, BME280.SCL]
+  RELE_IN: [C6.GPIO19, RELE.IN]
+  3V3: [C6.3V3, BME280.VCC]
+  5V: [C6.5V, RELE.VCC]
+  GND: [C6.GND, BME280.GND, BME280.SDO, RELE.GND]

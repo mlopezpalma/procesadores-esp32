@@ -1,0 +1,8 @@
+titulo: El ESP32 como cliente Modbus TCP
+nodos:
+  - {id: e, texto: "ESP32 cliente\neModbus asíncrono", col: 0, destacado: true}
+  - {id: s, texto: "Servidor Modbus TCP:\npasarela 55c o PC\n(esclavo simulado)", col: 1}
+  - {id: m, texto: "SDM120\n(tras la pasarela)", col: 2}
+enlaces:
+  - [e, s, "↔ TCP 502 / 5020"]
+  - [s, m, "↔ RS-485"]

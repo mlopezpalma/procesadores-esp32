@@ -1,0 +1,8 @@
+titulo: Ping uno a uno con ESP-NOW cifrado y en modo LR
+nodos:
+  - {id: p, texto: "PC\nmonitor serie", col: 0}
+  - {id: a, texto: "ESP32 A\ninicia\n(MAC menor)", col: 1, destacado: true}
+  - {id: b, texto: "ESP32 B\ncontesta", col: 2}
+enlaces:
+  - [a, p, "USB\nlatencias"]
+  - [a, b, "↔ ESP-NOW\ncifrado\nmodo LR"]

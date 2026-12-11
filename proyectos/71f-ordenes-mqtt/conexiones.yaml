@@ -1,0 +1,12 @@
+titulo: Luz y relé que manda el modelo por MQTT (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: REL, nombre: "Módulo de relé de 3,3 V", pines: [VCC, IN, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "330 Ω", entre: [LUZ, LED_A]}
+  - {tipo: led, id: D1, entre: [LED_A, GND]}
+redes:
+  LUZ: [ESP32.GPIO23]
+  RELE: [ESP32.GPIO19, REL.IN]
+  3V3: [ESP32.3V3, REL.VCC]
+  GND: [ESP32.GND, REL.GND]

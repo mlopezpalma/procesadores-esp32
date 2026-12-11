@@ -1,0 +1,14 @@
+titulo: Ventilador de 5 V con MOSFET de canal N (ESP32-C6 DevKitC-1)
+placa: {id: C6, nombre: ESP32-C6 DevKitC-1, variante: esp32c6}
+modulos:
+  - {id: VENT, nombre: Ventilador de 5 V, pines: [+, "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 100 Ω, entre: [GPIO18_R, PUERTA]}
+  - {tipo: resistencia, id: R2, valor: 100 kΩ, entre: [PUERTA, GND]}
+  - {tipo: nmos, id: Q1, valor: AO3400A, pines: {D: DRENADOR, G: PUERTA, S: GND}}
+  - {tipo: diodo, id: D1, valor: 1N5819, entre: [DRENADOR, 5V]}
+redes:
+  GPIO18_R: [C6.GPIO18]
+  5V: [C6.5V, VENT.+]
+  DRENADOR: [VENT.-]
+  GND: [C6.GND]

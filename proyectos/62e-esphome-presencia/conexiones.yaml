@@ -1,0 +1,10 @@
+titulo: Radar LD2410 por UART con ESPHome (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+codigo: [../../esphome/presencia-salon.yaml]
+modulos:
+  - {id: LD, nombre: HLK-LD2410, pines: [VCC, TX, RX, GND, OUT]}
+redes:
+  5V: [ESP32.5V, LD.VCC]
+  U1RX: [ESP32.GPIO26, LD.TX]
+  U1TX: [ESP32.GPIO27, LD.RX]
+  GND: [ESP32.GND, LD.GND]

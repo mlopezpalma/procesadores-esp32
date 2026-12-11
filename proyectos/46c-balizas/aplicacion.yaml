@@ -1,0 +1,8 @@
+titulo: "Baliza no conectable: iBeacon (fabricante 0x004C) y Eddystone (servicio 0xFEAA)"
+nodos:
+  - {id: e, texto: "ESP32\nbaliza", col: 0, destacado: true}
+  - {id: m, texto: "Móvil\nescáner", col: 1}
+  - {id: pc, texto: "PC\nbleak", col: 1}
+enlaces:
+  - [e, m, "anuncios"]
+  - [e, pc, "anuncios"]

@@ -1,0 +1,11 @@
+titulo: Sensor ESP-NOW con divisor 1:2 para medir la batería en el GPIO34 (ESP32 DevKitC; en S2, S3, C3 y C6, GPIO1)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: BAT, nombre: Batería LiPo 1S, pines: ["+", "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "100 kΩ", entre: [VBAT, BAT_MEDIA]}
+  - {tipo: resistencia, id: R2, valor: "100 kΩ", entre: [BAT_MEDIA, GND]}
+redes:
+  BAT_MEDIA: [ESP32.GPIO34]
+  VBAT: [BAT.+]
+  GND: [ESP32.GND, BAT.-]

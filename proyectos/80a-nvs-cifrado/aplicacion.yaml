@@ -1,0 +1,10 @@
+titulo: Provisión de secretos en el NVS cifrado
+nodos:
+  - {id: pc, texto: "PC\nprovision.py", col: 0}
+  - {id: e, texto: "ESP32\nprovision.h", col: 1, destacado: true}
+  - {id: k, texto: "nvs_keys\n(claves XTS)", col: 2, fila: 0}
+  - {id: c, texto: "nvs_cif\n(secretos cifrados)", col: 2, fila: 1}
+enlaces:
+  - [pc, e, USB · PON clave hex]
+  - [k, e, lee las claves]
+  - [e, c, XTS-AES]

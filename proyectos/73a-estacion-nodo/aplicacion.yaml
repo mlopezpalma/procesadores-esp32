@@ -1,0 +1,18 @@
+titulo: Estación meteorológica de punta a punta
+nodos:
+  - {id: s, texto: "BME280\nSCD41\nBH1750", col: 0}
+  - {id: b, texto: "Batería\ndivisor", col: 0, fila: 1}
+  - {id: e, texto: "ESP32-C3 73a\ndeep sleep 5 min", col: 1, destacado: true}
+  - {id: p, texto: "Tinta\nelectrónica", col: 1, fila: 1}
+  - {id: m, texto: "Mosquitto", col: 2}
+  - {id: t, texto: "Telegraf", col: 3}
+  - {id: h, texto: "Home\nAssistant", col: 3, fila: 1}
+  - {id: i, texto: "InfluxDB\nGrafana", col: 4}
+enlaces:
+  - [s, e, I2C]
+  - [b, e, ADC]
+  - [e, p, SPI]
+  - [e, m, "WiFi/MQTT\nQoS 1"]
+  - [m, t, "meteo"]
+  - [m, h, "+ config"]
+  - [t, i, "líneas HTTP"]

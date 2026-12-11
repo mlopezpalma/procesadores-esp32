@@ -1,0 +1,17 @@
+titulo: Robot autónomo, parte de lógica, con las entradas del TB6612FNG y los encoders (XIAO ESP32S3 Sense)
+placa: {id: XIAO, nombre: XIAO ESP32S3 Sense, variante: esp32s3}
+modulos:
+  - {id: TB, nombre: TB6612FNG (lógica), pines: [VCC, GND, STBY, PWMA, AIN1, AIN2, PWMB, BIN1, BIN2]}
+  - {id: EI, nombre: Encoder izquierdo, pines: [VCC, GND, A, B]}
+  - {id: ED, nombre: Encoder derecho, pines: [VCC, GND, A, B]}
+redes:
+  3V3: [XIAO.3V3, TB.VCC, TB.STBY, TB.PWMA, TB.PWMB, EI.VCC, ED.VCC]
+  AIN1: [XIAO.GPIO1, TB.AIN1]
+  AIN2: [XIAO.GPIO2, TB.AIN2]
+  BIN1: [XIAO.GPIO3, TB.BIN1]
+  BIN2: [XIAO.GPIO4, TB.BIN2]
+  ENC_IA: [XIAO.GPIO7, EI.A]
+  ENC_IB: [XIAO.GPIO8, EI.B]
+  ENC_DA: [XIAO.GPIO9, ED.A]
+  ENC_DB: [XIAO.GPIO43, ED.B]
+  GND: [XIAO.GND, TB.GND, EI.GND, ED.GND]

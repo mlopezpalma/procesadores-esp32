@@ -1,0 +1,24 @@
+titulo: PHY Ethernet LAN8720 por RMII (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: P, nombre: Módulo LAN8720, pines: [3V3, REF_CLK, OSC_EN, TXD0, MDIO, TX_EN, TXD1, MDC, RXD0, RXD1, CRS_DV, GND]}
+redes:
+  REF_CLK: [ESP32.GPIO0, P.REF_CLK]
+  OSC_EN: [ESP32.GPIO4, P.OSC_EN]
+  MDIO: [ESP32.GPIO18, P.MDIO]
+  TXD0: [ESP32.GPIO19, P.TXD0]
+  TX_EN: [ESP32.GPIO21, P.TX_EN]
+  TXD1: [ESP32.GPIO22, P.TXD1]
+  MDC: [ESP32.GPIO23, P.MDC]
+  RXD0: [ESP32.GPIO25, P.RXD0]
+  RXD1: [ESP32.GPIO26, P.RXD1]
+  CRS_DV: [ESP32.GPIO27, P.CRS_DV]
+  3V3: [ESP32.3V3, P.3V3]
+  GND: [ESP32.GND, P.GND]
+pines_fijos:
+  GPIO19: "RMII TXD0, fijo en el ESP32"
+  GPIO21: "RMII TX_EN, fijo en el ESP32"
+  GPIO22: "RMII TXD1, fijo en el ESP32"
+  GPIO25: "RMII RXD0, fijo en el ESP32"
+  GPIO26: "RMII RXD1, fijo en el ESP32"
+  GPIO27: "RMII CRS_DV, fijo en el ESP32"

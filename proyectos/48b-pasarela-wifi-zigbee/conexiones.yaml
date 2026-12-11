@@ -1,0 +1,9 @@
+titulo: Pasarela 48b, ESP32-S3 con un ESP32-H2 como RCP por UART
+placa: {id: S3, nombre: ESP32-S3 DevKitC-1, variante: esp32s3}
+modulos:
+  - {id: H2, nombre: H2 con ot_rcp, pines: ["GPIO24 (U0TXD)", "GPIO23 (U0RXD)", 3V3, GND]}
+redes:
+  RCP_RX: [S3.GPIO4, "H2.GPIO24 (U0TXD)"]
+  RCP_TX: [S3.GPIO5, "H2.GPIO23 (U0RXD)"]
+  3V3: [S3.3V3, H2.3V3]
+  GND: [S3.GND, H2.GND]

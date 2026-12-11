@@ -1,0 +1,8 @@
+titulo: Relé por MQTT del proyecto p20 corregido (ESP32-C3 DevKitM-1)
+placa: {id: C3, nombre: ESP32-C3 DevKitM-1, variante: esp32c3}
+modulos:
+  - {id: REL, nombre: "Módulo de relé de 3,3 V", pines: [VCC, IN, GND]}
+redes:
+  RELE: [C3.GPIO4, REL.IN]
+  3V3: [C3.3V3, REL.VCC]
+  GND: [C3.GND, REL.GND]

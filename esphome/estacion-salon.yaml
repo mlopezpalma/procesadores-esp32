@@ -1,0 +1,48 @@
+# Capítulo 62 — Estación ambiental con ESPHome: BME280 por I2C,
+# punto de rocío (componente de ESPHome) y déficit de presión de
+# vapor (componente propio en C++, carpeta componentes/).
+substitutions:
+  nombre: estacion-salon
+  nombre_visible: Estación salón
+
+packages:
+  base: !include comun/base.yaml
+
+api:
+  encryption:
+    key: !secret api_estacion
+
+external_components:              # componentes propios, en local
+  - source:
+      type: local
+      path: componentes
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  frequency: 100kHz
+
+sensor:
+  - platform: bme280_i2c
+    address: 0x76                 # SDO a GND
+    update_interval: 60s
+    temperature:
+      name: Temperatura
+      id: temperatura
+      oversampling: 2x
+    humidity:
+      name: Humedad
+      id: humedad
+    pressure:
+      name: Presión
+      id: presion
+
+  - platform: dew_point           # incluido en ESPHome
+    name: Punto de rocío
+    temperature: temperatura
+    humidity: humedad
+
+  - platform: deficit_vapor       # el componente propio
+    name: DPV
+    temperatura: temperatura
+    humedad: humedad

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de la placa</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<h1>Panel de <span id="placa">la placa</span></h1>
+<p id="conexion">conectando…</p>
+<table>
+  <tr><th>Tiempo encendida</th><td id="uptime">–</td></tr>
+  <tr><th>RSSI</th><td id="rssi">–</td></tr>
+  <tr><th>Temperatura interna</th><td id="temp">–</td></tr>
+  <tr><th>Navegadores</th><td id="clientes">–</td></tr>
+</table>
+<button id="boton">LED</button>
+<canvas id="grafica" width="300" height="100"></canvas>
+<script src="panel.js"></script>
+</body>
+</html>

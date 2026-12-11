@@ -1,0 +1,19 @@
+titulo: microSD por SDMMC de 4 bits y por SPI con los mismos hilos (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: SD, nombre: Adaptador microSD, pines: [VDD, D0, D1, D2, D3, CLK, CMD, VSS]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 10 kΩ, entre: [3V3, CMD]}
+  - {tipo: resistencia, id: R2, valor: 10 kΩ, entre: [3V3, D0]}
+  - {tipo: resistencia, id: R3, valor: 10 kΩ, entre: [3V3, D1]}
+  - {tipo: resistencia, id: R4, valor: 10 kΩ, entre: [3V3, D2]}
+  - {tipo: resistencia, id: R5, valor: 10 kΩ, entre: [3V3, D3]}
+redes:
+  D0: [ESP32.GPIO2, SD.D0]
+  D1: [ESP32.GPIO4, SD.D1]
+  D2: [ESP32.GPIO12, SD.D2]
+  D3: [ESP32.GPIO13, SD.D3]
+  CLK: [ESP32.GPIO14, SD.CLK]
+  CMD: [ESP32.GPIO15, SD.CMD]
+  3V3: [ESP32.3V3, SD.VDD]
+  GND: [ESP32.GND, SD.VSS]

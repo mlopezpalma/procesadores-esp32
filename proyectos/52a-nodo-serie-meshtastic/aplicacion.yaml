@@ -1,0 +1,12 @@
+titulo: Un ESP32 con sensor que habla con la malla por el módulo serie
+nodos:
+  - {id: s, texto: "NTC 10 kΩ\ndivisor", col: 0}
+  - {id: e, texto: "ESP32 52a", col: 1, destacado: true}
+  - {id: n, texto: "Nodo Meshtastic\nTEXTMSG", col: 2}
+  - {id: m, texto: "Malla LoRa\nLongFast", col: 3}
+  - {id: a, texto: "Móviles y\npasarela MQTT", col: 4}
+enlaces:
+  - [s, e, ADC]
+  - [e, n, "UART\n38 400 baudios"]
+  - [n, m, "LoRa\n869,525 MHz"]
+  - [m, a, "saltos"]

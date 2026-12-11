@@ -1,0 +1,10 @@
+titulo: El ESP32 pregunta al medidor por RS-485 y muestra las medidas
+nodos:
+  - {id: m, texto: "SDM120\nesclavo 1", col: 0}
+  - {id: t, texto: "MAX3485", col: 1}
+  - {id: e, texto: "ESP32\nmaestro\nModbusMaster", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [m, t, "↔ RS-485, 2400 8N1"]
+  - [t, e, UART1 + DE]
+  - [e, pc, USB]

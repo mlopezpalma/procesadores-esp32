@@ -1,0 +1,14 @@
+titulo: El sensor de habitación en la red Zigbee
+nodos:
+  - {id: s, texto: "AHT20\nreed\nbatería", col: 0}
+  - {id: e, texto: "ESP32-H2 74a\nfinal dormido", col: 1, destacado: true}
+  - {id: r, texto: "Luz 74b\n(router)", col: 2}
+  - {id: c, texto: "Adaptador USB\ncoordinador", col: 3}
+  - {id: z, texto: "Zigbee2MQTT\nMosquitto", col: 4}
+  - {id: h, texto: "Home Assistant\nreglas, panel", col: 5}
+enlaces:
+  - [s, e, "I2C, GPIO, ADC"]
+  - [e, r, "802.15.4"]
+  - [r, c, "802.15.4"]
+  - [c, z, "USB serie"]
+  - [z, h, MQTT]

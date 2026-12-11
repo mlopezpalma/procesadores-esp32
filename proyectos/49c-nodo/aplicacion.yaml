@@ -1,0 +1,8 @@
+titulo: "Nodo 49c: se une, sube a router y envía su temperatura"
+nodos:
+  - {id: s, texto: "Sensor interno\nde temperatura", col: 0}
+  - {id: e, texto: "ESP32-C6 / H2\n49c", col: 1, destacado: true}
+  - {id: l, texto: "49b líder\ny demás FTD", col: 2}
+enlaces:
+  - [s, e, "interno"]
+  - [e, l, "MLE (unión)\nUDP a ff03::1:4949"]

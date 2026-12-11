@@ -1,0 +1,10 @@
+titulo: El ángulo llega por el puerto serie y sale como pulso de 1 a 2 ms
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie\n(ángulo)", col: 0}
+  - {id: e, texto: "ESP32\nLEDC 50 Hz", col: 1, destacado: true}
+  - {id: s, texto: "Servo\npulso 1–2 ms", col: 2, fila: 0}
+  - {id: f, texto: "Fuente\n5 V, 1 A", col: 2, fila: 1}
+enlaces:
+  - [pc, e, USB]
+  - [e, s, PWM]
+  - [f, s, 5 V]

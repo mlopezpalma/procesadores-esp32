@@ -1,0 +1,23 @@
+# Capítulo 62 — Proxy Bluetooth: la placa escucha anuncios BLE y
+# se los pasa a Home Assistant por la API nativa; con «active»,
+# Home Assistant puede además conectarse a través de ella.
+substitutions:
+  nombre: proxy-ble
+  nombre_visible: Proxy BLE
+
+packages:
+  base: !include comun/base.yaml
+
+api:
+  encryption:
+    key: !secret api_proxy
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: true                  # pide la respuesta de escaneo
+    interval: 320ms               # cada 320 ms escucha 300 ms: la
+    window: 300ms                 # radio se comparte con la WiFi
+
+bluetooth_proxy:
+  active: true                    # permite conexiones (GATT)
+  connection_slots: 3             # el valor por defecto

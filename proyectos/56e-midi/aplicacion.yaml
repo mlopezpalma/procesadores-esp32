@@ -1,0 +1,10 @@
+titulo: "Controlador MIDI USB: notas y controles de ida, notas de vuelta"
+nodos:
+  - {id: j, texto: "Joystick\nB1, BOOT", col: 0}
+  - {id: l, texto: "LED\nGPIO6", col: 0}
+  - {id: e, texto: "ESP32-S3\nTinyUSB MIDI", destacado: true, col: 1}
+  - {id: pc, texto: "PC\nDAW, amidi\nusbdisp.midi", col: 2}
+enlaces:
+  - [j, e, "ADC y GPIO"]
+  - [e, l, "LEDC"]
+  - [e, pc, "USB-MIDI\npaquetes 4 B"]

@@ -1,0 +1,10 @@
+titulo: Generador de tonos controlado desde el PC
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0}
+  - {id: e, texto: "ESP32\nDDS + DMA", col: 1, destacado: true}
+  - {id: a, texto: "MAX98357\namplificador", col: 2}
+  - {id: s, texto: "Altavoz", col: 3}
+enlaces:
+  - [pc, e, "USB\nórdenes"]
+  - [e, a, I2S]
+  - [a, s, clase D]

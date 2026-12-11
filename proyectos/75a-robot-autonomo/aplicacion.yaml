@@ -1,0 +1,14 @@
+titulo: Robot autónomo con el tiempo real en el núcleo 1 y los sensores, el comportamiento y la radio en el 0
+nodos:
+  - {id: cam, texto: "Cámara,\nencoders\ne IMU", col: 0, fila: 0}
+  - {id: sen, texto: "Láser,\nradar\ne INA219", col: 0, fila: 1}
+  - {id: n1, texto: "S3, núcleo 1:\ncontrol\ny visión", col: 1, fila: 0, destacado: true}
+  - {id: n0, texto: "S3, núcleo 0:\ncomportamiento\ny radio", col: 1, fila: 1, destacado: true}
+  - {id: tb, texto: "TB6612FNG\ny motores", col: 2, fila: 0}
+  - {id: mov, texto: "Móvil (BLE)\ny broker\nMQTT", col: 2, fila: 1}
+enlaces:
+  - [cam, n1, "DVP, PCNT\ne I2C"]
+  - [sen, n0, I2C y UART]
+  - [n0, n1]
+  - [n1, tb, MCPWM]
+  - [n0, mov, "↔ GATT\ny WiFi"]

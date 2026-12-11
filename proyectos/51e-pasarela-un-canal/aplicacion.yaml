@@ -1,0 +1,12 @@
+titulo: Pasarela LoRa de un canal que publica en MQTT
+nodos:
+  - {id: s1, texto: "Nodo 51a", col: 0}
+  - {id: s2, texto: "Nodo 51a", col: 0}
+  - {id: g, texto: "Pasarela 51e\nun canal, SF9", col: 1, destacado: true}
+  - {id: b, texto: "Mosquitto\npuerto 1883", col: 2}
+  - {id: h, texto: "Python, Home\nAssistant, Node-RED", col: 3}
+enlaces:
+  - [s1, g, "LoRa\n869,525 MHz"]
+  - [s2, g, "LoRa\n869,525 MHz"]
+  - [g, b, "WiFi/MQTT\nJSON, QoS 0"]
+  - [b, h, MQTT]

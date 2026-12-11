@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Capítulo 76: panel de las cámaras inteligentes por MQTT sobre
+     WebSocket con MQTT.js 5.17.0. Sírvelo con «python -m http.server»
+     desde repo/web y abre http://localhost:8000/vigilancia/. Las
+     fotos no pasan por ningún servidor: del broker al navegador. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cámaras</title>
+<link rel="stylesheet" href="../comun/estilo.css">
+<script src="https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js"
+  integrity="sha384-lZUG9jmSBWAyKNozVczkWRUdfxVgKyhOKY1Do0G71s6q+DxHIsq+JAHZNGb9nFoO"
+  crossorigin="anonymous"></script>
+<script type="module" src="panel.js"></script>
+</head>
+<body>
+<header>
+  <h1>Cámaras</h1>
+  <form id="formulario">
+    <input id="url" value="ws://localhost:9001" aria-label="Broker">
+    <input id="usuario" value="panel" aria-label="Usuario">
+    <input id="clave" type="password" placeholder="clave"
+           aria-label="Clave">
+    <button>Conectar</button>
+  </form>
+  <p id="estado" role="status">sin conectar</p>
+</header>
+<main id="camaras"></main>
+</body>
+</html>

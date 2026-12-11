@@ -1,0 +1,12 @@
+titulo: ESP32 esclavo I2C unido a otra placa maestra, con sus pull-up (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: PA, nombre: Placa A (maestro), pines: [SDA, SCL, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: "4,7 kΩ", entre: [3V3, SDA]}
+  - {tipo: resistencia, id: R2, valor: "4,7 kΩ", entre: [3V3, SCL]}
+redes:
+  3V3: [ESP32.3V3]
+  SDA: [ESP32.GPIO21, PA.SDA]
+  SCL: [ESP32.GPIO22, PA.SCL]
+  GND: [ESP32.GND, PA.GND]

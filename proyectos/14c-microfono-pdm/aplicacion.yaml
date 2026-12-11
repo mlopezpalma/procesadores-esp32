@@ -1,0 +1,8 @@
+titulo: Micrófono PDM con filtro del periférico o CIC por software
+nodos:
+  - {id: m, texto: "Micrófono\nPDM", col: 0}
+  - {id: e, texto: "ESP32\nPDM → PCM", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [m, e, "PDM\n1 bit"]
+  - [e, pc, USB]

@@ -1,0 +1,10 @@
+titulo: Router de la malla con un relé
+nodos:
+  - {id: f, texto: "Nodos lejanos", col: 0}
+  - {id: e, texto: "C6 o H2\nrouter + On/Off", col: 1, destacado: true}
+  - {id: c, texto: "Coordinador\no Z2M", col: 2}
+  - {id: r, texto: "Relé", col: 1}
+enlaces:
+  - [f, e, "Zigbee"]
+  - [e, c, "Zigbee"]
+  - [e, r, "GPIO22"]

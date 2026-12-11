@@ -1,0 +1,10 @@
+titulo: La WiFi como radar de presencia (CSI)
+nodos:
+  - {id: r, texto: "Router WiFi\n2,4 GHz", col: 0}
+  - {id: h, texto: "Habitación\npersonas que\nmueven el canal", col: 1}
+  - {id: e, texto: "ESP32\nCSI de 64\nsubportadoras", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [r, h, WiFi]
+  - [h, e, CSI]
+  - [e, pc, USB]

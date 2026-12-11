@@ -1,0 +1,70 @@
+# Capítulo 62 — Pantalla OLED SSD1306 que muestra estados de Home
+# Assistant (temperatura del salón, persiana y presencia) y un
+# pulsador que conmuta la luz del salón a través de Home Assistant.
+substitutions:
+  nombre: pantalla-entrada
+  nombre_visible: Pantalla entrada
+
+packages:
+  base: !include comun/base.yaml
+
+api:
+  encryption:
+    key: !secret api_pantalla
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+# Estados que la placa lee de Home Assistant (no se miden aquí)
+sensor:
+  - platform: homeassistant
+    id: temp_salon
+    entity_id: sensor.estacion_salon_temperatura
+
+text_sensor:
+  - platform: homeassistant
+    id: persiana
+    entity_id: cover.reles_salon_persiana
+
+binary_sensor:
+  - platform: homeassistant
+    id: presencia
+    entity_id: binary_sensor.presencia_salon_presencia
+
+  - platform: gpio                # pulsador a GND
+    id: pulsador
+    pin:
+      number: GPIO4
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on: 30ms          # antirrebote
+    on_press:
+      - homeassistant.action:     # pide a Home Assistant una acción
+          action: switch.toggle
+          data:
+            entity_id: switch.reles_salon_luz
+
+font:
+  - file: "gfonts://Roboto"
+    id: grande
+    size: 20
+  - file: "gfonts://Roboto"
+    id: pequena
+    size: 11
+
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 128x64
+    address: 0x3C
+    update_interval: 1s
+    lambda: |-
+      if (id(temp_salon).has_state())
+        it.printf(0, 0, id(grande), "%.1f °C", id(temp_salon).state);
+      else
+        it.print(0, 0, id(grande), "-- °C");
+      it.printf(0, 30, id(pequena), "Persiana: %s",
+                id(persiana).state.c_str());
+      it.print(0, 46, id(pequena),
+               id(presencia).state ? "Hay alguien" : "Vacío");

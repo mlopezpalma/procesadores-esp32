@@ -1,0 +1,10 @@
+titulo: "Bombilla Matter 50a: puesta en marcha por BLE y control por IPv6"
+nodos:
+  - {id: h, texto: "LED y\npulsador BOOT", col: 0}
+  - {id: e, texto: "ESP32 50a\nOn/Off Light", col: 1, destacado: true}
+  - {id: r, texto: "Router WiFi o\nborder router Thread", col: 2}
+  - {id: c, texto: "Controlador\nHome Assistant, Google,\nApple, Alexa, chip-tool", col: 3}
+enlaces:
+  - [h, e, "GPIO"]
+  - [e, r, "WiFi o Thread\nIPv6"]
+  - [r, c, "Matter (CASE)\nUDP 5540"]

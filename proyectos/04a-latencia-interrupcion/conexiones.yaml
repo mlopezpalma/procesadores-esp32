@@ -1,0 +1,8 @@
+titulo: Latencia de una interrupción con un cable y dos sondas (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: OSC, nombre: Osciloscopio, pines: [CH1, CH2, GND]}
+redes:
+  FLANCO: [ESP32.GPIO18, ESP32.GPIO19, OSC.CH1]
+  ESPEJO: [ESP32.GPIO21, OSC.CH2]
+  GND: [ESP32.GND, OSC.GND]

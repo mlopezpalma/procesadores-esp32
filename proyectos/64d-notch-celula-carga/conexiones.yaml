@@ -1,0 +1,14 @@
+titulo: Célula de carga con HX711, RATE a VCC (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: HX, nombre: Módulo HX711, pines: [VCC, GND, DT, SCK, E+, E-, A-, A+, RATE]}
+  - {id: CEL, nombre: Célula de carga, pines: [Rojo, Negro, Blanco, Verde]}
+redes:
+  DT: [ESP32.GPIO32, HX.DT]
+  SCK: [ESP32.GPIO33, HX.SCK]
+  3V3: [ESP32.3V3, HX.VCC, HX.RATE]
+  GND: [ESP32.GND, HX.GND]
+  E+: [HX.E+, CEL.Rojo]
+  E-: [HX.E-, CEL.Negro]
+  A-: [HX.A-, CEL.Blanco]
+  A+: [HX.A+, CEL.Verde]

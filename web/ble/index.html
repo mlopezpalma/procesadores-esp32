@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Capítulo 45 — Web Bluetooth: conecta con el periférico 45b desde
+     Chrome o Edge, muestra la temperatura que notifica y manda el LED
+     y el relé. Web Bluetooth exige contexto seguro (https o
+     http://localhost) y un gesto del usuario (el botón «Conectar»).
+     Firefox y Safari no la implementan. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica 45b por Web Bluetooth</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 30rem;
+         margin: 2rem auto; padding: 0 1rem; }
+  #temp { font-size: 3rem; margin: 1rem 0; }
+  button { font-size: 1rem; padding: .5rem 1rem; margin: .2rem; }
+</style>
+</head>
+<body>
+<h1>Periférico 45b</h1>
+<button id="conectar">Conectar</button>
+<div id="temp">— °C</div>
+<button data-car="led" data-v="1">LED sí</button>
+<button data-car="led" data-v="0">LED no</button>
+<button data-car="rele" data-v="1">Relé sí</button>
+<button data-car="rele" data-v="0">Relé no</button>
+<p id="estado">Sin conectar.</p>
+<script>
+// Los mismos UUID que src/main.cpp de 45b y python/ble/gatt.py.
+const RAIZ = "-3478-44b5-bdd8-4504c75dd66f";
+const SERVICIO = "e0e50001" + RAIZ;
+const UUID = { temp: "e0e50002" + RAIZ, led: "e0e50003" + RAIZ,
+               rele: "e0e50004" + RAIZ };
+const car = {};
+const estado = (t) => {
+  document.getElementById("estado").textContent = t;
+};
+
+// int16 little-endian en centésimas de grado; -32768 = sin dato.
+function temperatura(vista) {
+  const v = vista.getInt16(0, true);
+  return v === -32768 ? null : v / 100;
+}
+
+async function conectar() {
+  if (!navigator.bluetooth) {
+    estado("Sin Web Bluetooth: usa Chrome o Edge.");
+    return;
+  }
+  // El navegador muestra su propia lista: solo aparecen los aparatos
+  // que anuncian este servicio. La página nunca ve los demás.
+  const disp = await navigator.bluetooth.requestDevice({
+    filters: [{ services: [SERVICIO] }] });
+  disp.addEventListener("gattserverdisconnected",
+                        () => estado("Desconectado."));
+  const servidor = await disp.gatt.connect();
+  const serv = await servidor.getPrimaryService(SERVICIO);
+  for (const [k, u] of Object.entries(UUID)) {
+    car[k] = await serv.getCharacteristic(u);
+  }
+  car.temp.addEventListener("characteristicvaluechanged", (e) => {
+    const t = temperatura(e.target.value);
+    document.getElementById("temp").textContent =
+      t === null ? "sin dato" : t.toFixed(2) + " °C";
+  });
+  await car.temp.startNotifications();   // escribe 0x0001 en el CCCD
+  estado("Conectado a " + (disp.name || "45b") + ".");
+}
+
+document.getElementById("conectar").addEventListener("click", () =>
+  conectar().catch((e) => estado("Error: " + e.message)));
+for (const b of document.querySelectorAll("button[data-car]")) {
+  b.addEventListener("click", async () => {
+    const c = car[b.dataset.car];
+    if (!c) { estado("Conecta primero."); return; }
+    await c.writeValueWithResponse(new Uint8Array([+b.dataset.v]));
+  });
+}
+</script>
+</body>
+</html>

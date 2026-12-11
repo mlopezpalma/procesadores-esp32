@@ -1,0 +1,13 @@
+titulo: "El modelo propone, la pasarela valida y la placa vuelve a validar"
+nodos:
+  - {id: u, texto: "Petición\n«enciende el relé»", col: 0}
+  - {id: p, texto: "Pasarela\nlista blanca", col: 1}
+  - {id: api, texto: "API de Claude\ntool_use", col: 2}
+  - {id: b, texto: "Mosquitto", col: 1}
+  - {id: e, texto: "ESP32 71f\nvalida otra vez\nLED · relé", destacado: true, col: 2}
+enlaces:
+  - [u, p, "HTTP /v1/orden"]
+  - [p, api, "HTTPS · tools"]
+  - [p, b, "MQTT · orden"]
+  - [b, e, "WiFi/MQTT"]
+  - [e, b, "estado retenido"]

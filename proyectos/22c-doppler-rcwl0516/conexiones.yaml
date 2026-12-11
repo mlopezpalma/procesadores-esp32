@@ -1,0 +1,8 @@
+titulo: Radar Doppler RCWL-0516 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: RCWL, nombre: RCWL-0516, pines: [VIN, OUT, GND, 3V3, CDS]}
+redes:
+  5V: [ESP32.5V, RCWL.VIN]
+  OUT: [ESP32.GPIO27, RCWL.OUT]
+  GND: [ESP32.GND, RCWL.GND]

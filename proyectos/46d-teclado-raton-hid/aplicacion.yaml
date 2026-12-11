@@ -1,0 +1,8 @@
+titulo: "Teclado y ratón BLE: HID sobre GATT (servicio 0x1812) con enlace cifrado"
+nodos:
+  - {id: pc, texto: "PC\nmonitor", col: 0}
+  - {id: e, texto: "ESP32\nHID", col: 1, destacado: true}
+  - {id: h, texto: "Anfitrión\nPC o móvil", col: 2}
+enlaces:
+  - [pc, e, "USB"]
+  - [e, h, "HOGP"]

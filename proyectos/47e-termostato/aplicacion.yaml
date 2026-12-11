@@ -1,0 +1,8 @@
+titulo: Termostato que recibe la temperatura por Zigbee
+nodos:
+  - {id: s, texto: "Sensores 47a\n(salón, dormitorio)", col: 0}
+  - {id: t, texto: "C6 o H2 47e\ncoordinador +\ntermostato", col: 1, destacado: true}
+  - {id: r, texto: "Relé de la\ncaldera", col: 2}
+enlaces:
+  - [s, t, "Zigbee: Report\n0x0402"]
+  - [t, r, "GPIO22"]

@@ -1,0 +1,8 @@
+titulo: La placa habla con el navegador por el cable USB
+nodos:
+  - {id: p, texto: "Potenciómetro\nLED", col: 0}
+  - {id: e, texto: "ESP32\n59a", col: 1, destacado: true}
+  - {id: n, texto: "Navegador\nWeb Serial\nweb/serie", col: 2}
+enlaces:
+  - [p, e, "ADC1 · GPIO"]
+  - [e, n, "USB · líneas JSON\n↔ órdenes de texto"]

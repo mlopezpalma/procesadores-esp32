@@ -1,0 +1,12 @@
+titulo: Exploración en el núcleo 1 y comunicaciones en el núcleo 0
+nodos:
+  - {id: e, texto: "Pulsadores\npotenciómetro\nLED", col: 0}
+  - {id: n1, texto: "Núcleo 1\nexploración", col: 1, destacado: true, grupo: "ESP32-S3"}
+  - {id: n0, texto: "Núcleo 0\nWiFi y web", col: 1, fila: 1, destacado: true, grupo: "ESP32-S3"}
+  - {id: nav, texto: "Navegador\no curl", col: 2, fila: 1}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [e, n1, GPIO y ADC1]
+  - [n1, n0, portMUX]
+  - [n0, nav, HTTP]
+  - [n0, pc, USB · 115 200 baudios]

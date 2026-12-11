@@ -1,0 +1,20 @@
+titulo: Puente H con el INA219 en la alimentación del motor (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: INA, nombre: "INA219 (0,1 Ω)", pines: [VCC, SDA, SCL, VIN+, VIN-, GND]}
+  - {id: TB, nombre: Módulo TB6612FNG, pines: [VM, VCC, STBY, PWMA, AIN1, AIN2, AO1, AO2, GND]}
+  - {id: MOT, nombre: Motor de 12 V, pines: [M+, M-]}
+  - {id: FTE, nombre: Fuente de 12 V, pines: [+, "-"]}
+componentes:
+  - {tipo: condensador, id: C1, valor: 100 µF, entre: [VMOT, GND]}
+redes:
+  3V3: [ESP32.3V3, INA.VCC, TB.VCC, TB.STBY, TB.PWMA]
+  AIN1: [ESP32.GPIO18, TB.AIN1]
+  AIN2: [ESP32.GPIO19, TB.AIN2]
+  SDA: [ESP32.GPIO21, INA.SDA]
+  SCL: [ESP32.GPIO22, INA.SCL]
+  12V: [FTE.+, INA.VIN+]
+  VMOT: [INA.VIN-, TB.VM]
+  AO1: [TB.AO1, MOT.M+]
+  AO2: [TB.AO2, MOT.M-]
+  GND: [ESP32.GND, INA.GND, TB.GND, FTE.-]

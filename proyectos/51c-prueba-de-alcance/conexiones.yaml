@@ -1,0 +1,11 @@
+titulo: Tarjeta microSD en el segundo bus SPI (LilyGO T-Beam; el GPS ya va en la placa)
+placa: {id: TBEAM, nombre: LilyGO T-Beam, variante: esp32}
+modulos:
+  - {id: SD, nombre: Módulo microSD, pines: [VCC, CS, SCK, MOSI, MISO, GND]}
+redes:
+  3V3: [TBEAM.3V3, SD.VCC]
+  SD_SCK: [TBEAM.GPIO14, SD.SCK]
+  SD_MISO: [TBEAM.GPIO2, SD.MISO]
+  SD_MOSI: [TBEAM.GPIO13, SD.MOSI]
+  SD_CS: [TBEAM.GPIO25, SD.CS]
+  GND: [TBEAM.GND, SD.GND]

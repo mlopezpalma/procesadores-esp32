@@ -1,0 +1,8 @@
+titulo: "Provisión del WiFi por BLE con seguridad 1 (X25519 y PoP)"
+nodos:
+  - {id: m, texto: "Móvil\napp Espressif", col: 0}
+  - {id: e, texto: "ESP32\nWiFiProv", col: 1, destacado: true}
+  - {id: r, texto: "Router\n2,4 GHz", col: 2}
+enlaces:
+  - [m, e, "BLE"]
+  - [e, r, "WiFi"]

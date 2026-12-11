@@ -1,0 +1,10 @@
+titulo: Control de acceso con tarjetas RFID
+nodos:
+  - {id: t, texto: "Tarjeta\nMIFARE", col: 0}
+  - {id: r, texto: "RC522\n13,56 MHz", col: 1}
+  - {id: e, texto: "ESP32\nlista de UID", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [r, t, "RF ↔"]
+  - [e, r, "SPI ↔"]
+  - [e, pc, USB]

@@ -1,0 +1,10 @@
+titulo: TMC2209 configurado por UART y con StallGuard
+nodos:
+  - {id: pc, texto: "PC\nmonitor serie", col: 0, fila: 0}
+  - {id: e, texto: "ESP32\nTMCStepper", col: 1, fila: 0, destacado: true}
+  - {id: d, texto: "TMC2209\nStealthChop\nStallGuard", col: 2, fila: 0}
+  - {id: m, texto: "Motor\nNEMA 17", col: 3, fila: 0}
+enlaces:
+  - [pc, e, órdenes]
+  - [e, d, "UART ↔"]
+  - [d, m, bobinas]

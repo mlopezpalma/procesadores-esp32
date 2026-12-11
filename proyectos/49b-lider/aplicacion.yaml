@@ -1,0 +1,10 @@
+titulo: "Red Thread de tres nodos: 49b líder y colector, 49c y 49f"
+nodos:
+  - {id: c, texto: "49c nodo\n(router)", col: 0}
+  - {id: f, texto: "49f dormido\n(SED, hijo)", col: 0}
+  - {id: l, texto: "49b líder\ncolector UDP", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [c, l, "multicast"]
+  - [f, l, "unicast"]
+  - [l, pc, "USB · datos\ny estado"]

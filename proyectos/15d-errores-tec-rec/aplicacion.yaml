@@ -1,0 +1,8 @@
+titulo: Errores provocados en el bus y contadores TEC y REC
+nodos:
+  - {id: b, texto: "ESP32\nnodo 15a", col: 0}
+  - {id: a, texto: "ESP32\nnodo 15d\nTEC y REC", col: 1, destacado: true}
+  - {id: pc, texto: "PC\n«v», «r»", col: 2}
+enlaces:
+  - [b, a, ↔ CAN]
+  - [a, pc, USB]

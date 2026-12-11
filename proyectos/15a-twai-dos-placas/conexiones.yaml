@@ -1,0 +1,19 @@
+titulo: Dos placas unidas por CAN con transceptores SN65HVD230 (dos ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 nodo A, variante: esp32}
+modulos:
+  - {id: XA, nombre: SN65HVD230 (A), pines: [3V3, CTX, CRX, CANH, CANL, GND]}
+  - {id: XB, nombre: SN65HVD230 (B), pines: [3V3, CTX, CRX, CANH, CANL, GND]}
+  - {id: B, nombre: ESP32 nodo B, pines: [3V3, GPIO21, GPIO22, GND]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 120 Ω, entre: [CANH, CANL]}
+  - {tipo: resistencia, id: R2, valor: 120 Ω, entre: [CANH, CANL]}
+redes:
+  CTX_A: [ESP32.GPIO21, XA.CTX]
+  CRX_A: [ESP32.GPIO22, XA.CRX]
+  3V3: [ESP32.3V3, XA.3V3]
+  CANH: [XA.CANH, XB.CANH]
+  CANL: [XA.CANL, XB.CANL]
+  CTX_B: [B.GPIO21, XB.CTX]
+  CRX_B: [B.GPIO22, XB.CRX]
+  3V3_B: [B.3V3, XB.3V3]
+  GND: [ESP32.GND, XA.GND, XB.GND, B.GND]

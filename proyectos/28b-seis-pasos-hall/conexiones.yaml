@@ -1,0 +1,26 @@
+titulo: Seis pasos con sensores Hall (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: PTE, nombre: Puente DRV8313, pines: [VM, GND, IN1, IN2, IN3, EN1, EN2, EN3, OUT1, OUT2, OUT3]}
+  - {id: MOT, nombre: Motor con Hall, pines: [A, B, C, VCC, GND, HA, HB, HC]}
+  - {id: FTE, nombre: Fuente de 12 V, pines: ["+", "-"]}
+componentes:
+  - {tipo: resistencia, id: R1, valor: 10 kΩ, entre: [3V3, HALL_A]}
+  - {tipo: resistencia, id: R2, valor: 10 kΩ, entre: [3V3, HALL_B]}
+  - {tipo: resistencia, id: R3, valor: 10 kΩ, entre: [3V3, HALL_C]}
+redes:
+  IN1: [ESP32.GPIO25, PTE.IN1]
+  IN2: [ESP32.GPIO26, PTE.IN2]
+  IN3: [ESP32.GPIO27, PTE.IN3]
+  EN1: [ESP32.GPIO32, PTE.EN1]
+  EN2: [ESP32.GPIO33, PTE.EN2]
+  EN3: [ESP32.GPIO13, PTE.EN3]
+  HALL_A: [ESP32.GPIO34, MOT.HA]
+  HALL_B: [ESP32.GPIO35, MOT.HB]
+  HALL_C: [ESP32.GPIO36, MOT.HC]
+  FASE_A: [PTE.OUT1, MOT.A]
+  FASE_B: [PTE.OUT2, MOT.B]
+  FASE_C: [PTE.OUT3, MOT.C]
+  12V: [FTE.+, PTE.VM]
+  3V3: [ESP32.3V3, MOT.VCC]
+  GND: [ESP32.GND, PTE.GND, MOT.GND, FTE.-]

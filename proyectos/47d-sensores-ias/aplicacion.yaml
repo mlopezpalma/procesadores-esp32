@@ -1,0 +1,10 @@
+titulo: Tres sensores en un dispositivo final
+nodos:
+  - {id: s, texto: "Reed, PIR\ny SW-420", col: 0}
+  - {id: e, texto: "C6 o H2 47d\nendpoints 1, 2 y 3", col: 1, destacado: true}
+  - {id: c, texto: "Coordinador\n(CIE de IAS)", col: 2}
+  - {id: h, texto: "Home Assistant\no Z2M", col: 3}
+enlaces:
+  - [s, e, "3 GPIO"]
+  - [e, c, "Zigbee: Zone Status\n0x0500 y Occupancy 0x0406"]
+  - [c, h, "ZHA o MQTT"]

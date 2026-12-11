@@ -1,0 +1,35 @@
+# Capítulo 62 — La placa 62a con las integraciones genéricas REST
+# de Home Assistant, sin escribir código: un sensor que pregunta
+# cada 30 s y un interruptor que manda POST.
+rest:
+  - resource: http://placa-api.local/api/estado
+    headers:
+      Authorization: !secret placa_api_cabecera
+    scan_interval: 30             # s: Home Assistant pregunta
+    timeout: 5
+    sensor:
+      - name: Placa API temperatura interna
+        unique_id: placa_api_temperatura_interna
+        value_template: "{{ value_json.temp }}"
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+      - name: Placa API señal
+        unique_id: placa_api_senal
+        value_template: "{{ value_json.rssi }}"
+        device_class: signal_strength
+        unit_of_measurement: dBm
+
+switch:
+  - platform: rest
+    name: Placa API relé
+    unique_id: placa_api_rele
+    resource: http://placa-api.local/api/rele
+    state_resource: http://placa-api.local/api/estado
+    headers:
+      Authorization: !secret placa_api_cabecera
+      Content-Type: application/json
+    body_on: '{"estado": "ON"}'
+    body_off: '{"estado": "OFF"}'
+    is_on_template: "{{ value_json.rele }}"
+    timeout: 5

@@ -1,0 +1,13 @@
+# Capítulo 62, ejercicio 14 — Sensor binario «Ventilar salón».
+template:
+  - binary_sensor:
+      - name: Ventilar salón
+        unique_id: libro_ventilar_salon
+        device_class: moisture
+        state: >-
+          {{ states('sensor.estacion_salon_dpv') | float(99) < 0.4
+             or states('sensor.estacion_salon_humedad')
+                | float(0) > 70 }}
+        availability: >-
+          {{ has_value('sensor.estacion_salon_dpv')
+             and has_value('sensor.estacion_salon_humedad') }}

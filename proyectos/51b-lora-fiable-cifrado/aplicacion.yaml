@@ -1,0 +1,9 @@
+titulo: Mensajes cifrados con AES-GCM, confirmados y reintentados
+nodos:
+  - {id: a, texto: "Nodo A\ncifra y sella", col: 0, destacado: true}
+  - {id: b, texto: "Nodo B\ncomprueba y descifra", col: 1, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [a, b, "LoRa: datos\n25 B + texto"]
+  - [b, a, "ACK sellado\n25 B"]
+  - [b, pc, USB]

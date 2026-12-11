@@ -1,0 +1,7 @@
+titulo: Salida del temporizador al osciloscopio (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: OSC, nombre: Osciloscopio, pines: [CH1, GND]}
+redes:
+  ONDA: [ESP32.GPIO18, OSC.CH1]
+  GND: [ESP32.GND, OSC.GND]

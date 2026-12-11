@@ -1,0 +1,10 @@
+titulo: Panel táctil MQTT
+nodos:
+  - {id: e, texto: "ESP32\nLVGL y MQTT", col: 0, destacado: true}
+  - {id: b, texto: "Broker\nMosquitto", col: 1}
+  - {id: a, texto: "Luces\ny riego", col: 2, fila: 0}
+  - {id: s, texto: "Sensor", col: 1, fila: 1}
+enlaces:
+  - [e, b, WiFi]
+  - [b, a, MQTT]
+  - [s, b, MQTT]

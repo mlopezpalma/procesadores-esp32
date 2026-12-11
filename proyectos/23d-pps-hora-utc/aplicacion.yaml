@@ -1,0 +1,10 @@
+titulo: Hora UTC con el pulso por segundo
+nodos:
+  - {id: s, texto: "Satélites\nGPS", col: 0}
+  - {id: g, texto: "Antena\ny módulo GPS", col: 1}
+  - {id: e, texto: "ESP32\nesp_timer\ny deriva", col: 2, destacado: true}
+  - {id: pc, texto: "PC\nmonitor serie", col: 3}
+enlaces:
+  - [s, g, L1]
+  - [g, e, NMEA]
+  - [e, pc, USB]

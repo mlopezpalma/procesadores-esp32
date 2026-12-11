@@ -1,0 +1,10 @@
+titulo: Módulo de relé en el GPIO27 y pulsador en el GPIO4 (ESP32 DevKitC)
+placa: {id: ESP32, nombre: ESP32 DevKitC, variante: esp32}
+modulos:
+  - {id: REL, nombre: Módulo de relé con optoacoplador, pines: [VCC, GND, IN]}
+  - {id: PUL, nombre: Pulsador, pines: ["1", "2"]}
+redes:
+  5V: [ESP32.5V, REL.VCC]
+  GND: [ESP32.GND, REL.GND, PUL.2]
+  RELE: [ESP32.GPIO27, REL.IN]
+  PULSADOR: [ESP32.GPIO4, PUL.1]

@@ -1,0 +1,10 @@
+titulo: El potenciómetro gobierna el brillo del LED
+nodos:
+  - {id: p, texto: "Potenciómetro\n0–3,3 V", col: 0}
+  - {id: e, texto: "ESP32\nADC + LEDC", col: 1, destacado: true}
+  - {id: l, texto: "LED\ncon 330 Ω", col: 2}
+  - {id: pc, texto: "PC\nmonitor serie", col: 2}
+enlaces:
+  - [p, e, ADC]
+  - [e, l, PWM 5 kHz]
+  - [e, pc, USB]
