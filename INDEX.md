@@ -11,6 +11,8 @@ real: true
 
 Código del libro *Procesadores digitales con ESP32*, de M López Palma y Manel Lamich. Cada proyecto PlatformIO lleva una hoja `PRUEBA.md` con el material, las conexiones y lo que debe verse en la placa.
 
+Presentación para GitHub: [README](README.md).
+
 Las medidas en placa que el libro remite aquí («medida: ver el repositorio») están en [MEDIDAS.md](MEDIDAS.md), con su estado. Las actualizaciones del código (erratas, versiones nuevas del núcleo o de las bibliotecas) se publican en este repositorio.
 
 ## Proyectos
